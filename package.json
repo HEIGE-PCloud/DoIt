@@ -33,7 +33,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@tailwindcss/cli": "^4.3.5",
-    "concurrently": "^10.0.6"
+    "concurrently": "^10.0.7"
   },
   "dependencies": {
     "atomic-algolia": "^0.3.19"
