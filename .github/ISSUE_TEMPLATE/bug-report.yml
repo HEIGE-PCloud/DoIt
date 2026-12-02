@@ -26,7 +26,7 @@ body:
     attributes:
       label: Build Environment 构建环境
       description: |
-        Please try to use Hugo **extended** version before opening the issue. 请在创建 issue 之前尝试使用 Hugo **extended** 版本.
+        Please try the latest standard Hugo release before opening an issue. 请在创建 issue 之前尝试使用最新的 Hugo 标准版。
       placeholder: |
         - OS: [e.g. Windows 10, macOS, Ubuntu]
         - Theme version/commit [e.g. 0.2.0, 2ccba79]

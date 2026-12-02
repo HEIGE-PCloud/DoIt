@@ -15,7 +15,7 @@ hiddenFromSearch: true
 
 ## style
 
-{{< style "text-align:right; strong{color:#00b1ff;}" >}}
+{{< style "text-align: right; & strong { color: #00b1ff; }" >}}
 This is a **right-aligned** paragraph.
 {{< /style >}}
 

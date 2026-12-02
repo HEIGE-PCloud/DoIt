@@ -27,31 +27,26 @@ math:
 
 {{< version 0.2.0 changed >}}
 
-{{< admonition >}}
-Hugo **extended** version is necessary for `style` shortcode.
-{{< /admonition >}}
-
 `style` is a shortcode to insert custom style in your post.
 
 The `style` shortcode has two positional parameters.
 
 The **first** one is the custom style content,
-which supports nesting syntax in [{{< fa-icon brands sass >}} SASS](https://sass-lang.com/documentation/style-rules/declarations#nesting)
-and `&` referring to this parent HTML element.
+which accepts plain CSS declarations and [native CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting). Use `&` to refer to the wrapping element. Sass variables, mixins and selector concatenation are not supported.
 
 And the **second** one is the tag name of the HTML element wrapping the content you want to change the style, and whose default value is `div`.
 
 Example `style` input:
 
 ```markdown
-{{</* style "text-align:right; strong{color:#00b1ff;}" */>}}
+{{</* style "text-align: right; & strong { color: #00b1ff; }" */>}}
 This is a **right-aligned** paragraph.
 {{</* /style */>}}
 ```
 
 The rendered output looks like this:
 
-{{< style "text-align:right; strong{color:#00b1ff;}" >}}
+{{< style "text-align: right; & strong { color: #00b1ff; }" >}}
 This is a **right-aligned** paragraph.
 {{< /style >}}
 

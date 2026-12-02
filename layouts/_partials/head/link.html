@@ -43,11 +43,11 @@
 {{ $style := dict "Source" "css/main.css" "Minify" true "Fingerprint" $fingerprint }}
 {{- partial "plugin/style.html" $style -}}
 
-{{- /* style.min.css */ -}}
-{{- $style := dict "Source" "css/style.scss" "Fingerprint" $fingerprint -}}
-{{- $options := dict "targetPath" "css/style.min.css" "enableSourceMap" true -}}
-{{- $style = dict "Context" . "ToCSS" $options | merge $style -}}
-{{- partial "plugin/style.html" $style -}}
+{{- /* Plain CSS stays after Tailwind to preserve the existing cascade. */ -}}
+{{- partial "plugin/style.html" (dict "Source" "css/theme.css" "Minify" true "Fingerprint" $fingerprint) -}}
+{{- if resources.Get "css/custom.css" -}}
+    {{- partial "plugin/style.html" (dict "Source" "css/custom.css" "Minify" true "Fingerprint" $fingerprint) -}}
+{{- end -}}
 
 {{- if .Site.Params.enablePWA | and hugo.IsProduction -}}
     {{ $options := dict }}

@@ -24,17 +24,9 @@ toc:
 
 ## 准备
 
-由于 Hugo 提供的便利性, [Hugo](https://gohugo.io/) 本身是这个主题唯一的依赖.
+DoIt 需要 [Hugo](https://gohugo.io/installation/) 0.146.0 或更新版本。推荐使用支持 WebP 编码的 Hugo 0.170.0 或更新的标准版。使用更早的 Hugo 时，仅在网站需要编码 WebP 图像的情况下需要 Extended 版。
 
-直接安装满足你操作系统 (**Windows**, **Linux**, **macOS**) 的最新版本 [{{< fa-icon regular file-archive >}} Hugo (> 0.122.0)](https://gohugo.io/getting-started/installing/).
-
-{{< admonition note "为什么不支持早期版本的 Hugo?" >}}
-由于 [WebP 图像处理](https://gohugo.io/content-management/image-processing/#quality) 在 [Hugo 0.122.0版本](https://github.com/gohugoio/hugo/releases/tag/v0.122.0) 中被引入, 本主题只支持高于 **0.122.0** 的 Hugo 版本.
-{{< /admonition >}}
-
-{{< admonition tip "推荐使用 Hugo extended 版本" >}}
-由于这个主题的一些特性需要将 {{< fa-icon brands sass >}} SCSS 转换为 {{< fa-icon brands css3 >}} CSS, 推荐使用 Hugo **extended** 版本来获得更好的使用体验.
-{{< /admonition >}}
+主题已包含 Tailwind 和普通 CSS。构建网站不需要 Node.js 或 Dart Sass。主题开发者可以使用 `npm run build:tailwind` 重新生成 Tailwind 样式表。
 
 ## 安装
 
@@ -1047,26 +1039,19 @@ series = "series"
 
 ### 自定义样式
 
-{{< version 0.2.8 changed >}}
+在**你的网站根目录**下创建 `assets/css/custom.css`。DoIt 会在主题样式表之后加载它。你可以添加普通 CSS 规则，也可以覆盖主题定义的 CSS 自定义属性。只在深色模式中生效的变量可设在 `html.dark` 上。
 
-{{< admonition >}}
-Hugo **extended** 版本对于自定义样式是必需的.
-{{< /admonition >}}
+例如：
 
-通过定义自定义 `.scss` 样式文件, **DoIt** 主题支持可配置的样式.
+```css
+@import url("https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&display=swap");
 
-包含自定义 `.scss` 样式文件的目录相对于 **你的项目根目录** 的路径为 `assets/css`.
-
-在 `assets/css/_override.scss` 中, 你可以覆盖 `themes/DoIt/assets/css/_variables.scss` 中的变量以自定义样式.
-
-这是一个例子:
-
-```scss
-@import url('https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap&subset=latin-ext');
-$code-font-family: Fira Mono, Source Code Pro, Menlo, Consolas, Monaco, monospace;
+:root {
+  --code-font-family: "Fira Mono", Menlo, Consolas, monospace;
+}
 ```
 
-在 `assets/css/_custom.scss` 中, 你可以添加一些 CSS 样式代码以自定义样式.
+**从 Sass 迁移：** DoIt 不再加载 `assets/css/_override.scss` 或 `assets/css/_custom.scss`。请把普通 CSS 规则移入 `assets/css/custom.css`。颜色和字体可以用 CSS 自定义属性覆盖；Sass 变量、混入和函数需改写为 CSS，或在主题构建之外编译后将生成的规则复制到 `custom.css`。没有对应自定义属性的布局设置，可通过相关选择器覆盖。
 
 ## 多语言和 i18n
 

@@ -34,7 +34,7 @@ npm run validate
 npx playwright test
 ```
 
-Hugo requires the **extended** version 0.146.0 or higher. Nix users: `flake.nix` provides the full environment automatically via direnv.
+DoIt requires Hugo 0.146.0 or higher. Standard Hugo 0.170.0 or later is recommended (including for WebP encoding). Nix users: `flake.nix` provides the full environment automatically via direnv.
 
 ## Architecture
 

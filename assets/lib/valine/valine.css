@@ -1,0 +1,26 @@
+/* DoIt theme overrides for Valine. */
+.v[data-class=v] .vbtn {
+  color: var(--global-font-color);
+}
+.v[data-class=v] .vicon {
+  fill: var(--global-font-color);
+}
+.v[data-class=v] code, .v[data-class=v] pre {
+  background-color: var(--code-background-color);
+}
+.v[data-class=v] .status-bar, .v[data-class=v] .veditor, .v[data-class=v] .vinput, .v[data-class=v] p, .v[data-class=v] pre code {
+  color: var(--global-font-color);
+}
+.v[data-class=v] .vcards .vcard .vh, .v[data-class=v] .vcards .vcard .vquote {
+  border: none;
+}
+.v[data-class=v] .vcards .vcard .vcontent.expand:after {
+  color: var(--global-font-color);
+  background: var(--global-background-color);
+}
+.v[data-class=v] .vcards .vcard .vcontent.expand:before {
+  background: linear-gradient(180deg, hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0.9));
+}
+.dark .v[data-class=v] .vcards .vcard .vcontent.expand:before {
+  background: linear-gradient(180deg, hsla(0, 0%, 100%, 0), rgba(41, 42, 45, 0.9019607843));
+}

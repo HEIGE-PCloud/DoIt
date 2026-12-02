@@ -24,17 +24,9 @@ Discover what the Hugo - **DoIt** theme is all about and the core-concepts behin
 
 ## Requirements
 
-Thanks to the simplicity of Hugo, [Hugo](https://gohugo.io/) is the only dependency of this theme.
+DoIt requires [Hugo](https://gohugo.io/installation/) 0.146.0 or newer. We recommend standard Hugo 0.170.0 or later, which includes WebP encoding. Earlier Hugo releases need the Extended edition only if the site encodes WebP images.
 
-Just install latest version of [{{< fa-icon regular file-archive >}} Hugo (> 0.122.0)](https://gohugo.io/getting-started/installing/) for your OS (**Windows**, **Linux**, **macOS**).
-
-{{< admonition note "Why not support earlier versions of Hugo?" >}}
-Since [WebP Image Processing](https://gohugo.io/content-management/image-processing/#quality) was introduced in the [Hugo 0.122.0](https://github.com/gohugoio/hugo/releases/tag/v0.122.0), this theme only supports Hugo versions above **0.122.0**.
-{{< /admonition >}}
-
-{{< admonition tip "Hugo extended version is recommended" >}}
-Since some features of this theme need to processes {{< fa-icon brands sass >}} SCSS to {{< fa-icon brands css3 >}} CSS, it is recommended to use Hugo **extended** version for better experience.
-{{< /admonition >}}
+The theme ships its Tailwind and plain CSS files. Building a site does not require Node.js or Dart Sass. Theme contributors can regenerate the bundled Tailwind stylesheet with `npm run build:tailwind`.
 
 ## Installation
 
@@ -1045,26 +1037,19 @@ Customize `browserconfig.xml` and `site.webmanifest` to set theme-color and back
 
 ### Style Customization
 
-{{< version 0.2.8 changed >}}
+Create `assets/css/custom.css` in your **site root**. DoIt loads it after its own stylesheets. Use regular CSS rules or override the CSS custom properties declared in the theme. Set variables on `html.dark` if they should change only in dark mode.
 
-{{< admonition >}}
-Hugo **extended** version is necessary for the style customization.
-{{< /admonition >}}
+For example:
 
-**DoIt** theme has been built to be as configurable as possible by defining custom `.scss` style files.
+```css
+@import url("https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&display=swap");
 
-The directory including the custom `.scss` style files is `assets/css` relative to **your project root directory**.
-
-In `assets/css/_override.scss`, you can override the variables in `themes/DoIt/assets/css/_variables.scss` to customize the style.
-
-Here is a example:
-
-```scss
-@import url('https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap&subset=latin-ext');
-$code-font-family: Fira Mono, Source Code Pro, Menlo, Consolas, Monaco, monospace;
+:root {
+  --code-font-family: "Fira Mono", Menlo, Consolas, monospace;
+}
 ```
 
-In `assets/css/_custom.scss`, you can add some css style code to customize the style.
+**Migrating from Sass:** DoIt no longer loads `assets/css/_override.scss` or `assets/css/_custom.scss`. Move ordinary CSS rules to `assets/css/custom.css`. Use CSS custom properties for colours and fonts; translate Sass variables, mixins and functions to CSS, or compile your old overrides separately and copy the resulting rules into `custom.css`. For layout values without a CSS custom property, override the relevant selectors in `custom.css`.
 
 ## Multilingual and i18n
 
