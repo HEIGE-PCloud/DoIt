@@ -25,6 +25,11 @@ keepStatic = false
 [params.page.table]
 sort = true
 
+[params.section.recentlyUpdated]
+enable = true
+days = 30
+dateFormat = "2006-01-02"
+
 [[menus.main]]
 name = "Sample article"
 pageRef = "/sample"

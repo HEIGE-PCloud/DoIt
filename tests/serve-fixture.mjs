@@ -22,6 +22,7 @@ const build = spawnSync(
   "hugo",
   [
     "--panicOnWarning",
+    "--clock", "2025-01-10T00:00:00Z",
     "--source", site,
     "--themesDir", dirname(resolve(repo)),
     "--theme", basename(resolve(repo)),

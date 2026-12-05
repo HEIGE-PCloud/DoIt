@@ -246,3 +246,21 @@ test("a post tag opens an archive of posts with that tag", async ({ page }) => {
   await expect(archive.getByRole("link", { name: "Sample article" })).toBeVisible();
   await expect(archive.getByRole("link", { name: "Component examples" })).toBeVisible();
 });
+
+test("recently updated posts use the same layout as the archive", async ({ page }) => {
+  await page.goto("/posts/");
+  const archive = page.locator("main .archive");
+  const heading = archive.getByRole("heading", { name: "Recently Updated", exact: true });
+  const updatedRow = archive.locator(".archive-item").filter({ hasText: "2025-01-08" });
+  const datedRow = archive.locator(".archive-item").filter({ hasText: "01-02" });
+
+  await expect(heading).toBeVisible();
+  await expect(heading).toHaveCSS("margin-top", "24px");
+  await expect(updatedRow).toHaveCSS("display", "flex");
+  await expect(updatedRow).toHaveCSS("justify-content", "space-between");
+  await expect(updatedRow.locator(".archive-item-date")).toHaveCSS("font-variant-numeric", "tabular-nums");
+  await expect(updatedRow.locator(".archive-item-date")).toHaveCSS("text-align", "right");
+  await expect(datedRow.getByRole("link", { name: "Revised article" })).toBeVisible();
+  await updatedRow.getByRole("link", { name: "Revised article" }).click();
+  await expect(page).toHaveURL("/posts/revised/");
+});

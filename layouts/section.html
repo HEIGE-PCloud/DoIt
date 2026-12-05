@@ -21,14 +21,8 @@
             {{- range .Paginator.PageGroups -}}
                 <h3 class="group-title tw:mt-6 tw:mb-4">{{ .Key }}</h3>
                 {{- range .Pages -}}
-                    <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
-                        <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
-                            {{- .Title -}}
-                        </a>
-                        <span class="archive-item-date tw:ml-auto tw:min-w-fit tw:text-right tw:tabular-nums tw:text-fgColor-secondary">
-                            {{- $.Site.Params.section.dateFormat | default "01-02" | .Date.Format -}}
-                        </span>
-                    </div>
+                    {{- $date := $.Site.Params.section.dateFormat | default "01-02" | .Date.Format -}}
+                    {{- partial "archive/item.html" (dict "Page" . "Date" $date) -}}
                 {{- end -}}
             {{- end -}}
             {{- partial "paginator.html" . -}}
