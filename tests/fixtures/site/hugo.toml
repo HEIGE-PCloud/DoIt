@@ -6,6 +6,10 @@ home = ["HTML", "RSS", "JSON"]
 
 [params]
 defaultTheme = "light"
+mainSections = ["posts"]
+
+[params.home.posts]
+paginate = 1
 
 [params.search]
 enable = true
@@ -17,6 +21,9 @@ threshold = 0.3
 [params.page.toc]
 enable = true
 keepStatic = false
+
+[params.page.table]
+sort = true
 
 [[menus.main]]
 name = "Sample article"

@@ -2,6 +2,7 @@
 title: Sample article
 date: 2025-01-01
 type: posts
+tags: ["Fixture tag"]
 ---
 
 This article exercises the theme's Markdown and shortcode styles.
@@ -10,9 +11,10 @@ This article exercises the theme's Markdown and shortcode styles.
 
 | Key | Value |
 | --- | --- |
+| Zebra | Second alphabetically |
 | Theme | DoIt |
 
-```js
+```js {open=false}
 const theme = "DoIt";
 ```
 

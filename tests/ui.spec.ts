@@ -148,3 +148,101 @@ test("the mobile article uses its full column and the desktop sidebar has room",
   const sidebarBox = await sidebar.boundingBox();
   expect(articleBox!.x + articleBox!.width).toBeLessThan(sidebarBox!.x);
 });
+
+test("the code block collapses and copies its source", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/sample/");
+  const block = page.locator(".code-block");
+  const code = block.locator("pre code");
+  const toggle = block.locator(".code-block-button");
+  const copy = block.getByTitle("Copy code");
+
+  await expect(code).toHaveCSS("max-height", "0px");
+  await expect(copy).toBeHidden();
+
+  await toggle.click();
+  await copy.click();
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain('const theme = "DoIt";');
+  await toggle.click();
+  await expect(code).toHaveCSS("max-height", "0px");
+  await expect(copy).toBeHidden();
+});
+
+test("admonitions collapse and reopen without losing their content", async ({ page }) => {
+  await page.goto("/sample/");
+  const note = page.locator(".admonition").filter({ hasText: "Fixture note" });
+  const title = note.getByText("Fixture note", { exact: true });
+  const content = note.locator(".details-content");
+
+  await expect(note).toHaveCSS("border-left-color", "rgb(68, 138, 255)");
+  await expect(content).not.toHaveCSS("max-height", "0px");
+  await title.click();
+  await expect(content).toHaveCSS("max-height", "0px");
+  await title.click();
+  await expect(content).not.toHaveCSS("max-height", "0px");
+  await expect(content.getByText("formatted text")).toBeVisible();
+});
+
+test("tabs start on the configured panel and switch with the keyboard", async ({ page }) => {
+  await page.goto("/components/");
+  const overview = page.getByRole("tab", { name: "Overview" });
+  const details = page.getByRole("tab", { name: "Details" });
+
+  await expect(details).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel", { name: "Details" })).toContainText("The details panel.");
+  await expect(page.getByText("The overview panel.")).toBeHidden();
+
+  await details.focus();
+  await details.press("ArrowLeft");
+  await expect(overview).toBeFocused();
+  await expect(overview).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel", { name: "Overview" })).toBeVisible();
+  await expect(page.getByText("The details panel.")).toBeHidden();
+});
+
+test("Markdown table headers sort the visible rows in both directions", async ({ page }) => {
+  await page.goto("/sample/");
+  const heading = page.getByRole("columnheader", { name: "Key" });
+  const table = page.getByRole("table").filter({ has: heading });
+  const names = table.locator("tbody tr td:first-child");
+
+  await expect(names).toHaveText(["Zebra", "Theme"]);
+  await heading.click();
+  await expect(heading).toHaveAttribute("aria-sort", "ascending");
+  await expect(names).toHaveText(["Theme", "Zebra"]);
+  await heading.click();
+  await expect(heading).toHaveAttribute("aria-sort", "descending");
+  await expect(names).toHaveText(["Zebra", "Theme"]);
+});
+
+test("desktop table-of-contents links jump to the matching heading", async ({ page }) => {
+  await page.goto("/sample/");
+  const sidebar = page.locator("#toc-auto");
+  await sidebar.getByRole("link", { name: "Fixture details" }).click();
+  await expect(page).toHaveURL("/sample/#fixture-details");
+  await expect(page.getByRole("heading", { name: "Fixture details" })).toBeInViewport();
+});
+
+test("home pagination shows the next set of posts and marks the current page", async ({ page }) => {
+  await page.goto("/");
+  const summaries = page.locator("main article.summary");
+  await expect(summaries.getByRole("heading", { name: "Sample article" })).toBeVisible();
+  await expect(summaries.getByRole("heading", { name: "Component examples" })).toHaveCount(0);
+
+  const pagination = page.locator(".pagination");
+  await pagination.getByRole("link", { name: "2", exact: true }).click();
+  await expect(page).toHaveURL("/page/2/");
+  await expect(pagination.locator(".active")).toHaveText("2");
+  await expect(summaries.getByRole("heading", { name: "Component examples" })).toBeVisible();
+  await expect(summaries.getByRole("heading", { name: "Sample article" })).toHaveCount(0);
+});
+
+test("a post tag opens an archive of posts with that tag", async ({ page }) => {
+  await page.goto("/sample/");
+  await page.locator("#post-footer").getByRole("link", { name: "Fixture tag" }).click();
+  await expect(page).toHaveURL("/tags/fixture-tag/");
+  const archive = page.locator("main .archive");
+  await expect(archive.getByRole("link", { name: "Sample article" })).toBeVisible();
+  await expect(archive.getByRole("link", { name: "Component examples" })).toBeVisible();
+});
