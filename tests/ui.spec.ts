@@ -104,9 +104,9 @@ test("desktop search expands and styles its results", async ({ page }) => {
 
   await input.fill("Sample article");
   const dropdown = page.locator("#search-dropdown-desktop");
-  const result = dropdown.getByRole("link", { name: "Sample article" });
+  const result = dropdown.locator('a[href="/sample/#"]');
   await expect(result).toBeVisible();
-  await expect(dropdown.locator(".suggestion-title")).toHaveCSS("font-weight", "700");
+  await expect(result.locator(".suggestion-title")).toHaveCSS("font-weight", "700");
   await expect(dropdown.locator(".dropdown-menu")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await result.click();
   await expect(page).toHaveURL(/\/sample\/#?$/);
@@ -126,4 +126,25 @@ test("mobile search hides menu items until cancelled", async ({ page }) => {
   await page.locator("#search-cancel-mobile").click();
   await menuToggle.click();
   await expect(menuLink).toBeVisible();
+});
+
+test("the mobile article uses its full column and the desktop sidebar has room", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/sample/");
+  const article = page.locator("article.page");
+  const staticToc = page.locator("#toc-static");
+  const sidebar = page.locator("#toc-auto");
+
+  await expect(staticToc).toBeVisible();
+  await expect(sidebar).toBeHidden();
+  const columnWidth = await page.locator("main").evaluate((main) => getComputedStyle(main).width);
+  await expect(article).toHaveCSS("width", columnWidth);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.reload();
+  await expect(sidebar).toBeVisible();
+  await expect(staticToc).toBeHidden();
+  const articleBox = await article.boundingBox();
+  const sidebarBox = await sidebar.boundingBox();
+  expect(articleBox!.x + articleBox!.width).toBeLessThan(sidebarBox!.x);
 });

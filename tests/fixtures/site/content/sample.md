@@ -1,9 +1,12 @@
 ---
 title: Sample article
 date: 2025-01-01
+type: posts
 ---
 
 This article exercises the theme's Markdown and shortcode styles.
+
+## Fixture details
 
 | Key | Value |
 | --- | --- |

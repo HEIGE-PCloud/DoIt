@@ -14,6 +14,10 @@ type = "fuse"
 [params.search.fuse]
 threshold = 0.3
 
+[params.page.toc]
+enable = true
+keepStatic = false
+
 [[menus.main]]
 name = "Sample article"
 pageRef = "/sample"

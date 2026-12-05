@@ -49,27 +49,7 @@
 }
 
 @utility page-layout {
-  position: relative;
-  max-width: 800px;
-  width: 60%;
-  margin-inline: auto;
-  padding-top: var(--header-height);
-
-  @media (width <= 1440px) {
-    width: 56%;
-  }
-  @media (width <= 1200px) {
-    width: 52%;
-  }
-  @media (width <= 1000px) {
-    width: 80%;
-  }
-  @media (width <= 680px) {
-    width: 100%;
-  }
-  .blur & {
-    filter: blur(1.5px);
-  }
+  @apply tw:relative tw:mx-auto tw:w-full tw:max-w-[800px] tw:pt-(--header-height) tw:[.blur_&]:blur-[1.5px];
 }
 
 /* The autocomplete library creates the dropdown, cursor, and result markup. */

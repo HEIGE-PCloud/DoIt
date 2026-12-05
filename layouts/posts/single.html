@@ -11,16 +11,16 @@
     {{- end -}}
     
     
+    {{- $hasSidebarToc := and $toc.enable (not $toc.keepStatic) -}}
+    {{- $tocTitle := "tw:text-[1.2rem] tw:font-bold tw:uppercase" -}}
     {{- /* Auto TOC */ -}}
-    {{- if $toc.enable | and (eq $toc.keepStatic false) -}}
+    {{- if $hasSidebarToc -}}
     <div class="
-        toc tw:absolute tw:top-40 tw:border-l-4 tw:border-borderColor-default tw:px-[0.8rem]
-        tw:wrap-break-word tw:left-[80%] tw:w-1/5 tw:max-[1440px]:left-[78%] tw:max-[1440px]:w-[22%]
-        tw:max-[1200px]:left-[76%] tw:max-[1200px]:w-[24%] tw:[@media(max-width:1000px)]:hidden
-        tw:[.blur_&]:blur-[1.5px] tw:print:hidden!
+        toc tw:absolute tw:top-40 tw:right-4 tw:hidden tw:w-1/5 tw:border-l-4 tw:border-borderColor-default
+        tw:px-[0.8rem] tw:wrap-break-word tw:lg:block tw:[.blur_&]:blur-[1.5px] tw:print:hidden!
     " id="toc-auto">
-        <h2 class="toc-title">{{ T "contents" }}</h2>
-        <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto">
+        <h2 class="toc-title {{ $tocTitle }} tw:my-[0.8rem]">{{ T "contents" }}</h2>
+        <div class="toc-content tw:text-[1rem]{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto">
             {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
         </div>
     </div>
@@ -31,25 +31,14 @@
     <dialog id="toc-dialog" class="tw:max-w-full tw:w-full tw:max-h-full tw:h-full tw:ml-16">
         <div class="toc tw:mx-4 tw:max-w-full">
             <h2 class="tw:mx-0 tw:my-6 tw:uppercase tw:text-2xl">{{ T "contents" }}</h2>
-            <div class="toc-content">
+            <div class="toc-content tw:text-[1rem]">
                 {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
             </div>
         </div>
     </dialog>
         
         
-    {{- /* TOC Style */ -}}
-    {{- if eq $toc.enable true -}}
-        {{- if eq $toc.keepStatic true -}}
-            <script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "false")</script>
-        {{- else -}}
-            <script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "true")</script>
-        {{- end -}}
-    {{- else if eq $toc.enable false -}}
-        <script>document.getElementsByTagName("main")[0].setAttribute("autoTOC", "false")</script>
-    {{- end -}}
-
-    <article class="page tw:page-layout single tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!">
+    <article class="page tw:page-layout single{{ if $hasSidebarToc }} tw:lg:w-[55%]{{ end }} tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!">
         {{- /* Title */ -}}
         <h1 class="single-title tw:mt-4 tw:mx-0 tw:mb-2 tw:text-[1.6rem] tw:leading-[140%] tw:font-bold" data-pagefind-meta="date:{{- .Site.Params.dateformat | default "2006-01-02" | .PublishDate.Format -}}" data-pagefind-body>{{ .Title }}</h1>
 
@@ -199,19 +188,20 @@
                     {{- range $params.series -}}
                         {{- if . | urlize | eq ($key | urlize) -}}
                             {{- $term := $.Site.GetPage "series" $key -}}
-                            <div class="details series-nav open">
-                                <div class="details-summary series-title">
+                            <div class="details series-nav open tw:my-[0.8rem]">
+                                <div class="details-summary series-title tw:flex tw:justify-between tw:bg-(--code-background-color-darken-6)
+                                    tw:px-3 tw:text-[1.2rem] tw:leading-[2em] tw:font-bold">
                                     <span>{{ T "series" }} - {{ $term.Title }}</span>
                                     <span class="details-icon">{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-right") }}</span>
                                 </div>
-                                <div class="details-content series-content">
+                                <div class="details-content series-content tw:bg-(--code-background-color) tw:text-[1rem]">
                                     <nav>
-                                        <ul>
+                                        <ul class="tw:m-0 tw:list-none tw:py-[0.4rem] tw:pr-4 tw:pl-[1.8rem] tw:indent-[-0.85rem]">
                                             {{- range $value.Pages -}}
                                                 {{- if .LinkTitle | eq $.Title -}}
-                                                    <li><span class="active">{{ .LinkTitle }}</span></li>
+                                                    <li><span class="active tw:font-[bolder] tw:text-fgColor-link tw:before:mr-2 tw:before:text-fgColor-link-hover tw:before:content-['|']">{{ .LinkTitle }}</span></li>
                                                 {{- else }}
-                                                    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+                                                    <li><a href="{{ .RelPermalink }}" class="tw:before:mr-2 tw:before:font-[bolder] tw:before:text-fgColor-link tw:before:content-['|']">{{ .LinkTitle }}</a></li>
                                                 {{- end }}
                                             {{- end -}}
                                         </ul>
@@ -225,12 +215,13 @@
         
         {{- /* Static TOC */ -}}
         {{- if $toc.enable -}}
-            <div class="details toc tw:my-[0.8rem] tw:hidden tw:data-[kept=true]:block tw:[@media(max-width:1000px)]:block tw:print:block!" id="toc-static" data-kept="{{ if $toc.keepStatic }}true{{ end }}">
-                <div class="details-summary toc-title">
+            <div class="details toc tw:group/toc tw:my-[0.8rem]{{ if $hasSidebarToc }} tw:lg:hidden{{ end }} tw:print:block!" id="toc-static" data-kept="{{ if $toc.keepStatic }}true{{ end }}">
+                <div class="details-summary toc-title {{ $tocTitle }} tw:flex tw:justify-between tw:bg-(--code-background-color-darken-6)
+                    tw:px-3 tw:leading-[2em] tw:group-[.open]/toc:bg-bgColor-secondary">
                     <span>{{ T "contents" }}</span>
                     <span class="details-icon">{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-right") }}</span>
                 </div>
-                <div class="details-content toc-content" id="toc-content-static">
+                <div class="details-content toc-content tw:bg-(--code-background-color) tw:text-[1rem]" id="toc-content-static">
                     {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
                 </div>
             </div>

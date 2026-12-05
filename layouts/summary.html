@@ -74,7 +74,8 @@
     </div>
 
     {{- /* Summary content */ -}}
-    <div class="content">
+    <div class="content tw:mt-[0.3rem] tw:w-full tw:overflow-hidden tw:text-ellipsis tw:wrap-break-word
+        tw:text-fgColor-secondary tw:[display:-webkit-box] tw:[-webkit-box-orient:vertical]">
         {{- with .Summary -}}
             {{- dict "Content" . "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
         {{- else -}}
@@ -84,7 +85,7 @@
 
     {{- /* Footer */ -}}
     <div class="post-footer tw:mt-[0.4rem] tw:flex tw:items-center tw:justify-between tw:text-[0.875rem]">
-        <a href="{{ .RelPermalink }}">{{ T "readMore" }}</a>
+        <a href="{{ .RelPermalink }}" class="tw:text-fgColor-link tw:hover:text-fgColor-link-hover tw:active:text-fgColor-link-hover">{{ T "readMore" }}</a>
         {{- with .Params.tags -}}
             <div class="post-tags tw:p-0 tw:max-w-[65%] tw:[&_*]:inline">
                 {{- partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "tags") -}}&nbsp;

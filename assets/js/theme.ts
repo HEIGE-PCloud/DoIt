@@ -597,20 +597,12 @@ function initTablesort() {
 }
 
 function initToc() {
-  const tocCore = document.getElementById("TableOfContents");
-  // Return directly if no toc
-  if (tocCore === null) return;
-  const isTocStatic =
-    window.matchMedia &&
-    window.matchMedia("only screen and (max-width: 1000px)").matches;
+  const toc = document.getElementById("toc-auto");
+  const tocCore = toc?.querySelector("nav");
 
-  if (
-    document.getElementById("toc-static").getAttribute("data-kept") ||
-    isTocStatic
-  ) {
+  if (!toc || !tocCore || getComputedStyle(toc).display === "none") {
     if (window._tocOnScroll) window.scrollEventSet.delete(window._tocOnScroll);
   } else {
-    const toc = document.getElementById("toc-auto");
     const tocLinkElements = tocCore.querySelectorAll("a:first-child");
     const tocLiElements = tocCore.getElementsByTagName("li");
     const headerLinkElements = document.getElementsByClassName(
