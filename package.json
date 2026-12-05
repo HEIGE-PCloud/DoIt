@@ -32,9 +32,9 @@
   },
   "homepage": "https://github.com/HEIGE-PCloud/DoIt#readme",
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@tailwindcss/cli": "^4.3.3",
-    "concurrently": "^10.0.6"
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.0.7"
   },
   "dependencies": {
     "atomic-algolia": "^0.3.19"
