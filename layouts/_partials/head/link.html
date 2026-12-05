@@ -43,11 +43,21 @@
 {{ $style := dict "Source" "css/main.css" "Minify" true "Fingerprint" $fingerprint }}
 {{- partial "plugin/style.html" $style -}}
 
-{{- /* style.min.css */ -}}
-{{- $style := dict "Source" "css/style.scss" "Fingerprint" $fingerprint -}}
-{{- $options := dict "targetPath" "css/style.min.css" "enableSourceMap" true -}}
-{{- $style = dict "Context" . "ToCSS" $options | merge $style -}}
-{{- partial "plugin/style.html" $style -}}
+{{- $styles := slice
+    "tokens" "syntax" "base" "article" "home" "header"
+-}}
+{{- $resources := slice -}}
+{{- range $styles -}}
+    {{- $resources = $resources | append (resources.Get (printf "css/%s.css" .)) -}}
+{{- end -}}
+{{- $style := resources.Concat "css/style.css" $resources -}}
+{{- partial "plugin/style.html" (dict "Resource" $style "Minify" true "Fingerprint" $fingerprint) -}}
+
+{{- range slice "css/_override.css" "css/_custom.css" -}}
+    {{- with resources.Get . -}}
+        {{- partial "plugin/style.html" (dict "Resource" . "Fingerprint" $fingerprint) -}}
+    {{- end -}}
+{{- end -}}
 
 {{- if .Site.Params.enablePWA | and hugo.IsProduction -}}
     {{ $options := dict }}

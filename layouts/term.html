@@ -9,9 +9,9 @@
 
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
-    <div class="page archive">
+    <div class="page tw:page-layout archive">
         {{- /* Title */ -}}
-        <h2 class="single-title">
+        <h2 class="single-title tw:text-right">
             {{- $taxonomy := .Data.Singular -}}
             {{- if eq $taxonomy "category" -}}
                 {{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "folder-open") }}&nbsp;{{ .Title }}
@@ -28,12 +28,12 @@
                         {{- end -}}
                         <br>
                         {{- if .absLink -}}
-                            <a class="author-link-icon" href="{{ .absLink }}" title="Link" rel="icon noopener noreferrer" target="_blank">
+                            <a class="author-link-icon tw:pt-2 tw:text-[1.5rem]" href="{{ .absLink }}" title="Link" rel="icon noopener noreferrer" target="_blank">
                                 {{- partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "link") -}}
                             </a>
                             {{- end -}}
                         {{- if .email -}}
-                            <a class="author-link-icon" href="mailto:{{ .email }}" title="Email" rel="icon noopener noreferrer" target="_blank">
+                            <a class="author-link-icon tw:pt-2 tw:text-[1.5rem]" href="mailto:{{ .email }}" title="Email" rel="icon noopener noreferrer" target="_blank">
                                 {{- partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "envelope") -}}
                             </a>
                         {{- end -}}
@@ -59,24 +59,24 @@
             {{- $taxonomy := .Data.Singular -}}
             {{- if eq $taxonomy "series" -}}
                 {{- range .Paginator.Pages -}}
-                    <div class="archive-item">
-                        <a href="{{ .RelPermalink }}" class="archive-item-link">
+                    <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
+                        <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
                             {{- .Title -}}
                         </a>
-                        <span class="archive-item-date">
+                        <span class="archive-item-date tw:ml-auto tw:min-w-fit tw:text-right tw:tabular-nums tw:text-fgColor-secondary">
                             {{- $.Site.Params.dateFormat | default "2006-01-02" | .Date.Format -}}
                         </span>
                     </div>
                 {{- end -}}
             {{- else -}}
                 {{- range .Paginator.PageGroups -}}
-                    <h3 class="group-title">{{ .Key }}</h3>
+                    <h3 class="group-title tw:mt-6 tw:mb-4">{{ .Key }}</h3>
                     {{- range .Pages -}}
-                        <div class="archive-item">
-                            <a href="{{ .RelPermalink }}" class="archive-item-link">
+                        <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
+                            <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
                                 {{- .Title -}}
                             </a>
-                            <span class="archive-item-date">
+                            <span class="archive-item-date tw:ml-auto tw:min-w-fit tw:text-right tw:tabular-nums tw:text-fgColor-secondary">
                                 {{- $.Site.Params.list.dateFormat | default "01-02" | .Date.Format -}}
                             </span>
                         </div>

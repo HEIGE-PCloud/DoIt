@@ -807,27 +807,6 @@ function initTypeit() {
   }
 }
 
-function initMeta() {
-  function getMeta(metaName) {
-    const metas = document.getElementsByTagName("meta");
-    for (let i = 0; i < metas.length; i++) {
-      if (metas[i].getAttribute("name") === metaName) {
-        return metas[i];
-      }
-    }
-  }
-  const themeColorMeta = getMeta("theme-color");
-  const metaColors = {
-    light: "#f8f8f8",
-    dark: "#161b22",
-  };
-  window._metaThemeColorOnSwitchTheme = () => {
-    themeColorMeta.content = metaColors[document.body.getAttribute("theme")];
-  };
-  window.switchThemeEventSet.add(window._metaThemeColorOnSwitchTheme);
-  window._metaThemeColorOnSwitchTheme();
-}
-
 function onScroll() {
   const backToTop = document.getElementById("back-to-top-button");
   function handleScrollEvent() {
@@ -944,7 +923,6 @@ function init() {
   initMenuMobile();
   initSwitchTheme();
   initSelectTheme();
-  initMeta();
   initSearch();
   initCodeblocks();
   initDetails();

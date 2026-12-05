@@ -1,31 +1,31 @@
 {{- $params := .Params | merge .Site.Params.page -}}
 
-<article class="single summary">
+<article class="single summary tw:border-b-[3px] tw:border-dashed tw:border-borderColor-default tw:pt-4 tw:pb-[0.8rem] tw:text-fgColor-default">
     {{- /* Featured image */ -}}
     {{- $image := "" -}}
     {{- if ($.Site.Params.home.posts.imagePreview | default true) -}}
         {{- $image = $params.featuredImagePreview | default $params.featuredImage -}}
     {{- end -}}
     {{- with $image -}}
-        <div class="featured-image-preview">
+        <div class="featured-image-preview tw:relative tw:mx-auto tw:my-[0.6rem] tw:w-full tw:pt-[30%] tw:transition-transform tw:duration-400 tw:hover:scale-[1.01]">
             <a href="{{ $.RelPermalink }}" aria-label={{ $.Title }}>
                 {{ $optim := slice 
                     (dict "Process" "fill 800x240 Center webp q75" "descriptor" "800w")
                     (dict "Process" "fill 1200x360 Center webp q75" "descriptor" "1200w")
                     (dict "Process" "fill 1600x480 Center webp q75" "descriptor" "1600w") 
                 }}
-                {{- dict "Src" . "Title" $.Title "Resources" $.Resources "Loading" "eager" "Width" "800" "Height" "240" "Sizes" "(max-width: 680px) 100vw, (max-width: 1000px) 80vw, (max-width: 1440px) 56vw, 800px" "OptimConfig" $optim "Alt" (printf "Featured image for %v" $.Title) | partial "plugin/image.html" -}}
+                {{- dict "Src" . "Title" $.Title "Resources" $.Resources "Class" "tw:absolute tw:inset-0 tw:size-full tw:object-cover" "Loading" "eager" "Width" "800" "Height" "240" "Sizes" "(max-width: 680px) 100vw, (max-width: 1000px) 80vw, (max-width: 1440px) 56vw, 800px" "OptimConfig" $optim "Alt" (printf "Featured image for %v" $.Title) | partial "plugin/image.html" -}}
             </a>
         </div>
     {{- end -}}
 
     {{- /* Title */ -}}
-    <h1 class="single-title">
+    <h1 class="single-title tw:mx-0 tw:my-[0.4rem] tw:text-[1.25rem] tw:leading-[140%] tw:font-bold">
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h1>
 
     {{- /* Meta */ -}}
-    <div class="post-meta">
+    <div class="post-meta tw:text-[0.875rem] tw:text-fgColor-secondary tw:[&_span]:inline-block">
         <span class="post-author">
             {{- partial "meta/author" . }}
         </span>
@@ -83,10 +83,10 @@
     </div>
 
     {{- /* Footer */ -}}
-    <div class="post-footer">
+    <div class="post-footer tw:mt-[0.4rem] tw:flex tw:items-center tw:justify-between tw:text-[0.875rem]">
         <a href="{{ .RelPermalink }}">{{ T "readMore" }}</a>
         {{- with .Params.tags -}}
-            <div class="post-tags">
+            <div class="post-tags tw:p-0 tw:max-w-[65%] tw:[&_*]:inline">
                 {{- partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "tags") -}}&nbsp;
                 {{- range $index, $value := . -}}
                     {{- if gt $index 0 }},&nbsp;{{ end -}}

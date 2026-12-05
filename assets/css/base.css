@@ -1,0 +1,68 @@
+@layer base {
+  html {
+    interpolate-size: allow-keywords;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5rem;
+    overflow: overlay;
+  }
+  ::selection {
+    background-color: var(--selection-bgColor);
+  }
+  a, a::before, a::after {
+    text-decoration: none;
+    color: var(--fgColor-default);
+  }
+  a:active, a:hover {
+    color: var(--global-link-hover-color);
+  }
+  img {
+    object-fit: cover;
+  }
+}
+
+img.emoji {
+  height: 1em;
+  width: 1em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.1em;
+  display: inline-block !important;
+}
+
+svg.icon {
+  display: inline-block;
+  height: 1em;
+  width: 1.25em;
+  vertical-align: -0.125em;
+  text-align: center;
+}
+
+svg.icon path {
+  fill: currentColor;
+}
+
+.details .details-summary:hover {
+  cursor: pointer;
+}
+.details .details-icon > svg {
+  color: var(--fgColor-secondary);
+  transition: transform 0.2s ease;
+}
+.details .details-content {
+  max-height: 0;
+  overflow-y: hidden;
+  transition: max-height 0.5s ease-out;
+}
+.details.open .details-icon > svg {
+  transform: rotate(90deg);
+}
+.details.open .details-content {
+  max-height: none;
+}
+
+.cc-window.cc-banner .cc-btn {
+  color: var(--fgColor-default);
+}
+.cc-window.cc-banner .cc-btn:hover, .cc-window.cc-banner .cc-btn:focus {
+  background-color: var(--cookie-background-color);
+}

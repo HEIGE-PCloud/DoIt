@@ -1,0 +1,17 @@
+title = "DoIt UI test site"
+defaultContentLanguage = "en"
+
+[params]
+defaultTheme = "light"
+
+[[menus.main]]
+name = "Sample article"
+pageRef = "/sample"
+
+[params.comment]
+enable = true
+
+[params.comment.valine]
+enable = true
+appId = "fixture"
+appKey = "fixture"

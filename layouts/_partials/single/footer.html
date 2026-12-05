@@ -1,9 +1,12 @@
 {{- $params := .Scratch.Get "params" -}}
 
-<div class="post-footer" id="post-footer">
-    <div class="post-info">
-        <div class="post-info-line">
-            <div class="post-info-mod">
+<div class="post-footer tw:mt-12" id="post-footer">
+    <div class="post-info tw:border-b tw:border-borderColor-default tw:pt-4 tw:pb-[0.3rem]">
+        <div class="post-info-line tw:flex tw:justify-between">
+            <div class="
+                post-info-mod tw:text-[0.8em] tw:text-fgColor-secondary tw:[&_a]:text-fgColor-link
+                tw:[&_a:hover]:text-fgColor-link-hover tw:[&_a:active]:text-fgColor-link-hover
+            ">
                 <span>
                     {{- with .Site.Params.dateformat | default "2006-01-02" | .Lastmod.Format -}}
                         {{- dict "Date" . | T "updatedOnDate" -}}
@@ -17,7 +20,10 @@
                     {{- end -}}
                 </span>
             </div>
-            <div class="post-info-license">
+            <div class="
+                post-info-license tw:text-[0.8em] tw:text-fgColor-secondary tw:[&_a]:text-fgColor-link
+                tw:[&_a:hover]:text-fgColor-link-hover tw:[&_a:active]:text-fgColor-link-hover
+            ">
                 {{- with $params.license | string -}}
                     <span>
                         {{- . | safeHTML -}}
@@ -25,8 +31,11 @@
                 {{- end -}}
             </div>
         </div>
-        <div class="post-info-line tw:print:hidden!">
-            <div class="post-info-md">
+        <div class="post-info-line tw:print:hidden! tw:flex tw:justify-between">
+            <div class="
+                post-info-md tw:w-fit tw:text-[0.8rem] tw:[&_a]:text-fgColor-link
+                tw:[&_a:hover]:text-fgColor-link-hover tw:[&_a:active]:text-fgColor-link-hover
+            ">
                 {{- if  .IsPage -}}
                     {{- $post_info := slice -}}
                     {{- if $params.linktomarkdown -}}
@@ -64,14 +73,14 @@
                     {{- end -}}
                 {{- end -}}
             </div>
-            <div class="post-info-share">
+            <div class="post-info-share tw:inline-flex tw:justify-center tw:[&_a_*]:align-text-bottom tw:[&_button_*]:align-text-bottom">
                 {{- partial "plugin/share.html" . -}}
             </div>
         </div>
     </div>
 
-    <div class="post-info-more">
-        <div class="post-tags">
+    <div class="post-info-more tw:flex tw:justify-between tw:pt-[0.3rem] tw:pb-4 tw:text-[0.9rem]">
+        <div class="post-tags tw:max-w-[65%] tw:[&_*]:inline">
             {{- with .Params.tags -}}
                 {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "tags") }}&nbsp;
                 {{- range $index, $value := . -}}
@@ -86,12 +95,18 @@
         </div>
     </div>
 
-    <div class="post-nav tw:print:hidden">
+    <div class="post-nav tw:print:hidden tw:flow-root">
         {{- if .PrevInSection -}}
-            <a href="{{ .PrevInSection.RelPermalink }}" class="prev" rel="prev" title="{{ .PrevInSection.Title }}">{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-left") }}{{ .PrevInSection.Title }}</a>
+            <a href="{{ .PrevInSection.RelPermalink }}" class="
+                prev tw:float-left tw:text-[1rem] tw:font-semibold tw:transition-transform tw:duration-300
+                tw:ease-out tw:hover:-translate-x-1
+            " rel="prev" title="{{ .PrevInSection.Title }}">{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-left") }}{{ .PrevInSection.Title }}</a>
         {{- end -}}
         {{ if .NextInSection }}
-            <a href="{{ .NextInSection.RelPermalink }}" class="next" rel="next" title="{{ .NextInSection.Title }}">{{ .NextInSection.Title }}{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-right") }}</a>
+            <a href="{{ .NextInSection.RelPermalink }}" class="
+                next tw:float-right tw:text-[1rem] tw:font-semibold tw:transition-transform tw:duration-300
+                tw:ease-out tw:hover:translate-x-1
+            " rel="next" title="{{ .NextInSection.Title }}">{{ .NextInSection.Title }}{{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "angle-right") }}</a>
         {{- end -}}
     </div>
 </div>

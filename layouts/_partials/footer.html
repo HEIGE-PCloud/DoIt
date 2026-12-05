@@ -1,9 +1,9 @@
 {{- if ne .Site.Params.footer.enable false -}}
-    <footer class="footer">
-        <div class="footer-container">
+    <footer class="footer tw:h-fit tw:w-full tw:py-4 tw:text-center tw:leading-5 tw:[.blur_&]:blur-[1.5px]">
+        <div class="footer-container tw:text-sm/5">
             {{- /* Custom Content */ -}}
             {{- with .Site.Params.footer.custom -}}
-                <div class="footer-line">
+                <div class="footer-line tw:w-full">
                     {{- safeHTML . -}}
                 </div>
             {{- end -}}
@@ -26,11 +26,11 @@
                 {{- $post_info = $post_info | append $e -}}
             {{- end -}}
             {{- with $post_info -}}
-                <div class="footer-line">
+                <div class="footer-line tw:w-full">
                     {{ delimit . "&nbsp;|&nbsp;" | safeHTML }}
                 </div>
             {{- end -}}
-            <div class="footer-line">
+            <div class="footer-line tw:w-full">
                 {{- /* Copyright year */ -}}
                 {{- if ne .Site.Params.footer.copyright false -}}
                     {{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "copyright") }}
@@ -53,11 +53,11 @@
 
                 {{- /* ICP */ -}}
                 {{- with .Site.Params.footer.icp -}}
-                    <span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br">
+                    <span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br tw:hidden">
                     <span class="icp">{{ . | safeHTML }}</span>
                 {{- end -}}
             </div>
-            <div class="footer-line">
+            <div class="footer-line tw:w-full">
                 {{- /* 不蒜子 */ -}}
                 {{- if eq .Site.Params.ibruce.enable true -}}
                     {{/*  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
@@ -73,7 +73,7 @@
                     <script>document.write(unescape("%3Cspan id='cnzz_stat_icon_{{ .Site.Params.cnzz.id }}'%3E%3C/span%3E%3Cscript src='https://s4.cnzz.com/z_stat.php%3Fid%3D{{ .Site.Params.cnzz.id }}%26online%3D1%26show%3Dline' type='text/javascript'%3E%3C/script%3E"));</script>
                 {{- end -}}
             </div>
-            <div class="footer-line">
+            <div class="footer-line tw:w-full">
             </div>
         </div>
         {{- /* PWA */ -}}

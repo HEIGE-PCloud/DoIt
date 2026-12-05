@@ -19,7 +19,6 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: "latest"
-          extended: true
 
       - name: Build
         run: |

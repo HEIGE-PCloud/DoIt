@@ -1,5 +1,6 @@
 {{- if gt .Paginator.TotalPages 1 -}}
-    <ul class="pagination">
+    {{- $itemStyle := "tw:relative tw:mx-5 tw:inline tw:pb-[3px] tw:[&.disabled]:hidden tw:before:left-1/2 tw:after:right-1/2 tw:[&:is(:hover,.active)_a]:text-(--pagination-link-hover-color) tw:[&::before,&::after]:absolute tw:[&::before,&::after]:bottom-0 tw:[&::before,&::after]:h-[3px] tw:[&::before,&::after]:w-0 tw:[&::before,&::after]:bg-(--pagination-link-hover-color) tw:[&::before,&::after]:transition-[width] tw:[&::before,&::after]:duration-300 tw:[&:hover::before,&:hover::after]:w-1/2 tw:[&.active::before,&.active::after]:w-3/5 tw:before:content-[''] tw:after:content-['']" -}}
+    <ul class="pagination tw:flex tw:w-full tw:list-none tw:justify-center tw:whitespace-nowrap tw:pt-4">
         {{- .Scratch.Set "paginator.ellipsed" false -}}
         {{- range $.Paginator.Pagers -}}
             {{- $right := sub .TotalPages .PageNumber -}}
@@ -13,15 +14,15 @@
                 {{- $.Scratch.Set "paginator.ellipsed" true -}}
             {{- end -}}
             {{- if $showNumber -}}
-                <li class="page-item {{ if eq . $.Paginator }}active{{ end }}">
+                <li class="page-item {{ $itemStyle }} {{ if eq . $.Paginator }}active{{ end }}">
                     <span class="page-link">
-                        <a href="{{ .URL }}">
+                        <a class="tw:p-[5px] tw:text-[0.8rem] tw:font-bold tw:tracking-[0.1rem] tw:text-fgColor-secondary tw:transition-colors tw:duration-300" href="{{ .URL }}">
                             {{- .PageNumber -}}
                         </a>
                     </span>
                 </li>
             {{- else if ($.Scratch.Get "paginator.shouldEllipse") -}}
-                <li class="page-item ">
+                <li class="page-item {{ $itemStyle }}">
                     <span class="page-link" aria-hidden="true">&hellip;</span>
                 </li>
             {{- end -}}
