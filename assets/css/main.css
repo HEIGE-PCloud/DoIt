@@ -1,4 +1,4 @@
-/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -868,7 +868,7 @@
   }
   .tw\:tabular-nums {
     --tw-numeric-spacing: tabular-nums;
-    font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
   }
   .tw\:opacity-0 {
     opacity: 0%;
@@ -961,25 +961,25 @@
     -webkit-user-select: none;
     user-select: none;
   }
-  .tw\:group-\[\.is-closed\]\:max-h-0\!:is(:where(.tw\:group):is(.is-closed) *) {
+  :is(:where(.tw\:group):is(.is-closed) .tw\:group-\[\.is-closed\]\:max-h-0\!) {
     max-height: 0px !important;
   }
-  .tw\:group-\[\.is-open\]\:block:is(:where(.tw\:group):is(.is-open) *) {
+  :is(:where(.tw\:group):is(.is-open) .tw\:group-\[\.is-open\]\:block) {
     display: block;
   }
-  .tw\:group-\[\.is-open\]\:hidden:is(:where(.tw\:group):is(.is-open) *) {
+  :is(:where(.tw\:group):is(.is-open) .tw\:group-\[\.is-open\]\:hidden) {
     display: none;
   }
-  .tw\:group-\[\.is-open\]\:rotate-90:is(:where(.tw\:group):is(.is-open) *) {
+  :is(:where(.tw\:group):is(.is-open) .tw\:group-\[\.is-open\]\:rotate-90) {
     rotate: 90deg;
   }
-  .tw\:group-\[\.is-wrap\]\:text-wrap:is(:where(.tw\:group):is(.is-wrap) *) {
+  :is(:where(.tw\:group):is(.is-wrap) .tw\:group-\[\.is-wrap\]\:text-wrap) {
     text-wrap: wrap;
   }
-  .tw\:group-\[\.is-wrap\]\:text-fgColor-link:is(:where(.tw\:group):is(.is-wrap) *) {
+  :is(:where(.tw\:group):is(.is-wrap) .tw\:group-\[\.is-wrap\]\:text-fgColor-link) {
     color: var(--fgColor-link);
   }
-  .tw\:group-\[\.show-line-numbers\]\:text-fgColor-link:is(:where(.tw\:group):is(.show-line-numbers) *) {
+  :is(:where(.tw\:group):is(.show-line-numbers) .tw\:group-\[\.show-line-numbers\]\:text-fgColor-link) {
     color: var(--fgColor-link);
   }
   .tw\:before\:left-1\/2::before {
@@ -1256,7 +1256,7 @@
   }
   .blur .tw\:\[\.blur_\&\]\:blur-\[1\.5px\] {
     --tw-blur: blur(1.5px);
-    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   @media (max-width:1000px) {
     .tw\:\[\@media\(max-width\:1000px\)\]\:block {
@@ -1534,7 +1534,7 @@
   }
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-translate-x: 0;
       --tw-translate-y: 0;
