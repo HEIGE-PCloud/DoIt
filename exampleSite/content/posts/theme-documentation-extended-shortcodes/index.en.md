@@ -27,17 +27,7 @@ math:
 
 {{< version 0.2.0 changed >}}
 
-{{< admonition >}}
-Hugo **extended** version is necessary for `style` shortcode.
-{{< /admonition >}}
-
-`style` is a shortcode to insert custom style in your post.
-
-The `style` shortcode has two positional parameters.
-
-The **first** one is the custom style content,
-which supports nesting syntax in [{{< fa-icon brands sass >}} SASS](https://sass-lang.com/documentation/style-rules/declarations#nesting)
-and `&` referring to this parent HTML element.
+The `style` shortcode applies scoped CSS to part of a post. Its first positional parameter accepts CSS declarations and [native CSS nesting](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting/Using_CSS_nesting). Use `&` to refer to the wrapper. Convert Sass-specific syntax in existing shortcode calls to CSS.
 
 And the **second** one is the tag name of the HTML element wrapping the content you want to change the style, and whose default value is `div`.
 

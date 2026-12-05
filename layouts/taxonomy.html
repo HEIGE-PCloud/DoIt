@@ -6,36 +6,36 @@
     {{- $taxonomies := .Data.Plural -}}
     {{- $type := .Type -}}
 
-    <div class="page archive">
+    <div class="page tw:page-layout archive">
         {{- /* Title */ -}}
-        <h2 class="single-title">
+        <h2 class="single-title tw:text-right">
             {{- .Params.Title | default (T $taxonomies) | default $taxonomies | dict "Some" | T "allSome" -}}
         </h2>
 
         {{- /* Categories Page */ -}}
         {{- if eq $taxonomies "categories" -}}
             {{- $terms := .Data.Terms.ByCount -}}
-            <div class="categories-card">
+            <div class="categories-card tw:mx-auto tw:mt-12 tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:leading-[1.6rem]">
                 {{- range $terms -}}
                     {{- $term := .Term -}}
                     {{- $pages := .Pages -}}
                     {{- with $.Site.GetPage "taxonomy" (printf "%v/%v" $type $term) -}}
-                    <div class="card-item">
-                        <div class="card-item-wrapper">
-                            <h3 class="card-item-title">
+                    <div class="card-item tw:relative tw:mt-8 tw:flex tw:min-h-40 tw:w-[45%] tw:items-start tw:px-[2%] tw:text-left tw:text-[0.875rem] tw:[@media(max-width:680px)]:w-full">
+                        <div class="card-item-wrapper tw:w-full tw:overflow-hidden tw:[&_span]:float-right tw:[&_span]:pr-4">
+                            <h3 class="card-item-title tw:mt-4 tw:mb-3 tw:inline-block tw:text-[1.2rem] tw:font-bold">
                                 <a href="{{ .RelPermalink }}">
                                     {{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "folder") }}&nbsp;{{ .Page.Title }} <sup>{{- len $pages -}}</sup>
                                 </a>
                             </h3>
                             {{- range first 5 $pages -}}
-                                <div class="archive-item">
-                                    <a href="{{ .RelPermalink }}" class="archive-item-link">
+                                <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
+                                    <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
                                         {{- .Title -}}
                                     </a>
                                 </div>
                             {{- end -}}
                             {{- if gt (len $pages) 5 -}}
-                                <span class="more-post">
+                                <span class="more-post tw:text-right">
                                     <a href="{{ .RelPermalink }}" class="more-single-link">{{ T "more" }} >></a>
                                 </span>
                             {{- end -}}
@@ -48,27 +48,27 @@
         {{- /* Series Page */ -}}
         {{- else if eq $taxonomies "series" -}}
             {{- $terms := .Data.Terms.ByCount -}}
-            <div class="series-card">
+            <div class="series-card tw:mx-auto tw:mt-12 tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:leading-[1.6rem]">
                 {{- range $terms -}}
                     {{- $term := .Term -}}
                     {{- $pages := .Pages -}}
                     {{- with $.Site.GetPage "taxonomy" (printf "%v/%v" $type $term) -}}
-                    <div class="card-item">
-                        <div class="card-item-wrapper">
-                            <h3 class="card-item-title">
+                    <div class="card-item tw:relative tw:mt-8 tw:flex tw:min-h-40 tw:w-[45%] tw:items-start tw:px-[2%] tw:text-left tw:text-[0.875rem] tw:[@media(max-width:680px)]:w-full">
+                        <div class="card-item-wrapper tw:w-full tw:overflow-hidden tw:[&_span]:float-right tw:[&_span]:pr-4">
+                            <h3 class="card-item-title tw:mt-4 tw:mb-3 tw:inline-block tw:text-[1.2rem] tw:font-bold">
                                 <a href="{{ .RelPermalink }}">
                                     {{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "folder") }}&nbsp;{{ .Page.Title }} <sup>{{- len $pages -}}</sup>
                                 </a>
                             </h3>
                             {{- range first 5 $pages -}}
-                                <div class="archive-item">
-                                    <a href="{{ .RelPermalink }}" class="archive-item-link">
+                                <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
+                                    <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
                                         {{- .Title -}}
                                     </a>
                                 </div>
                             {{- end -}}
                             {{- if gt (len $pages) 5 -}}
-                                <span class="more-post">
+                                <span class="more-post tw:text-right">
                                     <a href="{{ .RelPermalink }}" class="more-single-link">{{ T "more" }} >></a>
                                 </span>
                             {{- end -}}
@@ -81,27 +81,27 @@
         {{- /* Author Page */ -}}
         {{- else if eq $taxonomies "authors" -}}
             {{- $terms := .Data.Terms.Alphabetical -}}
-            <div class="author-card">
+            <div class="author-card tw:mx-auto tw:mt-12 tw:flex tw:flex-wrap tw:items-start tw:justify-between tw:leading-[1.6rem]">
                 {{- range $terms -}}
                     {{- $term := .Term -}}
                     {{- $pages := .Pages -}}
                     {{- with $.Site.GetPage "taxonomy" (printf "%v/%v" $type $term) -}}
-                    <div class="card-item">
-                        <div class="card-item-wrapper">
-                            <h3 class="card-item-title">
+                    <div class="card-item tw:relative tw:mt-8 tw:flex tw:min-h-40 tw:w-[45%] tw:items-start tw:px-[2%] tw:text-left tw:text-[0.875rem] tw:[@media(max-width:680px)]:w-full">
+                        <div class="card-item-wrapper tw:w-full tw:overflow-hidden tw:[&_span]:float-right tw:[&_span]:pr-4">
+                            <h3 class="card-item-title tw:mt-4 tw:mb-3 tw:inline-block tw:text-[1.2rem] tw:font-bold">
                                 <a href="{{ .RelPermalink }}">
                                     &nbsp;{{ .Page.Title }} <sup>{{- len $pages -}}</sup>
                                 </a>
                             </h3>
                             {{- range first 5 $pages -}}
-                                <div class="archive-item">
-                                    <a href="{{ .RelPermalink }}" class="archive-item-link">
+                                <div class="archive-item tw:my-1 tw:ml-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-x-4">
+                                    <a href="{{ .RelPermalink }}" class="archive-item-link tw:min-w-[10%] tw:overflow-hidden tw:text-ellipsis tw:text-fgColor-default tw:hover:text-(--global-link-hover-color)">
                                         {{- .Title -}}
                                     </a>
                                 </div>
                             {{- end -}}
                             {{- if gt (len $pages) 5 -}}
-                                <span class="more-post">
+                                <span class="more-post tw:text-right">
                                     <a href="{{ .RelPermalink }}" class="more-single-link">{{ T "more" }} >></a>
                                 </span>
                             {{- end -}}
@@ -113,9 +113,9 @@
 
         {{- /* Tag Cloud Page */ -}}
         {{- else if eq $taxonomies "tags" -}}
-            <div class="tag-cloud-tags">
+            <div class="tag-cloud-tags tw:my-[10px]">
                 {{- range $.Site.Taxonomies.tags.ByCount -}}
-                    <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <sup>{{ .Count }}</sup></a>
+                    <a class="tw:relative tw:mx-2.5 tw:my-[5px] tw:inline-block tw:wrap-break-word tw:transition-transform tw:duration-300 tw:ease-out tw:hover:scale-120 tw:focus:scale-120 tw:active:scale-120" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <sup class="tw:text-fgColor-secondary">{{ .Count }}</sup></a>
                 {{- end -}}
             </div>
         {{- end -}}

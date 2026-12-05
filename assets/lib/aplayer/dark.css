@@ -1,0 +1,71 @@
+[theme=dark] .aplayer,
+[theme=dark] .aplayer .aplayer-body,
+[theme=dark] .aplayer .aplayer-list {
+  background-color: var(--bgColor-surface);
+}
+
+[theme=dark] .aplayer.aplayer-withlist .aplayer-info {
+  border-bottom-color: var(--borderColor-default);
+}
+
+[theme=dark] .aplayer.aplayer-fixed .aplayer-list {
+  border-color: var(--borderColor-default);
+}
+
+[theme=dark] .aplayer .aplayer-info {
+  border-top-color: var(--bgColor-surface);
+}
+
+[theme=dark] .aplayer .aplayer-music .aplayer-title,
+[theme=dark] .aplayer .aplayer-music .aplayer-author,
+[theme=dark] .aplayer .aplayer-lrc p,
+[theme=dark] .aplayer .aplayer-list li {
+  color: var(--fgColor-default);
+}
+
+[theme=dark] .aplayer .aplayer-controller .aplayer-time,
+[theme=dark] .aplayer .aplayer-list li .aplayer-list-index,
+[theme=dark] .aplayer .aplayer-list li .aplayer-list-author {
+  color: var(--fgColor-secondary);
+}
+
+[theme=dark] .aplayer .aplayer-controller .aplayer-time .aplayer-icon path,
+[theme=dark] .aplayer .aplayer-miniswitcher .aplayer-icon path {
+  fill: var(--fgColor-secondary);
+}
+
+[theme=dark] .aplayer .aplayer-list::-webkit-scrollbar-thumb {
+  background-color: var(--fgColor-muted);
+}
+
+[theme=dark] .aplayer .aplayer-list::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fgColor-secondary);
+}
+
+[theme=dark] .aplayer .aplayer-list li {
+  border-top-color: var(--borderColor-default);
+}
+
+[theme=dark] .aplayer .aplayer-list li:hover {
+  background-color: var(--button-default-bgColor-hover);
+}
+
+[theme=dark] .aplayer .aplayer-list li.aplayer-list-light {
+  background-color: var(--bgColor-neutral-muted);
+}
+
+[theme=dark] .aplayer .aplayer-lrc {
+  text-shadow: -1px -1px 0 var(--borderColor-default);
+}
+
+[theme=dark] .aplayer .aplayer-lrc::before {
+  background: linear-gradient(var(--bgColor-surface), transparent);
+}
+
+[theme=dark] .aplayer .aplayer-lrc::after {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bgColor-surface) 80%, transparent));
+}
+
+[theme=dark] .aplayer .aplayer-miniswitcher {
+  background-color: var(--button-default-bgColor-rest);
+}

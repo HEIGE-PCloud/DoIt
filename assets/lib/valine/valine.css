@@ -1,0 +1,22 @@
+.v[data-class=v] .vbtn {
+  color: var(--fgColor-default);
+}
+.v[data-class=v] .vicon {
+  fill: var(--fgColor-default);
+}
+.v[data-class=v] code, .v[data-class=v] pre {
+  background-color: var(--code-background-color);
+}
+.v[data-class=v] .status-bar, .v[data-class=v] .veditor, .v[data-class=v] .vinput, .v[data-class=v] p, .v[data-class=v] pre code {
+  color: var(--fgColor-default);
+}
+.v[data-class=v] .vcards .vcard .vh, .v[data-class=v] .vcards .vcard .vquote {
+  border: none;
+}
+.v[data-class=v] .vcards .vcard .vcontent.expand:after {
+  color: var(--fgColor-default);
+  background: var(--bgColor-default);
+}
+.v[data-class=v] .vcards .vcard .vcontent.expand::before {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bgColor-default) 90%, transparent));
+}

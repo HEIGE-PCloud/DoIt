@@ -1,11 +1,11 @@
 {{- $profile := .Site.Params.home.profile -}}
-<div class="home-profile">
+<div class="home-profile tw:pb-2 tw:text-center tw:translate-y-[16vh] tw:[[data-posts]_&]:translate-y-0 tw:[[data-posts]_&]:pt-8">
     {{- $avatar := $profile.avatarURL -}}
     {{- with $profile.gravatarEmail -}}
     {{- $avatar = md5 . | printf "https://www.gravatar.com/avatar/%v?s=240&d=mp" -}}
     {{- end -}}
     {{- if $avatar -}}
-    <div class="home-avatar">
+    <div class="home-avatar tw:p-2">
         {{- $menus := $.Site.Menus.main | default slice -}}
         {{- $optim := slice 
             (dict "Process" "fill center 96x96 webp q75" "descriptor" "96w")
@@ -21,22 +21,22 @@
                 {{- $url = . -}}
             {{- end -}}
             <a href="{{ $url }}" {{ with .Title | default .Name }} title="{{ . }}" {{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank" {{ end }}>
-                {{- dict "Src" $avatar "Height" "100" "Width" "100" "Loading" "eager" "OptimConfig" $optim "Alt" "Home avatar" | partial "plugin/image.html" -}}
+                {{- dict "Src" $avatar "Height" "100" "Width" "100" "Loading" "eager" "Class" "tw:inline-block tw:mx-auto tw:h-auto tw:w-32 tw:[[data-posts]_&]:w-24 tw:rounded-full tw:shadow-[0_0_0_0.3618em_#0000000d] tw:transition-transform tw:duration-400 tw:hover:-translate-y-3" "OptimConfig" $optim "Alt" "Home avatar" | partial "plugin/image.html" -}}
             </a>
         {{- else -}}
-            {{- dict "Src" $avatar "Height" "100" "Width" "100" "Loading" "eager" "OptimConfig" $optim "Alt" "Home avatar" | partial "plugin/image.html" -}}
+            {{- dict "Src" $avatar "Height" "100" "Width" "100" "Loading" "eager" "Class" "tw:inline-block tw:mx-auto tw:h-auto tw:w-32 tw:[[data-posts]_&]:w-24 tw:rounded-full tw:shadow-[0_0_0_0.3618em_#0000000d] tw:transition-transform tw:duration-400 tw:hover:-translate-y-3" "OptimConfig" $optim "Alt" "Home avatar" | partial "plugin/image.html" -}}
         {{- end -}}
     </div>
     {{- end -}}
 
     {{- with $profile.title -}}
-    <h1 class="home-title">
+    <h1 class="home-title tw:m-0 tw:p-2 tw:text-[1.25rem] tw:font-bold">
         {{- . | safeHTML -}}
     </h1>
     {{- end -}}
 
     {{- with $profile.subtitle -}}
-    <h2 class="home-subtitle">
+    <h2 class="home-subtitle tw:m-0 tw:p-2 tw:text-[1rem] tw:font-normal">
         {{- if $profile.typeit -}}
         {{- $id := dict "Content" . "Scratch" $.Scratch | partial "function/id.html" -}}
         <div id="{{ $id }}" class="typeit"></div>
@@ -48,7 +48,7 @@
     {{- end -}}
 
     {{- if $profile.social -}}
-    <div class="links">
+    <div class="links tw:p-2 tw:text-[1.5rem] tw:[&_a_*]:align-text-bottom tw:[&_img]:h-6 tw:[&_img]:px-1">
         {{- $socialMap := resources.Get "data/social.yml" | transform.Unmarshal -}}
         {{- $socialArr := slice -}}
         {{- range $key, $value := .Site.Params.social -}}
@@ -96,7 +96,7 @@
     {{- end -}}
 
     {{- with $profile.disclaimer -}}
-    <h3 class="home-disclaimer">
+    <h3 class="home-disclaimer tw:m-0 tw:p-2 tw:text-base/6 tw:font-normal tw:text-fgColor-secondary">
         {{- . | safeHTML -}}
     </h3>
     {{- end -}}

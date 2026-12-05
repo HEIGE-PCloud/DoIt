@@ -31,16 +31,7 @@ math:
 
 {{< version 0.2.0 changed >}}
 
-{{< admonition >}}
-Hugo **extended** 版本对于 `style` shortcode 是必需的.
-{{< /admonition >}}
-
-`style` shortcode 用来在你的文章中插入自定义样式.
-
-`style` shortcode 有两个位置参数.
-
-第一个参数是自定义样式的内容. 它支持 [{{< fa-icon brands sass >}} SASS](https://sass-lang.com/documentation/style-rules/declarations#nesting) 中的嵌套语法,
-并且 `&` 指代这个父元素.
+`style` shortcode 用于为文章的一部分添加作用域内的 CSS 样式。第一个位置参数接受 CSS 声明及[原生 CSS 嵌套](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_nesting/Using_CSS_nesting)，其中 `&` 表示包裹元素。请将原有调用中的 Sass 专有语法转换为 CSS。
 
 第二个参数是包裹你要更改样式的内容的 HTML 标签, 默认值是 `div`.
 
