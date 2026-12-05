@@ -71,3 +71,43 @@
     filter: blur(1.5px);
   }
 }
+
+/* The autocomplete library creates the dropdown, cursor, and result markup. */
+@utility search-results {
+  & .dropdown-menu {
+    @apply tw:right-0! tw:bg-bgColor-default;
+  }
+  & .suggestions {
+    @apply tw:max-h-[calc(100vh-var(--header-height))] tw:overflow-y-auto;
+  }
+  & .suggestion {
+    @apply tw:px-4 tw:py-3 tw:hover:cursor-default;
+  }
+  & .suggestion.cursor {
+    @apply tw:bg-(--code-background-color-darken-5);
+  }
+  & .suggestion-title {
+    @apply tw:inline-block tw:max-w-3/4 tw:truncate tw:text-[1rem] tw:font-bold tw:hover:cursor-pointer;
+  }
+  & .suggestion-date {
+    @apply tw:float-right tw:text-right tw:text-[0.875rem] tw:text-fgColor-secondary;
+  }
+  & .suggestion-context {
+    @apply tw:line-clamp-2 tw:leading-5 tw:wrap-break-word tw:text-fgColor-secondary;
+  }
+  & .suggestion em {
+    @apply tw:bg-selection-bgColor tw:not-italic;
+  }
+  & .search-empty {
+    @apply tw:p-4 tw:text-center;
+  }
+  & .search-query {
+    @apply tw:text-(--search-empty-font-color) tw:font-bold;
+  }
+  & .search-footer {
+    @apply tw:float-right tw:px-4 tw:py-2 tw:text-[0.8rem] tw:text-fgColor-secondary;
+  }
+  & .search-footer a {
+    @apply tw:text-[1rem] tw:text-fgColor-link tw:no-underline tw:hover:text-fgColor-link-hover tw:active:text-fgColor-link-hover;
+  }
+}

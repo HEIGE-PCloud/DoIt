@@ -93,3 +93,37 @@ test("desktop and mobile language selectors open the translated page", async ({ 
   await page.locator("#language-select-mobile").selectOption({ label: "English" });
   await expect(page).toHaveURL("/sample/");
 });
+
+test("desktop search expands and styles its results", async ({ page }) => {
+  await page.goto("/");
+  const input = page.locator("#search-input-desktop");
+  await expect(input).toHaveCSS("width", "40px");
+  await page.locator("#search-toggle-desktop").click();
+  await expect(input).toHaveCSS("width", "384px");
+  await expect(input).toHaveAttribute("role", "combobox");
+
+  await input.fill("Sample article");
+  const dropdown = page.locator("#search-dropdown-desktop");
+  const result = dropdown.getByRole("link", { name: "Sample article" });
+  await expect(result).toBeVisible();
+  await expect(dropdown.locator(".suggestion-title")).toHaveCSS("font-weight", "700");
+  await expect(dropdown.locator(".dropdown-menu")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await result.click();
+  await expect(page).toHaveURL(/\/sample\/#?$/);
+  await expect(page.getByRole("heading", { name: "Sample article", level: 1 })).toBeVisible();
+});
+
+test("mobile search hides menu items until cancelled", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menuToggle = page.locator("#menu-toggle-mobile");
+  const menuLink = page.locator("#menu-mobile").getByRole("link", { name: "Sample article" });
+  await menuToggle.click();
+  await expect(menuLink).toBeVisible();
+
+  await page.locator("#search-input-mobile").click();
+  await expect(menuLink).toBeHidden();
+  await page.locator("#search-cancel-mobile").click();
+  await menuToggle.click();
+  await expect(menuLink).toBeVisible();
+});

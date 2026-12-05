@@ -1,8 +1,18 @@
 title = "DoIt UI test site"
 defaultContentLanguage = "en"
 
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
 [params]
 defaultTheme = "light"
+
+[params.search]
+enable = true
+type = "fuse"
+
+[params.search.fuse]
+threshold = 0.3
 
 [[menus.main]]
 name = "Sample article"
