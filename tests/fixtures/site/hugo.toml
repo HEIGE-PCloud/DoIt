@@ -15,3 +15,9 @@ enable = true
 enable = true
 appId = "fixture"
 appKey = "fixture"
+
+[languages.en]
+label = "English"
+
+[languages.fr]
+label = "Français"

@@ -44,6 +44,19 @@ function initMenuMobile() {
   window.clickMaskEventSet.add(window._menuMobileOnClickMask);
 }
 
+function initLanguageSelect() {
+  for (const select of document.querySelectorAll<HTMLSelectElement>(
+    "select.language-select",
+  )) {
+    select.addEventListener("change", () => {
+      const target = new URL(select.value, window.location.href);
+      if (target.protocol === "https:" || target.protocol === "http:") {
+        window.location.assign(target.href);
+      }
+    });
+  }
+}
+
 /**
  * Set the color theme
  * @param {string} theme
@@ -921,6 +934,7 @@ function init() {
   window.resizeEventSet = new Set();
   window.clickMaskEventSet = new Set();
   initMenuMobile();
+  initLanguageSelect();
   initSwitchTheme();
   initSelectTheme();
   initSearch();

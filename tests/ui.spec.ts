@@ -81,3 +81,15 @@ test("Hugo publishes CSS for enabled integrations", async ({ request }) => {
     expect(await stylesheet.text()).toContain(token);
   }
 });
+
+test("desktop and mobile language selectors open the translated page", async ({ page }) => {
+  await page.goto("/sample/");
+  await page.locator("#language-select-desktop").selectOption({ label: "Français" });
+  await expect(page).toHaveURL("/fr/sample/");
+  await expect(page.getByRole("heading", { name: "Article exemple" })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#menu-toggle-mobile").click();
+  await page.locator("#language-select-mobile").selectOption({ label: "English" });
+  await expect(page).toHaveURL("/sample/");
+});

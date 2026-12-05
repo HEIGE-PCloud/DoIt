@@ -53,8 +53,7 @@
                 <div class="menu-item language tw:inline-block">
                     {{- .Language.Label -}}
                     {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "chevron-right") }}
-                    <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" {{ printf "aria-label=%q" (T "selectLanguage") | safeHTMLAttr }} id="language-select-desktop"
-                        onchange="location = this.value;">
+                    <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" {{ printf "aria-label=%q" (T "selectLanguage") | safeHTMLAttr }} id="language-select-desktop">
                         {{- if eq .Kind "404" -}}
                         {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                         {{- range hugo.Sites -}}
@@ -200,10 +199,10 @@
             </button>
             {{- end -}}
             {{- if hugo.IsMultilingual -}}
-            <div class="menu-item tw:w-full" title="{{ T " selectLanguage" }}">
+            <div class="menu-item tw:w-full" title="{{ T `selectLanguage` }}">
                 {{- .Language.Label -}}
                 {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "chevron-right") }}
-                <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" title="{{ T " selectLanguage" }}" onchange="location = this.value;">
+                <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" aria-label="{{ T `selectLanguage` }}" id="language-select-mobile">
                     {{- if eq .Kind "404" -}}
                     {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                     {{- range hugo.Sites -}}
