@@ -9,26 +9,11 @@ on:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest]
-        hugo_version: ["latest"]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Hugo setup
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: ${{ matrix.hugo_version }}
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "latest"
-
-      - name: Install dependencies
-        run: npm install
+      - uses: cachix/install-nix-action@v32
 
       - name: Build
-        run: npm run build
+        run: nix run .#ci --no-update-lock-file

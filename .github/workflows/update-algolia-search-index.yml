@@ -15,15 +15,10 @@ jobs:
           submodules: true # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0 # Fetch all history for .GitInfo and .Lastmod
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "latest"
+      - uses: cachix/install-nix-action@v32
 
       - name: Build
-        run: |
-          npm install
-          npm run build
+        run: nix run .#ci --no-update-lock-file
 
       - name: Update Algolia Index (en)
         env:
@@ -31,8 +26,7 @@ jobs:
           ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
           ALGOLIA_INDEX_NAME: "en_index"
           ALGOLIA_INDEX_FILE: "./exampleSite/public/index.json"
-        run: |
-          npm run algolia
+        run: nix run .#update-algolia-index --no-update-lock-file
 
       - name: Update Algolia Index (zh_cn)
         env:
@@ -40,5 +34,4 @@ jobs:
           ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
           ALGOLIA_INDEX_NAME: "zh_cn_index"
           ALGOLIA_INDEX_FILE: "./exampleSite/public/zh-cn/index.json"
-        run: |
-          npm run algolia
+        run: nix run .#update-algolia-index --no-update-lock-file
