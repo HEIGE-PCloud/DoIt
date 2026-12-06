@@ -51,9 +51,6 @@
             npm exec -- playwright install --with-deps --only-shell chromium
             npm run test:ui -- "$@"
           '';
-          build-pages = app "doit-build-pages" ''
-            hugo --logLevel info --minify --source=exampleSite --themesDir ../.. "$@"
-          '';
           update-algolia-index = app "doit-update-algolia-index" ''
             npm run algolia
           '';
