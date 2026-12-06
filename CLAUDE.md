@@ -30,12 +30,11 @@ npm run format
 # W3C HTML validation (requires Docker)
 npm run validate
 
-# UI tests (Hugo must be on PATH)
-npx playwright install --only-shell chromium
-npm run test:ui
+# UI tests (Nix supplies Hugo, Playwright, and Chromium)
+nix run .#test-ui
 ```
 
-Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the development environment via direnv. GitHub Actions uses the same pinned Hugo and Node packages through flake apps. Run `nix run .#ci` for the production build or `nix run .#test-ui` for the browser checks, including Chromium setup.
+Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the development environment via direnv. GitHub Actions uses the same pinned Hugo and Node packages through flake apps. Run `nix run .#ci` for the production build or `nix run .#test-ui` for the browser checks, using the Playwright runner and matching Chromium from Nixpkgs.
 
 ## Architecture
 
