@@ -1,5 +1,5 @@
 {
-  description = "Example JavaScript development environment for Zero to Nix";
+  description = "DoIt development and CI environments";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -19,16 +19,18 @@
       });
     in
     {
-      devShells = forAllSystems ({ pkgs }: {
-        default = pkgs.mkShell {
-          packages = with pkgs; [
-            nodejs_24
-            hugo
-          ];
-          shellHook = ''
-            npm install
-          '';
-        };
-      });
+      devShells = forAllSystems ({ pkgs }:
+        let
+          tools = with pkgs; [ nodejs_24 hugo ];
+        in
+        {
+          ci = pkgs.mkShell { packages = tools; };
+          default = pkgs.mkShell {
+            packages = tools;
+            shellHook = ''
+              npm install
+            '';
+          };
+        });
     };
 }

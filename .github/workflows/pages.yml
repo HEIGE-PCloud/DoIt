@@ -30,20 +30,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "latest"
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
+      - uses: cachix/install-nix-action@v32
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
       - name: Build with Hugo
-        run: hugo --logLevel info --minify --source=exampleSite --themesDir ../.. --baseURL=https://pages.hugodoit.com
+        run: nix develop .#ci --no-update-lock-file --command hugo --logLevel info --minify --source=exampleSite --themesDir ../.. --baseURL=https://pages.hugodoit.com
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
