@@ -29,8 +29,8 @@
 {{- $title := .Title | default (T $type) -}}
 {{- $open := .Open | default true -}}
 
-<div class="details admonition {{ $type }}{{ if $open | ne false }} open{{ end }}">
-    <div class="details-summary admonition-title">
+<div class="details admonition tw:relative tw:my-4 tw:overflow-auto tw:border-l-4 tw:border-(--admonition-accent) tw:bg-(--admonition-tint) tw:px-3 tw:last:mb-3 {{ $type }}{{ if $open | ne false }} open{{ end }}">
+    <div class="details-summary admonition-title tw:-mx-3 tw:border-b tw:border-(--admonition-tint) tw:bg-(--admonition-title-bg) tw:px-[1.8rem] tw:py-1 tw:font-bold">
         <span class="icon">
             {{- partial "plugin/fontawesome.html" (index $iconMap $type | default (index $iconMap "note")) -}}
         </span>
@@ -40,4 +40,4 @@
         </span>
     </div>
     <div class="details-content">
-        <div class="admonition-content">
+        <div class="admonition-content tw:py-2">

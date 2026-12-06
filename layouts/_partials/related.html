@@ -4,10 +4,10 @@
 {{ with $related }}
 
 <h2>{{- T "relatedContent" -}}</h2>
-<div class="related-container">
+<div class="related-container tw:flex tw:h-[280px] tw:w-full tw:overflow-x-scroll">
     {{ range . }}
         {{- $params := .Params | merge .Site.Params.page -}}
-        <div class="related-item-container">
+        <div class="related-item-container tw:relative tw:mr-5 tw:h-[270px] tw:min-w-[300px] tw:grow tw:basis-[350px] tw:bg-(--bgColor-surface)">
             {{ $relPermalink := .RelPermalink}}
             {{- $image := $params.featuredImagePreview | default $params.featuredImage -}}
             {{- $height := "auto" -}}
@@ -28,14 +28,17 @@
                 {{- $width = .Width -}}
             {{- end -}}
             {{- with $image -}}
-            <div class="related-image">
+            <div class="
+                related-image tw:transition-transform tw:duration-400 tw:hover:scale-[1.01]
+                tw:[&_img]:h-[200px] tw:[&_img]:w-full tw:[&_img]:object-cover
+            ">
                 <a href="{{ $relPermalink }}">
                     {{- dict "Src" $image "Height" "200" "Width" "400" "Alt" ($.Description | default $.Title) | partial "plugin/image.html" -}}
                 </a>
             </div>
             {{- end -}}
-            <h2 class="related-title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <h2 class="related-title tw:absolute tw:top-[210px] tw:m-2.5 tw:w-[95%] tw:truncate tw:text-[1.25rem] tw:leading-[140%]">
+                <a href="{{ .RelPermalink }}" class="tw:text-(--related-color) tw:hover:text-(--related-hover-color)">{{ .Title }}</a>
             </h2>
         </div>
     {{ end }}

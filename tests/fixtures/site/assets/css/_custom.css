@@ -1,0 +1,4 @@
+/* Exercise the site-level customization hook. */
+h1 {
+  text-decoration-line: underline;
+}

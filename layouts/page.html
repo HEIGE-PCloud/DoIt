@@ -3,15 +3,15 @@
 {{- define "content" -}}
     {{- .Page.Scratch.Set "enableTablesort" true -}}
     {{- $params := .Scratch.Get "params" -}}
-    <div class="page single special tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!">
+    <div class="page tw:page-layout single special tw:print:w-full! tw:print:max-w-none! tw:print:m-0! tw:print:p-0!">
         {{- /* Title */ -}}
-        <h1 class="single-title">
+        <h1 class="single-title tw:mt-4 tw:mx-0 tw:mb-2 tw:text-[1.6rem] tw:leading-[140%] tw:font-bold tw:text-right">
             {{- .Title -}}
         </h1>
 
         {{- /* Subtitle */ -}}
         {{- with $params.subtitle -}}
-            <h2 class="single-subtitle">{{ . }}</h2>
+            <h2 class="single-subtitle tw:mx-0 tw:my-[0.4rem] tw:text-[1.2rem] tw:leading-none tw:font-normal tw:italic tw:text-right">{{ . }}</h2>
         {{- end -}}
 
         {{- /* Content */ -}}

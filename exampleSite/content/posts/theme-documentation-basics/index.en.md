@@ -32,10 +32,6 @@ Just install latest version of [{{< fa-icon regular file-archive >}} Hugo (> 0.1
 Since [WebP Image Processing](https://gohugo.io/content-management/image-processing/#quality) was introduced in the [Hugo 0.122.0](https://github.com/gohugoio/hugo/releases/tag/v0.122.0), this theme only supports Hugo versions above **0.122.0**.
 {{< /admonition >}}
 
-{{< admonition tip "Hugo extended version is recommended" >}}
-Since some features of this theme need to processes {{< fa-icon brands sass >}} SCSS to {{< fa-icon brands css3 >}} CSS, it is recommended to use Hugo **extended** version for better experience.
-{{< /admonition >}}
-
 ## Installation
 
 The following steps are here to help you initialize your new website. If you don’t know Hugo at all, we strongly suggest you learn more about it by following this [great documentation for beginners](https://gohugo.io/getting-started/quick-start/).
@@ -1045,26 +1041,23 @@ Customize `browserconfig.xml` and `site.webmanifest` to set theme-color and back
 
 ### Style Customization
 
-{{< version 0.2.8 changed >}}
+Put these files in `assets/css` at the root of your Hugo site.
 
-{{< admonition >}}
-Hugo **extended** version is necessary for the style customization.
-{{< /admonition >}}
+- `_override.css` sets theme tokens from `themes/DoIt/assets/css/tokens.css`. Use `:root` for defaults and `html.dark` for dark-mode values. Tailwind utilities and article styles share these tokens.
+- `_custom.css` adds site-specific rules and loads after the theme styles and token overrides.
 
-**DoIt** theme has been built to be as configurable as possible by defining custom `.scss` style files.
+```css
+:root {
+  --fgColor-link: #2563eb;
+  --font-code: "Fira Mono", Menlo, Consolas, monospace;
+}
 
-The directory including the custom `.scss` style files is `assets/css` relative to **your project root directory**.
-
-In `assets/css/_override.scss`, you can override the variables in `themes/DoIt/assets/css/_variables.scss` to customize the style.
-
-Here is a example:
-
-```scss
-@import url('https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap&subset=latin-ext');
-$code-font-family: Fira Mono, Source Code Pro, Menlo, Consolas, Monaco, monospace;
+html.dark {
+  --fgColor-link: #93c5fd;
+}
 ```
 
-In `assets/css/_custom.scss`, you can add some css style code to customize the style.
+When upgrading a site with `_override.scss` or `_custom.scss`, move the rules to the corresponding CSS files. Replace Sass variables with CSS custom properties and convert any Sass-only syntax.
 
 ## Multilingual and i18n
 

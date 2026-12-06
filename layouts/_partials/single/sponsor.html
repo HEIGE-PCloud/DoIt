@@ -9,8 +9,11 @@
 {{- $authors := .Params.authors -}}
 
 {{- if $enable -}}
-    <div class="sponsor tw:print:hidden">
-        <div class="sponsor-avatar">
+    <div class="sponsor tw:print:hidden tw:pt-[50px] tw:text-center">
+        <div class="
+            sponsor-avatar tw:[&_img]:m-2.5 tw:[&_img]:inline-block tw:[&_img]:size-24 tw:[&_img]:rounded-full
+            tw:[&_img]:shadow-[0_0_0_0.3618em_#0000000d]
+        ">
             {{- if $authors -}}
                 {{- $lang := ( $.Params.lang | default $.Lang ) -}}
                 {{- range $i, $name := $authors -}}
@@ -30,15 +33,19 @@
             {{- end -}}
         </div>
         {{- with $bio -}}
-            <p class="sponsor-bio"><em>{{- . -}}</em></p>
+            <p class="sponsor-bio tw:mx-auto tw:my-2.5 tw:w-1/4 tw:max-[1000px]:w-1/2 tw:max-[680px]:w-3/4"><em>{{- . -}}</em></p>
         {{- end -}}
         {{- if $custom -}}
-            <div class="sponsor-custom">
+            <div class="sponsor-custom tw:mx-auto tw:my-[30px] tw:block">
                 {{- $custom | safeHTML -}}
             </div>
         {{- else -}}
-            <a href="{{- $link -}}" title="Sponsor" target="_blank" class="sponsor-button" rel="noopener noreferrer">
-                <span style="color: #ec6cb9;">{{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "heart") }}</span>
+            <a href="{{- $link -}}" title="Sponsor" target="_blank" class="
+                sponsor-button tw:mx-auto tw:my-[15px] tw:inline-block tw:bg-button-default-bgColor-rest
+                tw:px-2.5 tw:py-[5px] tw:transition-transform tw:duration-400 tw:hover:scale-105
+                tw:hover:bg-button-default-bgColor-hover tw:[&_span]:align-middle
+            " rel="noopener noreferrer">
+                <span class="tw:text-[#ec6cb9]">{{ partial "plugin/fontawesome.html" (dict "Style" "regular" "Icon" "heart") }}</span>
                 <span>{{- T "sponsor" -}}</span>
             </a>
         {{- end -}}

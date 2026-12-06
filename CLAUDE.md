@@ -30,11 +30,12 @@ npm run format
 # W3C HTML validation (requires Docker)
 npm run validate
 
-# Visual regression tests (requires Hugo running)
-npx playwright test
+# UI tests (Hugo 0.170.0 must be on PATH)
+npx playwright install --only-shell chromium
+npm run test:ui
 ```
 
-Hugo requires the **extended** version 0.146.0 or higher. Nix users: `flake.nix` provides the full environment automatically via direnv.
+Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the full environment automatically via direnv.
 
 ## Architecture
 
@@ -56,12 +57,12 @@ Hugo requires the **extended** version 0.146.0 or higher. Nix users: `flake.nix`
 
 ### How It Fits Together
 
-Hugo processes `layouts/` templates, which pull in partials from `_partials/`. CSS is compiled by Tailwind CLI (configured via `package.json` scripts). JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is used for the GitHub Pages demo and Playwright visual tests.
+Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is used for the GitHub Pages demo.
 
 ### Tailwind CSS
 
-The theme uses Tailwind CSS v4. All classes use the `tw:` prefix (e.g., `tw:flex`, `tw:text-lg`). The Tailwind config/entry point lives in `assets/css/`.
+The theme uses Tailwind CSS v4. All classes use the `tw:` prefix (e.g., `tw:flex`, `tw:text-lg`). Use utilities in templates and plain CSS for generated Markdown and third-party markup. Both use the shared variables in `assets/css/tokens.css`. Run `npm run build:tailwind` after changing utilities in templates or the Tailwind entry point, and include the resulting `main.css` changes.
 
 ### Testing
 
-Playwright visual regression tests live in `tests/visual.spec.ts`. They spin up a Hugo server at `http://127.0.0.1:1313` and take screenshots across Chromium, Firefox, WebKit, and mobile viewports. Snapshots are stored in `tests/visual.spec.ts-snapshots/`. Note: tests are currently disabled in CI (`if: false` in `.github/workflows/playwright.yml`).
+Playwright runs `tests/ui.spec.ts` in Chromium. It builds `tests/fixtures/site/` once in a temporary directory and serves the generated output on port 4173. The same suite runs on pull requests to main via `.github/workflows/playwright.yml`.

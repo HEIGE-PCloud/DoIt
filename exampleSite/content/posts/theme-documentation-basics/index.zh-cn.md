@@ -32,10 +32,6 @@ toc:
 由于 [WebP 图像处理](https://gohugo.io/content-management/image-processing/#quality) 在 [Hugo 0.122.0版本](https://github.com/gohugoio/hugo/releases/tag/v0.122.0) 中被引入, 本主题只支持高于 **0.122.0** 的 Hugo 版本.
 {{< /admonition >}}
 
-{{< admonition tip "推荐使用 Hugo extended 版本" >}}
-由于这个主题的一些特性需要将 {{< fa-icon brands sass >}} SCSS 转换为 {{< fa-icon brands css3 >}} CSS, 推荐使用 Hugo **extended** 版本来获得更好的使用体验.
-{{< /admonition >}}
-
 ## 安装
 
 以下步骤可帮助你初始化新网站. 如果你根本不了解 Hugo, 我们强烈建议你按照此 [快速入门文档](https://gohugo.io/getting-started/quick-start/) 进一步了解它.
@@ -1047,26 +1043,23 @@ series = "series"
 
 ### 自定义样式
 
-{{< version 0.2.8 changed >}}
+请将以下文件放在 Hugo 网站根目录下的 `assets/css` 中。
 
-{{< admonition >}}
-Hugo **extended** 版本对于自定义样式是必需的.
-{{< /admonition >}}
+- 在 `_override.css` 中覆盖 `themes/DoIt/assets/css/tokens.css` 中定义的主题变量。用 `:root` 设置默认值，用 `html.dark` 设置深色模式的值。Tailwind 工具类和文章样式共用这些变量。
+- 在 `_custom.css` 中添加站点样式。此文件在主题样式及变量覆盖之后加载。
 
-通过定义自定义 `.scss` 样式文件, **DoIt** 主题支持可配置的样式.
+```css
+:root {
+  --fgColor-link: #2563eb;
+  --font-code: "Fira Mono", Menlo, Consolas, monospace;
+}
 
-包含自定义 `.scss` 样式文件的目录相对于 **你的项目根目录** 的路径为 `assets/css`.
-
-在 `assets/css/_override.scss` 中, 你可以覆盖 `themes/DoIt/assets/css/_variables.scss` 中的变量以自定义样式.
-
-这是一个例子:
-
-```scss
-@import url('https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap&subset=latin-ext');
-$code-font-family: Fira Mono, Source Code Pro, Menlo, Consolas, Monaco, monospace;
+html.dark {
+  --fgColor-link: #93c5fd;
+}
 ```
 
-在 `assets/css/_custom.scss` 中, 你可以添加一些 CSS 样式代码以自定义样式.
+如果旧站点使用 `_override.scss` 或 `_custom.scss`，升级时请将规则移到对应的 CSS 文件，改用 CSS 自定义属性，并转换 Sass 专有语法。
 
 ## 多语言和 i18n
 

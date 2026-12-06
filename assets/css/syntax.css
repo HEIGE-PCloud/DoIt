@@ -1,0 +1,816 @@
+/* Background */
+.light .bg {
+  color: #4c4f69;
+  background-color: #eff1f5;
+}
+/* PreWrapper */
+.light .chroma {
+  color: #4c4f69;
+  background-color: #eff1f5;
+}
+/* Other */
+/* Error */
+.light .chroma .err {
+  color: #d20f39;
+}
+/* CodeLine */
+/* LineLink */
+.light .chroma .lnlinks {
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+}
+/* LineTableTD */
+.light .chroma .lntd {
+  vertical-align: top;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineTable */
+.light .chroma .lntable {
+  border-spacing: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineHighlight */
+.light .chroma .hl {
+  background-color: #bcc0cc;
+}
+/* LineNumbersTable */
+.light .chroma .lnt {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #8c8fa1;
+}
+/* LineNumbers */
+.light .chroma .ln {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #8c8fa1;
+}
+/* Line */
+.light .chroma .line {
+  display: flex;
+}
+/* Keyword */
+.light .chroma .k {
+  color: #8839ef;
+}
+/* KeywordConstant */
+.light .chroma .kc {
+  color: #fe640b;
+}
+/* KeywordDeclaration */
+.light .chroma .kd {
+  color: #d20f39;
+}
+/* KeywordNamespace */
+.light .chroma .kn {
+  color: #179299;
+}
+/* KeywordPseudo */
+.light .chroma .kp {
+  color: #8839ef;
+}
+/* KeywordReserved */
+.light .chroma .kr {
+  color: #8839ef;
+}
+/* KeywordType */
+.light .chroma .kt {
+  color: #d20f39;
+}
+/* Name */
+/* NameAttribute */
+.light .chroma .na {
+  color: #1e66f5;
+}
+/* NameBuiltin */
+.light .chroma .nb {
+  color: #04a5e5;
+}
+/* NameBuiltinPseudo */
+.light .chroma .bp {
+  color: #04a5e5;
+}
+/* NameClass */
+.light .chroma .nc {
+  color: #df8e1d;
+}
+/* NameConstant */
+.light .chroma .no {
+  color: #df8e1d;
+}
+/* NameDecorator */
+.light .chroma .nd {
+  color: #1e66f5;
+  font-weight: bold;
+}
+/* NameEntity */
+.light .chroma .ni {
+  color: #179299;
+}
+/* NameException */
+.light .chroma .ne {
+  color: #fe640b;
+}
+/* NameFunction */
+.light .chroma .nf {
+  color: #1e66f5;
+}
+/* NameFunctionMagic */
+.light .chroma .fm {
+  color: #1e66f5;
+}
+/* NameLabel */
+.light .chroma .nl {
+  color: #04a5e5;
+}
+/* NameNamespace */
+.light .chroma .nn {
+  color: #fe640b;
+}
+/* NameOther */
+/* NameProperty */
+.light .chroma .py {
+  color: #fe640b;
+}
+/* NameTag */
+.light .chroma .nt {
+  color: #8839ef;
+}
+/* NameVariable */
+.light .chroma .nv {
+  color: #dc8a78;
+}
+/* NameVariableClass */
+.light .chroma .vc {
+  color: #dc8a78;
+}
+/* NameVariableGlobal */
+.light .chroma .vg {
+  color: #dc8a78;
+}
+/* NameVariableInstance */
+.light .chroma .vi {
+  color: #dc8a78;
+}
+/* NameVariableMagic */
+.light .chroma .vm {
+  color: #dc8a78;
+}
+/* Literal */
+/* LiteralDate */
+/* LiteralString */
+.light .chroma .s {
+  color: #40a02b;
+}
+/* LiteralStringAffix */
+.light .chroma .sa {
+  color: #d20f39;
+}
+/* LiteralStringBacktick */
+.light .chroma .sb {
+  color: #40a02b;
+}
+/* LiteralStringChar */
+.light .chroma .sc {
+  color: #40a02b;
+}
+/* LiteralStringDelimiter */
+.light .chroma .dl {
+  color: #1e66f5;
+}
+/* LiteralStringDoc */
+.light .chroma .sd {
+  color: #9ca0b0;
+}
+/* LiteralStringDouble */
+.light .chroma .s2 {
+  color: #40a02b;
+}
+/* LiteralStringEscape */
+.light .chroma .se {
+  color: #1e66f5;
+}
+/* LiteralStringHeredoc */
+.light .chroma .sh {
+  color: #9ca0b0;
+}
+/* LiteralStringInterpol */
+.light .chroma .si {
+  color: #40a02b;
+}
+/* LiteralStringOther */
+.light .chroma .sx {
+  color: #40a02b;
+}
+/* LiteralStringRegex */
+.light .chroma .sr {
+  color: #179299;
+}
+/* LiteralStringSingle */
+.light .chroma .s1 {
+  color: #40a02b;
+}
+/* LiteralStringSymbol */
+.light .chroma .ss {
+  color: #40a02b;
+}
+/* LiteralNumber */
+.light .chroma .m {
+  color: #fe640b;
+}
+/* LiteralNumberBin */
+.light .chroma .mb {
+  color: #fe640b;
+}
+/* LiteralNumberFloat */
+.light .chroma .mf {
+  color: #fe640b;
+}
+/* LiteralNumberHex */
+.light .chroma .mh {
+  color: #fe640b;
+}
+/* LiteralNumberInteger */
+.light .chroma .mi {
+  color: #fe640b;
+}
+/* LiteralNumberIntegerLong */
+.light .chroma .il {
+  color: #fe640b;
+}
+/* LiteralNumberOct */
+.light .chroma .mo {
+  color: #fe640b;
+}
+/* Operator */
+.light .chroma .o {
+  color: #04a5e5;
+  font-weight: bold;
+}
+/* OperatorWord */
+.light .chroma .ow {
+  color: #04a5e5;
+  font-weight: bold;
+}
+/* Punctuation */
+/* Comment */
+.light .chroma .c {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentHashbang */
+.light .chroma .ch {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentMultiline */
+.light .chroma .cm {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentSingle */
+.light .chroma .c1 {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentSpecial */
+.light .chroma .cs {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentPreproc */
+.light .chroma .cp {
+  color: #9ca0b0;
+  font-style: italic;
+}
+/* CommentPreprocFile */
+.light .chroma .cpf {
+  color: #9ca0b0;
+  font-weight: bold;
+  font-style: italic;
+}
+/* Generic */
+/* GenericDeleted */
+.light .chroma .gd {
+  color: #d20f39;
+  background-color: #ccd0da;
+}
+/* GenericEmph */
+.light .chroma .ge {
+  font-style: italic;
+}
+/* GenericError */
+.light .chroma .gr {
+  color: #d20f39;
+}
+/* GenericHeading */
+.light .chroma .gh {
+  color: #fe640b;
+  font-weight: bold;
+}
+/* GenericInserted */
+.light .chroma .gi {
+  color: #40a02b;
+  background-color: #ccd0da;
+}
+/* GenericOutput */
+/* GenericPrompt */
+/* GenericStrong */
+.light .chroma .gs {
+  font-weight: bold;
+}
+/* GenericSubheading */
+.light .chroma .gu {
+  color: #fe640b;
+  font-weight: bold;
+}
+/* GenericTraceback */
+.light .chroma .gt {
+  color: #d20f39;
+}
+/* GenericUnderline */
+.light .chroma .gl {
+  text-decoration: underline;
+}
+/* TextWhitespace */
+/* Background */
+.dark .bg {
+  color: #abb2bf;
+  background-color: #282c34;
+}
+/* PreWrapper */
+.dark .chroma {
+  color: #abb2bf;
+  background-color: #282c34;
+}
+/* Other */
+/* Error */
+/* CodeLine */
+/* LineLink */
+.dark .chroma .lnlinks {
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+}
+/* LineTableTD */
+.dark .chroma .lntd {
+  vertical-align: top;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineTable */
+.dark .chroma .lntable {
+  border-spacing: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+/* LineHighlight */
+.dark .chroma .hl {
+  background-color: #3d4148;
+}
+/* LineNumbersTable */
+.dark .chroma .lnt {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #55595f;
+}
+/* LineNumbers */
+.dark .chroma .ln {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0 0.4em 0 0.4em;
+  color: #55595f;
+}
+/* Line */
+.dark .chroma .line {
+  display: flex;
+}
+/* Keyword */
+.dark .chroma .k {
+  color: #c678dd;
+}
+/* KeywordConstant */
+.dark .chroma .kc {
+  color: #e5c07b;
+}
+/* KeywordDeclaration */
+.dark .chroma .kd {
+  color: #c678dd;
+}
+/* KeywordNamespace */
+.dark .chroma .kn {
+  color: #c678dd;
+}
+/* KeywordPseudo */
+.dark .chroma .kp {
+  color: #c678dd;
+}
+/* KeywordReserved */
+.dark .chroma .kr {
+  color: #c678dd;
+}
+/* KeywordType */
+.dark .chroma .kt {
+  color: #e5c07b;
+}
+/* Name */
+.dark .chroma .n {
+  color: #e06c75;
+}
+/* NameAttribute */
+.dark .chroma .na {
+  color: #e06c75;
+}
+/* NameBuiltin */
+.dark .chroma .nb {
+  color: #e5c07b;
+}
+/* NameBuiltinPseudo */
+.dark .chroma .bp {
+  color: #e06c75;
+}
+/* NameClass */
+.dark .chroma .nc {
+  color: #e5c07b;
+}
+/* NameConstant */
+.dark .chroma .no {
+  color: #e06c75;
+}
+/* NameDecorator */
+.dark .chroma .nd {
+  color: #61afef;
+}
+/* NameEntity */
+.dark .chroma .ni {
+  color: #e06c75;
+}
+/* NameException */
+.dark .chroma .ne {
+  color: #e06c75;
+}
+/* NameFunction */
+.dark .chroma .nf {
+  color: #61afef;
+  font-weight: bold;
+}
+/* NameFunctionMagic */
+.dark .chroma .fm {
+  color: #56b6c2;
+  font-weight: bold;
+}
+/* NameLabel */
+.dark .chroma .nl {
+  color: #e06c75;
+}
+/* NameNamespace */
+.dark .chroma .nn {
+  color: #e06c75;
+}
+/* NameOther */
+.dark .chroma .nx {
+  color: #e06c75;
+}
+/* NameProperty */
+.dark .chroma .py {
+  color: #e06c75;
+}
+/* NameTag */
+.dark .chroma .nt {
+  color: #e06c75;
+}
+/* NameVariable */
+.dark .chroma .nv {
+  color: #e06c75;
+}
+/* NameVariableClass */
+.dark .chroma .vc {
+  color: #e06c75;
+}
+/* NameVariableGlobal */
+.dark .chroma .vg {
+  color: #e06c75;
+}
+/* NameVariableInstance */
+.dark .chroma .vi {
+  color: #e06c75;
+}
+/* NameVariableMagic */
+.dark .chroma .vm {
+  color: #e06c75;
+}
+/* Literal */
+/* LiteralDate */
+/* LiteralString */
+.dark .chroma .s {
+  color: #98c379;
+}
+/* LiteralStringAffix */
+.dark .chroma .sa {
+  color: #98c379;
+}
+/* LiteralStringBacktick */
+.dark .chroma .sb {
+  color: #98c379;
+}
+/* LiteralStringChar */
+.dark .chroma .sc {
+  color: #98c379;
+}
+/* LiteralStringDelimiter */
+.dark .chroma .dl {
+  color: #98c379;
+}
+/* LiteralStringDoc */
+.dark .chroma .sd {
+  color: #98c379;
+}
+/* LiteralStringDouble */
+.dark .chroma .s2 {
+  color: #98c379;
+}
+/* LiteralStringEscape */
+.dark .chroma .se {
+  color: #98c379;
+}
+/* LiteralStringHeredoc */
+.dark .chroma .sh {
+  color: #98c379;
+}
+/* LiteralStringInterpol */
+.dark .chroma .si {
+  color: #98c379;
+}
+/* LiteralStringOther */
+.dark .chroma .sx {
+  color: #98c379;
+}
+/* LiteralStringRegex */
+.dark .chroma .sr {
+  color: #98c379;
+}
+/* LiteralStringSingle */
+.dark .chroma .s1 {
+  color: #98c379;
+}
+/* LiteralStringSymbol */
+.dark .chroma .ss {
+  color: #98c379;
+}
+/* LiteralNumber */
+.dark .chroma .m {
+  color: #d19a66;
+}
+/* LiteralNumberBin */
+.dark .chroma .mb {
+  color: #d19a66;
+}
+/* LiteralNumberFloat */
+.dark .chroma .mf {
+  color: #d19a66;
+}
+/* LiteralNumberHex */
+.dark .chroma .mh {
+  color: #d19a66;
+}
+/* LiteralNumberInteger */
+.dark .chroma .mi {
+  color: #d19a66;
+}
+/* LiteralNumberIntegerLong */
+.dark .chroma .il {
+  color: #d19a66;
+}
+/* LiteralNumberOct */
+.dark .chroma .mo {
+  color: #d19a66;
+}
+/* Operator */
+.dark .chroma .o {
+  color: #56b6c2;
+}
+/* OperatorWord */
+.dark .chroma .ow {
+  color: #56b6c2;
+}
+/* Punctuation */
+/* Comment */
+.dark .chroma .c {
+  color: #7f848e;
+}
+/* CommentHashbang */
+.dark .chroma .ch {
+  color: #7f848e;
+}
+/* CommentMultiline */
+.dark .chroma .cm {
+  color: #7f848e;
+}
+/* CommentSingle */
+.dark .chroma .c1 {
+  color: #7f848e;
+}
+/* CommentSpecial */
+.dark .chroma .cs {
+  color: #7f848e;
+}
+/* CommentPreproc */
+.dark .chroma .cp {
+  color: #7f848e;
+}
+/* CommentPreprocFile */
+.dark .chroma .cpf {
+  color: #7f848e;
+}
+/* Generic */
+/* GenericDeleted */
+.dark .chroma .gd {
+  color: #e06c75;
+}
+/* GenericEmph */
+/* GenericError */
+/* GenericHeading */
+/* GenericInserted */
+.dark .chroma .gi {
+  color: #98c379;
+  font-weight: bold;
+}
+/* GenericOutput */
+/* GenericPrompt */
+/* GenericStrong */
+/* GenericSubheading */
+/* GenericTraceback */
+/* GenericUnderline */
+/* TextWhitespace */
+.dark .gist .highlight {
+  background: #141414;
+}
+.dark .gist .blob-num,
+.dark .gist .blob-code-inner,
+.dark .gist .highlight,
+.dark .gist .pl-enm,
+.dark .gist .pl-ko,
+.dark .gist .pl-mo,
+.dark .gist .pl-mp1 .pl-sf,
+.dark .gist .pl-ms,
+.dark .gist .pl-pdc1,
+.dark .gist .pl-scp,
+.dark .gist .pl-smc,
+.dark .gist .pl-som,
+.dark .gist .pl-va,
+.dark .gist .pl-vpf,
+.dark .gist .pl-vpu,
+.dark .gist .pl-mdr {
+  color: #aab1bf;
+}
+.dark .gist .pl-mb,
+.dark .gist .pl-pdb {
+  font-weight: 700;
+}
+.dark .gist .pl-c,
+.dark .gist .pl-c span,
+.dark .gist .pl-pdc {
+  color: #5b6270;
+  font-style: italic;
+}
+.dark .gist .pl-sr .pl-cce {
+  color: #56b5c2;
+  font-weight: 400;
+}
+.dark .gist .pl-ef,
+.dark .gist .pl-en,
+.dark .gist .pl-enf,
+.dark .gist .pl-eoai,
+.dark .gist .pl-kos,
+.dark .gist .pl-mh .pl-pdh,
+.dark .gist .pl-mr {
+  color: #61afef;
+}
+.dark .gist .pl-ens,
+.dark .gist .pl-vi {
+  color: #be5046;
+}
+.dark .gist .pl-enti,
+.dark .gist .pl-mai .pl-sf,
+.dark .gist .pl-ml,
+.dark .gist .pl-sf,
+.dark .gist .pl-sr,
+.dark .gist .pl-sr .pl-sra,
+.dark .gist .pl-src,
+.dark .gist .pl-st,
+.dark .gist .pl-vo {
+  color: #56b5c2;
+}
+.dark .gist .pl-eoi,
+.dark .gist .pl-mri,
+.dark .gist .pl-pds,
+.dark .gist .pl-pse .pl-s1,
+.dark .gist .pl-s,
+.dark .gist .pl-s1 {
+  color: #97c279;
+}
+.dark .gist .pl-k,
+.dark .gist .pl-kolp,
+.dark .gist .pl-mc,
+.dark .gist .pl-pde {
+  color: #c578dd;
+}
+.dark .gist .pl-mi,
+.dark .gist .pl-pdi {
+  color: #c578dd;
+  font-style: italic;
+}
+.dark .gist .pl-mp,
+.dark .gist .pl-stp {
+  color: #818896;
+}
+.dark .gist .pl-mdh,
+.dark .gist .pl-mdi,
+.dark .gist .pl-mdr {
+  font-weight: 400;
+}
+.dark .gist .pl-mdht,
+.dark .gist .pl-mi1 {
+  color: #97c279;
+  background: #020;
+}
+.dark .gist .pl-md,
+.dark .gist .pl-mdhf {
+  color: #df6b75;
+  background: #200;
+}
+.dark .gist .pl-corl {
+  color: #df6b75;
+  text-decoration: underline;
+}
+.dark .gist .pl-ib {
+  background: #df6b75;
+}
+.dark .gist .pl-ii {
+  background: #e0c184;
+  color: #fff;
+}
+.dark .gist .pl-iu {
+  background: #e05151;
+}
+.dark .gist .pl-ms1 {
+  color: #aab1bf;
+  background: #373b41;
+}
+.dark .gist .pl-c1,
+.dark .gist .pl-cn,
+.dark .gist .pl-e,
+.dark .gist .pl-eoa,
+.dark .gist .pl-eoac,
+.dark .gist .pl-eoac .pl-pde,
+.dark .gist .pl-kou,
+.dark .gist .pl-mm,
+.dark .gist .pl-mp .pl-s3,
+.dark .gist .pl-mq,
+.dark .gist .pl-s3,
+.dark .gist .pl-sok,
+.dark .gist .pl-sv,
+.dark .gist .pl-mb {
+  color: #d19965;
+}
+.dark .gist .pl-enc,
+.dark .gist .pl-entc,
+.dark .gist .pl-pse .pl-s2,
+.dark .gist .pl-s2,
+.dark .gist .pl-sc,
+.dark .gist .pl-smp,
+.dark .gist .pl-sr .pl-sre,
+.dark .gist .pl-stj,
+.dark .gist .pl-v,
+.dark .gist .pl-pdb {
+  color: #e4bf7a;
+}
+.dark .gist .pl-ent,
+.dark .gist .pl-entl,
+.dark .gist .pl-entm,
+.dark .gist .pl-mh,
+.dark .gist .pl-pdv,
+.dark .gist .pl-smi,
+.dark .gist .pl-sol,
+.dark .gist .pl-mdh,
+.dark .gist .pl-mdi {
+  color: #df6b75;
+}

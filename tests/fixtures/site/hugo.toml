@@ -1,0 +1,49 @@
+title = "DoIt UI test site"
+defaultContentLanguage = "en"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[params]
+defaultTheme = "light"
+mainSections = ["posts"]
+
+[params.home.posts]
+paginate = 1
+
+[params.search]
+enable = true
+type = "fuse"
+
+[params.search.fuse]
+threshold = 0.3
+
+[params.page.toc]
+enable = true
+keepStatic = false
+
+[params.page.table]
+sort = true
+
+[params.section.recentlyUpdated]
+enable = true
+days = 30
+dateFormat = "2006-01-02"
+
+[[menus.main]]
+name = "Sample article"
+pageRef = "/sample"
+
+[params.comment]
+enable = true
+
+[params.comment.valine]
+enable = true
+appId = "fixture"
+appKey = "fixture"
+
+[languages.en]
+label = "English"
+
+[languages.fr]
+label = "Français"

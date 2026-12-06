@@ -44,6 +44,19 @@ function initMenuMobile() {
   window.clickMaskEventSet.add(window._menuMobileOnClickMask);
 }
 
+function initLanguageSelect() {
+  for (const select of document.querySelectorAll<HTMLSelectElement>(
+    "select.language-select",
+  )) {
+    select.addEventListener("change", () => {
+      const target = new URL(select.value, window.location.href);
+      if (target.protocol === "https:" || target.protocol === "http:") {
+        window.location.assign(target.href);
+      }
+    });
+  }
+}
+
 /**
  * Set the color theme
  * @param {string} theme
@@ -584,20 +597,12 @@ function initTablesort() {
 }
 
 function initToc() {
-  const tocCore = document.getElementById("TableOfContents");
-  // Return directly if no toc
-  if (tocCore === null) return;
-  const isTocStatic =
-    window.matchMedia &&
-    window.matchMedia("only screen and (max-width: 1000px)").matches;
+  const toc = document.getElementById("toc-auto");
+  const tocCore = toc?.querySelector("nav");
 
-  if (
-    document.getElementById("toc-static").getAttribute("data-kept") ||
-    isTocStatic
-  ) {
+  if (!toc || !tocCore || getComputedStyle(toc).display === "none") {
     if (window._tocOnScroll) window.scrollEventSet.delete(window._tocOnScroll);
   } else {
-    const toc = document.getElementById("toc-auto");
     const tocLinkElements = tocCore.querySelectorAll("a:first-child");
     const tocLiElements = tocCore.getElementsByTagName("li");
     const headerLinkElements = document.getElementsByClassName(
@@ -807,27 +812,6 @@ function initTypeit() {
   }
 }
 
-function initMeta() {
-  function getMeta(metaName) {
-    const metas = document.getElementsByTagName("meta");
-    for (let i = 0; i < metas.length; i++) {
-      if (metas[i].getAttribute("name") === metaName) {
-        return metas[i];
-      }
-    }
-  }
-  const themeColorMeta = getMeta("theme-color");
-  const metaColors = {
-    light: "#f8f8f8",
-    dark: "#161b22",
-  };
-  window._metaThemeColorOnSwitchTheme = () => {
-    themeColorMeta.content = metaColors[document.body.getAttribute("theme")];
-  };
-  window.switchThemeEventSet.add(window._metaThemeColorOnSwitchTheme);
-  window._metaThemeColorOnSwitchTheme();
-}
-
 function onScroll() {
   const backToTop = document.getElementById("back-to-top-button");
   function handleScrollEvent() {
@@ -942,9 +926,9 @@ function init() {
   window.resizeEventSet = new Set();
   window.clickMaskEventSet = new Set();
   initMenuMobile();
+  initLanguageSelect();
   initSwitchTheme();
   initSelectTheme();
-  initMeta();
   initSearch();
   initCodeblocks();
   initDetails();

@@ -1,7 +1,20 @@
+{{- $searchInput := "tw:box-border tw:h-10 tw:rounded-lg tw:border-0 tw:outline-none tw:align-baseline! tw:transition-[width] tw:duration-300" -}}
+{{- $searchButton := "tw:absolute tw:m-0 tw:text-center" -}}
+{{- $desktopSearchButton := printf "%s tw:-inset-y-[13pt] tw:group-[.open]/header:text-fgColor-secondary" $searchButton -}}
+{{- $mobileSearchButton := printf "%s tw:top-0 tw:bottom-[-13pt] tw:text-fgColor-secondary" $searchButton -}}
+{{- $mobileMenuItem := "tw:relative tw:block tw:leading-10 tw:group-[.open]/header:hidden" -}}
+{{- $menuBar := "tw:block tw:h-0.5 tw:w-6 tw:rounded-[3px] tw:bg-fgColor-default tw:transition-all tw:duration-300" -}}
 {{- /* Desktop header */ -}}
-<header class="desktop tw:print:hidden!" id="header-desktop">
-    <div class="header-wrapper">
-        <div class="header-title">
+<header class="
+    desktop tw:group/header tw:fixed tw:z-150 tw:h-(--header-height) tw:w-full tw:bg-header tw:leading-(--header-height)
+    tw:transition-shadow tw:duration-300 tw:hover:shadow-[0_0_1.5rem_#0000001a] tw:block
+    tw:[@media(max-width:680px)]:hidden tw:print:hidden!
+" id="header-desktop">
+    <div class="
+        header-wrapper tw:box-border tw:flex tw:w-full tw:items-center tw:justify-between tw:py-0 tw:pr-8
+        tw:pl-[10%] tw:[@media(max-width:1200px)]:pr-4 tw:[@media(max-width:1000px)]:pl-4
+    ">
+        <div class="header-title tw:mr-2 tw:min-w-[10%] tw:flex-[10] tw:truncate tw:text-[1.5rem] tw:font-bold">
             <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
                 {{- with .Site.Params.header.title -}}
                 {{- $alt := .name | default $.Site.Title -}}
@@ -26,28 +39,27 @@
                 {{- end -}}
             </a>
         </div>
-        <div class="menu">
-            <div class="menu-inner">
+        <div class="menu tw:overflow-hidden tw:whitespace-nowrap">
+            <div class="menu-inner tw:float-right">
                 {{- range .Site.Menus.main -}}
                 {{- $url := .URL | relLangURL -}}
                 {{- with .Page -}}
                 {{- $url = .RelPermalink -}}
                 {{- end -}}
-                <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}"
+                <a class="menu-item tw:relative tw:mx-2 tw:[&.active]:font-black tw:[&.active]:text-(--header-hover-color){{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}"
                     href="{{ $url }}" {{ with .Title }} title="{{ . }}" {{ end }}{{ if (urls.Parse $url).Host }}
                     rel="noopener noreferrer" target="_blank" {{ end }}>
                     {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
                 </a>
                 {{- end -}}
                 {{- if .Site.Menus.main -}}
-                <span class="menu-item delimiter"></span>
+                <span class="menu-item delimiter tw:relative tw:mx-2 tw:border-l-[1.5px] tw:border-(--header-delimiter)"></span>
                 {{- end -}}
                 {{- if hugo.IsMultilingual -}}
-                <div class="menu-item language tw:inline-block">
+                <div class="menu-item language tw:relative tw:ml-2 tw:inline-block">
                     {{- .Language.Label -}}
                     {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "chevron-right") }}
-                    <select class="language-select" {{ printf "aria-label=%q" (T "selectLanguage") | safeHTMLAttr }} id="language-select-desktop"
-                        onchange="location = this.value;">
+                    <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" {{ printf "aria-label=%q" (T "selectLanguage") | safeHTMLAttr }} id="language-select-desktop">
                         {{- if eq .Kind "404" -}}
                         {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                         {{- range hugo.Sites -}}
@@ -67,32 +79,37 @@
                 </div>
                 {{- end -}}
                 {{- if .Site.Params.search.enable -}}
-                <span class="menu-item search" id="search-desktop">
+                <span class="menu-item search tw:relative tw:-mr-2
+                    tw:group-[.open]/header:mr-1 tw:group-[.open]/header:ml-2" id="search-desktop">
                     <input type="text"
                         placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}"
-                        id="search-input-desktop">
-                    <button class="search-button search-toggle" id="search-toggle-desktop" title="{{ T `search` }}">
+                        id="search-input-desktop"
+                        class="{{ $searchInput }} tw:w-10 tw:bg-header tw:text-transparent tw:placeholder:text-transparent
+                            tw:group-[.open]/header:w-96 tw:group-[.open]/header:bg-(--search-background-color)
+                            tw:group-[.open]/header:px-8 tw:group-[.open]/header:text-fgColor-default
+                            tw:group-[.open]/header:placeholder:text-fgColor-secondary">
+                    <button class="search-button search-toggle {{ $desktopSearchButton }} tw:left-2 tw:group-[.open]/header:hover:cursor-default" id="search-toggle-desktop" title="{{ T `search` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "search") }}
                     </button>
-                    <button class="search-button search-clear" id="search-clear-desktop" title="{{ T `clear` }}">
+                    <button class="search-button search-clear {{ $desktopSearchButton }} tw:right-4 tw:hidden tw:group-[.open]/header:hover:text-[#ff6b6b]" id="search-clear-desktop" title="{{ T `clear` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "times-circle") }}
                     </button>
-                    <span class="search-button search-loading tw:animate-spin" id="search-loading-desktop">
+                    <span class="search-button search-loading {{ $desktopSearchButton }} tw:right-4 tw:hidden tw:animate-spin" id="search-loading-desktop">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "spinner") }}
                     </span>
                 </span>
                 {{- end -}}
                 {{- if eq .Site.Params.header.themeChangeMode "select" -}}
-                <div class="menu-item theme-select tw:inline-block">
+                <div class="menu-item theme-select tw:relative tw:ml-2 tw:inline-block tw:[&_svg]:rotate-[225deg]">
                     {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "adjust") }}
-                    <select class="color-theme-select" id="theme-select-desktop" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
+                    <select class="color-theme-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" id="theme-select-desktop" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
                         <option value="light">{{ T "Light" }}</option>
                         <option value="dark">{{ T "Dark" }}</option>
                         <option value="auto">{{ T "Auto" }}</option>
                     </select>
                 </div>
                 {{- else -}}
-                <button class="menu-item theme-switch" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
+                <button class="menu-item theme-switch tw:relative tw:mx-2 tw:[&_svg]:rotate-[225deg]" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
                     {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "adjust") }}
                 </button>
                 {{- end -}}
@@ -102,10 +119,17 @@
 </header>
 
 {{- /* Mobile header */ -}}
-<header class="mobile tw:print:hidden!" id="header-mobile">
+<header class="
+    mobile tw:group/header tw:fixed tw:z-150 tw:h-(--header-height) tw:w-full tw:bg-header tw:leading-(--header-height)
+    tw:transition-shadow tw:duration-300 tw:hover:shadow-[0_0_1.5rem_#0000001a] tw:hidden
+    tw:[@media(max-width:680px)]:block tw:print:hidden!
+" id="header-mobile">
     <div class="header-container">
-        <div class="header-wrapper">
-            <div class="header-title">
+        <div class="
+            header-wrapper tw:box-border tw:flex tw:w-full tw:items-center tw:justify-between tw:px-4 tw:py-0
+            tw:text-[1.125rem] tw:transition-[margin-top] tw:duration-300 tw:group-[.open]/header:-mt-(--header-height)
+        ">
+            <div class="header-title tw:mr-2 tw:min-w-[10%] tw:flex-[10] tw:truncate tw:text-[1.5rem] tw:font-bold tw:max-w-[80%]">
                 <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
                     {{- with .Site.Params.header.title -}}
                     {{- $alt := .name | default $.Site.Title -}}
@@ -132,28 +156,34 @@
                     {{- end -}}
                 </a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
-                <span></span><span></span><span></span>
+            <div class="menu-toggle tw:group/toggle tw:cursor-pointer tw:leading-16 tw:transition-[width] tw:duration-300" id="menu-toggle-mobile">
+                <span class="{{ $menuBar }} tw:mb-2 tw:group-[.active]/toggle:[transform:rotate(45deg)_translate(0.4rem,0.5rem)]"></span>
+                <span class="{{ $menuBar }} tw:group-[.active]/toggle:opacity-0"></span>
+                <span class="{{ $menuBar }} tw:mt-2 tw:group-[.active]/toggle:[transform:rotate(-45deg)_translate(0.4rem,-0.5rem)]"></span>
             </div>
         </div>
-        <div class="menu" id="menu-mobile">
+        <div class="menu tw:hidden tw:border-t-2 tw:border-borderColor-default tw:bg-header tw:pt-2
+            tw:text-center tw:shadow-[0_0.125rem_0.25rem_#0000001a] tw:[&.active]:block
+            tw:group-[.open]/header:border-t-0 tw:group-[.open]/header:pt-0" id="menu-mobile">
             {{- if .Site.Params.search.enable -}}
-            <div class="search-wrapper">
-                <div class="search mobile" id="search-mobile">
+            <div class="search-wrapper tw:box-border tw:flex tw:w-full tw:items-center tw:justify-between tw:px-4 tw:py-2 tw:leading-10">
+                <div class="search mobile tw:relative tw:grow-[10] tw:[&_.algolia-autocomplete]:w-full" id="search-mobile">
                     <input type="text"
                         placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}"
-                        id="search-input-mobile">
-                    <button class="search-button search-toggle tw:h-10" id="search-toggle-mobile" title="{{ T `search` }}">
+                        id="search-input-mobile"
+                        class="{{ $searchInput }} tw:w-full tw:bg-(--search-background-color) tw:px-8
+                            tw:text-fgColor-default tw:placeholder:text-fgColor-secondary">
+                    <button class="search-button search-toggle {{ $mobileSearchButton }} tw:left-2 tw:h-10 tw:hover:cursor-default" id="search-toggle-mobile" title="{{ T `search` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "search") }}
                     </button>
-                    <button class="search-button search-clear tw:h-fit" id="search-clear-mobile" title="{{ T `clear` }}">
+                    <button class="search-button search-clear {{ $mobileSearchButton }} tw:right-4 tw:hidden tw:h-fit tw:hover:text-[#ff6b6b]" id="search-clear-mobile" title="{{ T `clear` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "times-circle") }}
                     </button>
-                    <span class="search-button search-loading tw:animate-spin" id="search-loading-mobile">
+                    <span class="search-button search-loading {{ $mobileSearchButton }} tw:right-4 tw:hidden tw:animate-spin" id="search-loading-mobile">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "spinner") }}
                     </span>
                 </div>
-                <button class="search-cancel" id="search-cancel-mobile">
+                <button class="search-cancel tw:ml-3 tw:hidden tw:group-[.open]/header:inline" id="search-cancel-mobile">
                     {{ T `cancel` }}
                 </button>
             </div>
@@ -164,30 +194,30 @@
             {{- with .Page -}}
             {{- $url = .RelPermalink -}}
             {{- end -}}
-            <a class="menu-item" href="{{ $url }}" title="{{ .Title }}" {{ if (urls.Parse $url).Host }}
+            <a class="menu-item {{ $mobileMenuItem }}" href="{{ $url }}" title="{{ .Title }}" {{ if (urls.Parse $url).Host }}
                 rel="noopener noreferrer" target="_blank" {{ end }}>
                 {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
             </a>
             {{- end -}}
             {{- if eq .Site.Params.header.themeChangeMode "select" -}}
-            <div class="menu-item theme-select tw:w-full">
+            <div class="menu-item theme-select {{ $mobileMenuItem }} tw:w-full tw:[&_svg]:rotate-[225deg]">
                 {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "adjust") }}
-                <select class="color-theme-select" id="theme-select-mobile" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
+                <select class="color-theme-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" id="theme-select-mobile" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
                     <option value="light">{{ T "Light" }}</option>
                     <option value="dark">{{ T "Dark" }}</option>
                     <option value="auto">{{ T "Auto" }}</option>
                 </select>
             </div>
             {{- else -}}
-            <button class="menu-item theme-switch tw:w-full" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
+            <button class="menu-item theme-switch {{ $mobileMenuItem }} tw:w-full tw:[&_svg]:rotate-[225deg]" {{ printf "aria-label=%q" (T "switchTheme") | safeHTMLAttr }}>
                 {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "adjust") }}
             </button>
             {{- end -}}
             {{- if hugo.IsMultilingual -}}
-            <div class="menu-item tw:w-full" title="{{ T " selectLanguage" }}">
+            <div class="menu-item {{ $mobileMenuItem }} tw:w-full" title="{{ T `selectLanguage` }}">
                 {{- .Language.Label -}}
                 {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "chevron-right") }}
-                <select class="language-select" title="{{ T " selectLanguage" }}" onchange="location = this.value;">
+                <select class="language-select tw:absolute tw:inset-0 tw:size-full tw:cursor-pointer tw:opacity-0" aria-label="{{ T `selectLanguage` }}" id="language-select-mobile">
                     {{- if eq .Kind "404" -}}
                     {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
                     {{- range hugo.Sites -}}
@@ -209,9 +239,11 @@
         </div>
     </div>
 </header>
-<div class="search-dropdown desktop">
+<div class="search-dropdown desktop tw:search-results tw:fixed tw:top-(--header-height) tw:right-8
+    tw:z-200 tw:w-[30rem] tw:shadow-[0_0.125rem_0.25rem_#0000001a] tw:[@media(max-width:1200px)]:right-4">
     <div id="search-dropdown-desktop"></div>
 </div>
-<div class="search-dropdown mobile">
+<div class="search-dropdown mobile tw:search-results tw:fixed tw:top-(--header-height) tw:right-0
+    tw:z-200 tw:w-full tw:shadow-[0_0.125rem_0.25rem_#0000001a]">
     <div id="search-dropdown-mobile"></div>
 </div>
