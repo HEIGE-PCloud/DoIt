@@ -10,20 +10,12 @@ jobs:
   ui:
     name: Hugo fixture and browser checks
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        shell: nix develop .#ci --no-update-lock-file --command bash --noprofile --norc -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
 
-      - run: npm ci
-      - name: Check compiled Tailwind utilities
-        run: |
-          npm run build:tailwind
-          git diff --exit-code -- assets/css/main.css
-      - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:ui
+      - name: Run UI checks
+        run: nix run .#test-ui --no-update-lock-file
 
       - uses: actions/upload-artifact@v7
         if: failure()

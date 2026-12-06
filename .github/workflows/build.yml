@@ -10,16 +10,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: nix develop .#ci --no-update-lock-file --command bash --noprofile --norc -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
 
       - uses: cachix/install-nix-action@v32
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Build
-        run: npm run build
+        run: nix run .#ci --no-update-lock-file

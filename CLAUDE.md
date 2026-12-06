@@ -35,7 +35,7 @@ npx playwright install --only-shell chromium
 npm run test:ui
 ```
 
-Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the development environment via direnv. GitHub Actions uses the same pinned Hugo and Node packages through `nix develop .#ci`. The CI shell leaves installing npm dependencies to the workflow.
+Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the development environment via direnv. GitHub Actions uses the same pinned Hugo and Node packages through flake apps. Run `nix run .#ci` for the production build or `nix run .#test-ui` for the browser checks, including Chromium setup.
 
 ## Architecture
 

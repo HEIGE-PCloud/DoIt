@@ -9,9 +9,6 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: nix develop .#ci --no-update-lock-file --command bash --noprofile --norc -eo pipefail {0}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,9 +18,7 @@ jobs:
       - uses: cachix/install-nix-action@v32
 
       - name: Build
-        run: |
-          npm ci
-          npm run build
+        run: nix run .#ci --no-update-lock-file
 
       - name: Update Algolia Index (en)
         env:
@@ -31,8 +26,7 @@ jobs:
           ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
           ALGOLIA_INDEX_NAME: "en_index"
           ALGOLIA_INDEX_FILE: "./exampleSite/public/index.json"
-        run: |
-          npm run algolia
+        run: nix run .#update-algolia-index --no-update-lock-file
 
       - name: Update Algolia Index (zh_cn)
         env:
@@ -40,5 +34,4 @@ jobs:
           ALGOLIA_ADMIN_KEY: ${{ secrets.ALGOLIA_ADMIN_KEY }}
           ALGOLIA_INDEX_NAME: "zh_cn_index"
           ALGOLIA_INDEX_FILE: "./exampleSite/public/zh-cn/index.json"
-        run: |
-          npm run algolia
+        run: nix run .#update-algolia-index --no-update-lock-file

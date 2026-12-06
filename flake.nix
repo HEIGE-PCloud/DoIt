@@ -17,20 +17,46 @@
       forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
         pkgs = import nixpkgs { inherit system; };
       });
+      tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
-      devShells = forAllSystems ({ pkgs }:
+      devShells = forAllSystems ({ pkgs }: {
+        default = pkgs.mkShell {
+          packages = tools pkgs;
+          shellHook = ''
+            npm install
+          '';
+        };
+      });
+
+      apps = forAllSystems ({ pkgs }:
         let
-          tools = with pkgs; [ nodejs_24 hugo ];
+          app = name: text: {
+            type = "app";
+            program = pkgs.lib.getExe (pkgs.writeShellApplication {
+              inherit name text;
+              runtimeInputs = tools pkgs ++ [ pkgs.git ];
+            });
+          };
         in
         {
-          ci = pkgs.mkShell { packages = tools; };
-          default = pkgs.mkShell {
-            packages = tools;
-            shellHook = ''
-              npm install
-            '';
-          };
+          ci = app "doit-ci" ''
+            npm ci
+            npm run build
+          '';
+          test-ui = app "doit-test-ui" ''
+            npm ci
+            npm run build:tailwind
+            git diff --exit-code -- assets/css/main.css
+            npm exec -- playwright install --with-deps --only-shell chromium
+            npm run test:ui -- "$@"
+          '';
+          build-pages = app "doit-build-pages" ''
+            hugo --logLevel info --minify --source=exampleSite --themesDir ../.. "$@"
+          '';
+          update-algolia-index = app "doit-update-algolia-index" ''
+            npm run algolia
+          '';
         });
     };
 }
