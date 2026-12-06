@@ -14,8 +14,7 @@
     "pagefind": "npx pagefind --site ./exampleSite/public",
     "build:tailwind": "npx @tailwindcss/cli -i ./assets/css/tailwind.css -o ./assets/css/main.css",
     "format": "npx prettier . --write",
-    "validate": "npm run build:preview && docker run --rm -v \"$(pwd)/exampleSite/public\":/check ghcr.io/validator/validator:latest vnu --skip-non-html --format json /check/ 2>&1",
-    "test:ui": "playwright test"
+    "validate": "npm run build:preview && docker run --rm -v \"$(pwd)/exampleSite/public\":/check ghcr.io/validator/validator:latest vnu --skip-non-html --format json /check/ 2>&1"
   },
   "repository": {
     "type": "git",
@@ -32,7 +31,6 @@
   },
   "homepage": "https://github.com/HEIGE-PCloud/DoIt#readme",
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
     "@tailwindcss/cli": "^4.3.5",
     "concurrently": "^10.0.7"
   },

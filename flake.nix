@@ -48,8 +48,7 @@
             npm ci
             npm run build:tailwind
             git diff --exit-code -- assets/css/main.css
-            npm exec -- playwright install --with-deps --only-shell chromium
-            npm run test:ui -- "$@"
+            ${pkgs.lib.getExe pkgs.playwright-test} test "$@"
           '';
           update-algolia-index = app "doit-update-algolia-index" ''
             npm run algolia
