@@ -1,6 +1,9 @@
 {{- $link := .Get "link" -}}
 {{- with .Get "uri" -}}
-    <blockquote class="bluesky-embed" data-bluesky-uri="{{ . }}">
+    {{- if not (strings.HasPrefix . "at://") -}}
+        {{- errorf "The %q shortcode requires an AT URI for uri. See %s" $.Name $.Position -}}
+    {{- end -}}
+    <blockquote class="bluesky-embed" data-bluesky-uri="{{ . | safeURL }}">
         <a href="{{ $link }}">View post on Bluesky</a>
     </blockquote>
     <script async src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>

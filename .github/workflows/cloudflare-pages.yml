@@ -33,6 +33,9 @@ jobs:
           SITE_MODE: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
         run: |
           nix run .#build-example-site --no-update-lock-file -- "$SITE_MODE" "$RUNNER_TEMP/site-result"
+          if [[ "$SITE_MODE" == preview ]]; then
+            grep -q 'data-bluesky-uri="at://' "$RUNNER_TEMP/site-result/bluesky-tests/index.html"
+          fi
           cp -R "$RUNNER_TEMP/site-result/." "$RUNNER_TEMP/pages-site"
 
       - uses: actions/upload-artifact@v7
