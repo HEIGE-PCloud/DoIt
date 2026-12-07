@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: algolia-search-index
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

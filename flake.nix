@@ -41,6 +41,7 @@
         in
         {
           ci = app "doit-ci" ''
+            node --test tests/algolia.test.mts
             npm ci
             npm run build
           '';
@@ -51,7 +52,7 @@
             ${pkgs.lib.getExe pkgs.playwright-test} test "$@"
           '';
           update-algolia-index = app "doit-update-algolia-index" ''
-            npm run algolia
+            exec node ${./scripts/update-algolia-index.mts}
           '';
         });
     };

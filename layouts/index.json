@@ -22,6 +22,7 @@
         {{/* Remove line number for code */}}
         {{- $content = $content | replaceRE `<span class="lnt?"> *\d*\n?</span>` "" -}}
         {{- $content = $content | replaceRE `" class="headerLink">` `">` -}}
+        {{- $sectionRecords := newScratch -}}
         {{- $anchor := "" -}}
         {{- range $h, $contenth := split $content "<h1 id=" -}}
             {{- if gt $h 0 -}}
@@ -59,7 +60,13 @@
                                     {{- $contentj = substr $contentj 0 $.Site.Params.search.contentLength -}}
                                 {{- end -}}
                                 {{- if $contentj | and (ne $contentj " ") -}}
-                                    {{- $one := printf "%v:%v:%v" $uri $i $j | dict "content" $contentj "uri" (printf "%v#%v" $uri $anchor) "objectID" | merge $meta -}}
+                                    {{- $objectID := printf "%v:%v:%v" $uri $i $j -}}
+                                    {{- $sectionRecords.Add $objectID 1 -}}
+                                    {{- $occurrence := $sectionRecords.Get $objectID -}}
+                                    {{- if gt $occurrence 1 -}}
+                                        {{- $objectID = printf "%v:%v" $objectID $occurrence -}}
+                                    {{- end -}}
+                                    {{- $one := $objectID | dict "content" $contentj "uri" (printf "%v#%v" $uri $anchor) "objectID" | merge $meta -}}
                                     {{- $index = $index | append $one -}}
                                 {{- end -}}
                             {{- end -}}

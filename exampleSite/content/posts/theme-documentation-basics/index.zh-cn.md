@@ -1260,7 +1260,7 @@ defaultContentLanguage = "zh-cn"
 {{< /admonition >}}
 
 {{< admonition tip "关于 algolia 的使用技巧" >}}
-你需要上传 `index.json` 到 algolia 来激活搜索功能. 你可以使用浏览器来上传 `index.json` 文件但是一个自动化的脚本可能效果更好.
-[Algolia Atomic](https://github.com/chrisdmacrae/atomic-algolia) 是一个不错的选择.
+你需要将 `index.json` 上传到 Algolia 才能启用搜索功能。
+要在 DoIt 仓库中自动同步，请设置 `ALGOLIA_APP_ID`、`ALGOLIA_ADMIN_KEY`、`ALGOLIA_INDEX_NAME` 和 `ALGOLIA_INDEX_FILE`，然后运行 `nix run .#update-algolia-index`。请通过 CI 密钥或本地环境变量提供管理员密钥。
 为了兼容 Hugo 的多语言模式, 你需要上传不同语言的 `index.json` 文件到对应的 algolia index, 例如 `zh-cn/index.json` 或 `fr/index.json`...
 {{< /admonition >}}
