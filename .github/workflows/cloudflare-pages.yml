@@ -43,6 +43,7 @@ jobs:
           name: pages-site
           path: ${{ runner.temp }}/pages-site/
           if-no-files-found: error
+          overwrite: true
           include-hidden-files: true
 
   deploy:

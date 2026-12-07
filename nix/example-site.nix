@@ -21,6 +21,7 @@ runCommand "doit-example-site${lib.optionalString preview "-preview"}"
     git update-ref --no-deref HEAD "$revision"
     git read-tree HEAD
 
+    set -o pipefail
     hugo --source exampleSite --themesDir ../.. --cacheDir "$TMPDIR/hugo-cache" \
       --destination "$out" --clock "$(git show -s --format=%cI HEAD)" --gc \
       ${if preview then "--buildDrafts" else "--minify"} 2>&1 | tee "$TMPDIR/hugo.log"
