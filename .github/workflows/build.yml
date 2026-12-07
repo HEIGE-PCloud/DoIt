@@ -15,5 +15,10 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ github.job }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+
       - name: Build
         run: nix run .#ci --no-update-lock-file
