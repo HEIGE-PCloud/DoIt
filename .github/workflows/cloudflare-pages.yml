@@ -1,0 +1,96 @@
+name: Cloudflare Pages Direct Deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: sandbox = true
+
+      - name: Build example site
+        env:
+          SITE_MODE: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+        run: |
+          nix run .#build-example-site --no-update-lock-file -- "$SITE_MODE" "$RUNNER_TEMP/site-result"
+          cp -R "$RUNNER_TEMP/site-result/." "$RUNNER_TEMP/pages-site"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pages-site
+          path: ${{ runner.temp }}/pages-site/
+          if-no-files-found: error
+          include-hidden-files: true
+
+  deploy:
+    name: Publish to Cloudflare Pages
+    needs: build
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login != 'dependabot[bot]') ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+       vars.CLOUDFLARE_PAGES_PRODUCTION == 'true')
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'cloudflare-pages-preview' || 'cloudflare-pages-production' }}
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Install Wrangler
+        run: nix build .#wrangler --no-update-lock-file --out-link "$RUNNER_TEMP/wrangler"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: pages-site
+          path: ${{ runner.temp }}/pages-site
+
+      - name: Publish site
+        id: publish
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID Actions secret}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN Actions secret}"
+          "$RUNNER_TEMP/wrangler/bin/wrangler" pages deploy pages-site --project-name=hugodoit \
+            --branch="$BRANCH" --commit-hash="$GITHUB_SHA" --commit-dirty=false
+
+          if [[ "$BRANCH" == main ]]; then
+            url=https://hugodoit.pages.dev
+            check_url=$url/
+          else
+            url="https://$BRANCH.hugodoit.pages.dev"
+            check_url=$url/bluesky-tests/
+          fi
+
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 20 "$check_url" -o /dev/null
+          printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
+          printf '[Cloudflare Pages deployment](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"

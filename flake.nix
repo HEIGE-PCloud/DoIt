@@ -20,6 +20,16 @@
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
+      lib.buildExampleSite = { system, gitBundle, preview ? false }:
+        nixpkgs.legacyPackages.${system}.callPackage ./nix/example-site.nix {
+          src = self.outPath;
+          inherit gitBundle preview;
+        };
+
+      packages = forAllSystems ({ pkgs }: {
+        inherit (pkgs) wrangler;
+      });
+
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
           packages = tools pkgs;
@@ -40,6 +50,14 @@
           };
         in
         {
+          build-example-site = {
+            type = "app";
+            program = pkgs.lib.getExe (pkgs.writeShellApplication {
+              name = "doit-build-example-site";
+              runtimeInputs = [ pkgs.git ];
+              text = builtins.readFile ./nix/build-example-site.sh;
+            });
+          };
           ci = app "doit-ci" ''
             node --test tests/algolia.test.mts
             npm ci

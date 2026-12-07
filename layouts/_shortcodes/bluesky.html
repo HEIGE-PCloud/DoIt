@@ -1,8 +1,12 @@
-{{- $link := .Get "link"  -}}
-{{- $query := querify "url" $link -}}
-{{- $request := printf "https://embed.bsky.app/oembed?%s" $query -}}
-
-{{- $jsonOembed := resources.GetRemote $request -}}
-{{- $jsonOembed = $jsonOembed | transform.Unmarshal -}}
-{{- $jsonOHTML := $jsonOembed.html -}}
-{{- $jsonOHTML | safeHTML -}}
+{{- $link := .Get "link" -}}
+{{- with .Get "uri" -}}
+    <blockquote class="bluesky-embed" data-bluesky-uri="{{ . }}">
+        <a href="{{ $link }}">View post on Bluesky</a>
+    </blockquote>
+    <script async src="https://embed.bsky.app/static/embed.js" charset="utf-8"></script>
+{{- else -}}
+    {{- $query := querify "url" $link -}}
+    {{- $request := printf "https://embed.bsky.app/oembed?%s" $query -}}
+    {{- $jsonOembed := resources.GetRemote $request | transform.Unmarshal -}}
+    {{- $jsonOembed.html | safeHTML -}}
+{{- end -}}

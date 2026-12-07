@@ -36,9 +36,9 @@ bundle = false
   gravatarEmail = "heige.pcloud@outlook.com"
 
 [image]
-  # cache remote images for better optimisations
-  # 缓存图片链接到本地
-  cacheRemote = true
+  # Let browsers load remote images directly.
+  # 由浏览器直接加载远程图片。
+  cacheRemote = false
   # Image resizing and optimisation
   # 图片缩放和优化
   optimise = true

@@ -1599,12 +1599,14 @@ The `bluesky` shortcode has the following named parameters:
 
     URL of the Bluesky post.
 
+Pass the post's AT URI as `uri` to let the browser render the embed. With only `link`, Hugo fetches the embed during the build.
+
 Example `bluesky` input:
 
 ```markdown
-{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" */>}}
+{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" */>}}
 ```
 
 The rendered output looks like this:
 
-{{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" >}}
+{{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" >}}

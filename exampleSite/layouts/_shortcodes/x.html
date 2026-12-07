@@ -1,0 +1,12 @@
+{{- if not site.Config.Privacy.X.Disable -}}
+    {{- $user := .Get "user" -}}
+    {{- $id := .Get "id" -}}
+    {{- if not (and $user $id) -}}
+        {{- errorf "The %q shortcode requires user and id. See %s" .Name .Position -}}
+    {{- end -}}
+    {{- $url := printf "https://x.com/%v/status/%v" $user $id -}}
+    <blockquote class="twitter-tweet"{{ if site.Config.Privacy.X.EnableDNT }} data-dnt="true"{{ end }}>
+        <a href="{{ $url }}">View post on X</a>
+    </blockquote>
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+{{- end -}}

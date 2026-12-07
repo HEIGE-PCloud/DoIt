@@ -13,10 +13,10 @@ DoIt is a Hugo theme — a template package for the Hugo static site generator. 
 npm run dev
 
 # Production build
-npm run build
+nix run .#build-example-site -- production
 
 # Build with draft content
-npm run build:preview
+nix run .#build-example-site -- preview
 
 # Hugo dev server only (no Tailwind)
 npm run server
@@ -56,7 +56,7 @@ Hugo 0.146.0 or higher is required. Nix users: `flake.nix` provides the developm
 
 ### How It Fits Together
 
-Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is used for the GitHub Pages demo.
+Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is deployed to Cloudflare Pages.
 
 ### Tailwind CSS
 
