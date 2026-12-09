@@ -102,6 +102,9 @@ other = "清空"
 [cancel]
 other = "取消"
 
+[searchUnavailable]
+other = "搜索暂不可用"
+
 [noResultsFound]
 other = "没有找到结果"
 

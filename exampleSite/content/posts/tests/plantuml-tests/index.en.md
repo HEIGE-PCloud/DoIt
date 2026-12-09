@@ -8,7 +8,6 @@ authors: [StephenZ]
 description: "PlantUML Tests for Commonly Used Diagrams"
 categories: [Tests]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

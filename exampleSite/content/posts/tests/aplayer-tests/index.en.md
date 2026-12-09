@@ -6,7 +6,6 @@ draft: true
 description: "Author Fallback Tests"
 categories: [Tests]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

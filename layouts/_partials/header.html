@@ -1,3 +1,7 @@
+{{- $searchClient := .Site.SearchClient -}}
+{{- if and $searchClient (or .Params.hiddenFromSearch (and .IsHome .Site.Params.page.hiddenFromSearch)) -}}
+    {{- errorf "%s uses hiddenFromSearch. Migrate the exclusion to search.excludes and remove the old option before enabling Hugo search." .Path -}}
+{{- end -}}
 {{- $searchInput := "tw:box-border tw:h-10 tw:rounded-lg tw:border-0 tw:outline-none tw:align-baseline! tw:transition-[width] tw:duration-300" -}}
 {{- $searchButton := "tw:absolute tw:m-0 tw:text-center" -}}
 {{- $desktopSearchButton := printf "%s tw:-inset-y-[13pt] tw:group-[.open]/header:text-fgColor-secondary" $searchButton -}}
@@ -78,12 +82,15 @@
                     </select>
                 </div>
                 {{- end -}}
-                {{- if .Site.Params.search.enable -}}
+                {{- if $searchClient -}}
                 <span class="menu-item search tw:relative tw:-mr-2
                     tw:group-[.open]/header:mr-1 tw:group-[.open]/header:ml-2" id="search-desktop">
-                    <input type="text"
+                    <input type="text" inputmode="search"
                         placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}"
-                        id="search-input-desktop"
+                        id="search-input-desktop" role="combobox" aria-autocomplete="list"
+                        aria-label="{{ T `search` }}" aria-expanded="false" aria-controls="search-list-desktop"
+                        autocomplete="off" data-search-client="{{ $searchClient.RelPermalink }}"
+                        data-search-limit="{{ .Site.Params.search.maxResultLength | default 10 }}"
                         class="{{ $searchInput }} tw:w-10 tw:bg-header tw:text-transparent tw:placeholder:text-transparent
                             tw:group-[.open]/header:w-96 tw:group-[.open]/header:bg-(--search-background-color)
                             tw:group-[.open]/header:px-8 tw:group-[.open]/header:text-fgColor-default
@@ -91,10 +98,10 @@
                     <button class="search-button search-toggle {{ $desktopSearchButton }} tw:left-2 tw:group-[.open]/header:hover:cursor-default" id="search-toggle-desktop" title="{{ T `search` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "search") }}
                     </button>
-                    <button class="search-button search-clear {{ $desktopSearchButton }} tw:right-4 tw:hidden tw:group-[.open]/header:hover:text-[#ff6b6b]" id="search-clear-desktop" title="{{ T `clear` }}">
+                    <button class="search-button search-clear {{ $desktopSearchButton }} tw:right-4 tw:group-[.open]/header:hover:text-[#ff6b6b]" id="search-clear-desktop" hidden title="{{ T `clear` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "times-circle") }}
                     </button>
-                    <span class="search-button search-loading {{ $desktopSearchButton }} tw:right-4 tw:hidden tw:animate-spin" id="search-loading-desktop">
+                    <span class="search-button search-loading {{ $desktopSearchButton }} tw:right-4 tw:animate-spin" id="search-loading-desktop" hidden aria-hidden="true">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "spinner") }}
                     </span>
                 </span>
@@ -165,21 +172,24 @@
         <div class="menu tw:hidden tw:border-t-2 tw:border-borderColor-default tw:bg-header tw:pt-2
             tw:text-center tw:shadow-[0_0.125rem_0.25rem_#0000001a] tw:[&.active]:block
             tw:group-[.open]/header:border-t-0 tw:group-[.open]/header:pt-0" id="menu-mobile">
-            {{- if .Site.Params.search.enable -}}
+            {{- if $searchClient -}}
             <div class="search-wrapper tw:box-border tw:flex tw:w-full tw:items-center tw:justify-between tw:px-4 tw:py-2 tw:leading-10">
-                <div class="search mobile tw:relative tw:grow-[10] tw:[&_.algolia-autocomplete]:w-full" id="search-mobile">
-                    <input type="text"
+                <div class="search mobile tw:relative tw:grow-[10]" id="search-mobile">
+                    <input type="text" inputmode="search"
                         placeholder="{{ .Site.Params.search.placeholder | default (T `searchPlaceholder`) }}"
-                        id="search-input-mobile"
+                        id="search-input-mobile" role="combobox" aria-autocomplete="list"
+                        aria-label="{{ T `search` }}" aria-expanded="false" aria-controls="search-list-mobile"
+                        autocomplete="off" data-search-client="{{ $searchClient.RelPermalink }}"
+                        data-search-limit="{{ .Site.Params.search.maxResultLength | default 10 }}"
                         class="{{ $searchInput }} tw:w-full tw:bg-(--search-background-color) tw:px-8
                             tw:text-fgColor-default tw:placeholder:text-fgColor-secondary">
                     <button class="search-button search-toggle {{ $mobileSearchButton }} tw:left-2 tw:h-10 tw:hover:cursor-default" id="search-toggle-mobile" title="{{ T `search` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "search") }}
                     </button>
-                    <button class="search-button search-clear {{ $mobileSearchButton }} tw:right-4 tw:hidden tw:h-fit tw:hover:text-[#ff6b6b]" id="search-clear-mobile" title="{{ T `clear` }}">
+                    <button class="search-button search-clear {{ $mobileSearchButton }} tw:right-4 tw:h-fit tw:hover:text-[#ff6b6b]" id="search-clear-mobile" hidden title="{{ T `clear` }}">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "times-circle") }}
                     </button>
-                    <span class="search-button search-loading {{ $mobileSearchButton }} tw:right-4 tw:hidden tw:animate-spin" id="search-loading-mobile">
+                    <span class="search-button search-loading {{ $mobileSearchButton }} tw:right-4 tw:animate-spin" id="search-loading-mobile" hidden aria-hidden="true">
                         {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "spinner") }}
                     </span>
                 </div>
@@ -239,11 +249,25 @@
         </div>
     </div>
 </header>
-<div class="search-dropdown desktop tw:search-results tw:fixed tw:top-(--header-height) tw:right-8
-    tw:z-200 tw:w-[30rem] tw:shadow-[0_0.125rem_0.25rem_#0000001a] tw:[@media(max-width:1200px)]:right-4">
-    <div id="search-dropdown-desktop"></div>
-</div>
-<div class="search-dropdown mobile tw:search-results tw:fixed tw:top-(--header-height) tw:right-0
-    tw:z-200 tw:w-full tw:shadow-[0_0.125rem_0.25rem_#0000001a]">
-    <div id="search-dropdown-mobile"></div>
-</div>
+{{- if $searchClient -}}
+    {{- range $suffix := slice "desktop" "mobile" -}}
+    <div id="search-dropdown-{{ $suffix }}" hidden
+        class="tw:fixed tw:top-(--header-height) tw:z-200 tw:max-h-[calc(100dvh-var(--header-height))] tw:overflow-y-auto
+            tw:bg-bgColor-default tw:shadow-[0_0.125rem_0.25rem_#0000001a]
+            {{ if eq $suffix "desktop" }}tw:right-8 tw:w-[30rem] tw:[@media(max-width:1200px)]:right-4{{ else }}tw:right-0 tw:w-full{{ end }}">
+        <ul id="search-list-{{ $suffix }}" role="listbox" aria-label="{{ T "search" }}" hidden></ul>
+        <div id="search-status-{{ $suffix }}" role="status" hidden class="tw:p-4 tw:text-center"
+            data-no-results="{{ T "noResultsFound" }}" data-error="{{ T "searchUnavailable" | default "Search unavailable" }}"></div>
+    </div>
+    {{- end -}}
+    <template id="search-result-template">
+        <li role="presentation">
+            <a role="option" aria-selected="false" tabindex="-1"
+                class="tw:block tw:px-4 tw:py-3 tw:text-fgColor-default tw:hover:bg-(--code-background-color-darken-5)
+                    tw:aria-selected:bg-(--code-background-color-darken-5)">
+                <span class="suggestion-title tw:block tw:text-base tw:font-bold"></span>
+                <span class="suggestion-context tw:line-clamp-2 tw:leading-5 tw:wrap-break-word tw:text-fgColor-secondary"></span>
+            </a>
+        </li>
+    </template>
+{{- end -}}

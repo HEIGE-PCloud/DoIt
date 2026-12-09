@@ -15,11 +15,16 @@
       ];
 
       forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
-        pkgs = import nixpkgs { inherit system; };
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [ (import ./nix/hugo.nix) ];
+        };
       });
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
+      packages = forAllSystems ({ pkgs }: { inherit (pkgs) hugo; });
+
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
           packages = tools pkgs;
@@ -41,7 +46,6 @@
         in
         {
           ci = app "doit-ci" ''
-            node --test tests/algolia.test.mts
             npm ci
             npm run build
           '';
@@ -50,9 +54,6 @@
             npm run build:tailwind
             git diff --exit-code -- assets/css/main.css
             ${pkgs.lib.getExe pkgs.playwright-test} test "$@"
-          '';
-          update-algolia-index = app "doit-update-algolia-index" ''
-            exec node ${./scripts/update-algolia-index.mts}
           '';
         });
     };

@@ -3,21 +3,15 @@ prefix:
   # simple-icons@5.21.1 https://github.com/simple-icons/simple-icons
   simpleIcons: https://cdn.jsdelivr.net/npm/simple-icons@v5.21.1/icons/
 libFiles:
-  # algoliasearch@4.11.0 https://github.com/algolia/algoliasearch-client-javascript
-  algoliasearchJS: algoliasearch@4.11.0/dist/algoliasearch.umd.min.js
   # aplayer@1.10.1 https://github.com/MoePlayer/APlayer
   aplayerCSS: aplayer@1.10.1/dist/APlayer.min.css
   aplayerJS: aplayer@1.10.1/dist/APlayer.min.js
-  # autocomplete.js@0.38.0 https://github.com/algolia/autocomplete.js
-  autocompleteJS: autocomplete.js@0.38.0/dist/autocomplete.min.js
   # cookieconsent@3.1.1 https://github.com/osano/cookieconsent
   cookieconsentCSS: cookieconsent@3.1.1/build/cookieconsent.min.css
   cookieconsentJS: cookieconsent@3.1.1/build/cookieconsent.min.js
   # echarts@5.2.2 https://github.com/apache/echarts
   echartsJS: echarts@5.2.2/dist/echarts.min.js
   echartsMacaronsJS: echarts@5.2.2/theme/macarons.min.js
-  # fusejs@6.4.6 https://github.com/krisk/fuse
-  fuseJS: fuse.js@6.4.6/dist/fuse.min.js
   # gitalk@1.7.2 https://github.com/gitalk/gitalk
   gitalkCSS: gitalk@1.7.2/dist/gitalk.min.css
   gitalkJS: gitalk@1.7.2/dist/gitalk.min.js

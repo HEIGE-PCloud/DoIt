@@ -8,7 +8,6 @@ authors: [StephenZ]
 description: "WaveDrom Tests"
 categories: [Tests]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

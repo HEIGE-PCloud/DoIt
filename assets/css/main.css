@@ -12,6 +12,7 @@
     --tw-spacing: 0.25rem;
     --tw-text-sm: 0.875rem;
     --tw-text-base: 1rem;
+    --tw-text-base--line-height: calc(1.5 / 1);
     --tw-text-xl: 1.25rem;
     --tw-text-xl--line-height: calc(1.75 / 1.25);
     --tw-text-2xl: 1.5rem;
@@ -219,90 +220,6 @@
   .tw\:top-\[210px\] {
     top: 210px;
   }
-  .tw\:search-results .dropdown-menu {
-    right: 0px !important;
-    background-color: var(--bgColor-default);
-  }
-  .tw\:search-results .suggestions {
-    max-height: calc(100vh - var(--header-height));
-    overflow-y: auto;
-  }
-  .tw\:search-results .suggestion {
-    padding-inline: calc(var(--tw-spacing) * 4);
-    padding-block: calc(var(--tw-spacing) * 3);
-    &:hover {
-      @media (hover: hover) {
-        cursor: default;
-      }
-    }
-  }
-  .tw\:search-results .suggestion.cursor {
-    background-color: var(--code-background-color-darken-5);
-  }
-  .tw\:search-results .suggestion-title {
-    display: inline-block;
-    max-width: calc(3 / 4 * 100%);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 1rem;
-    --tw-font-weight: var(--tw-font-weight-bold);
-    font-weight: var(--tw-font-weight-bold);
-    &:hover {
-      @media (hover: hover) {
-        cursor: pointer;
-      }
-    }
-  }
-  .tw\:search-results .suggestion-date {
-    float: right;
-    text-align: right;
-    font-size: 0.875rem;
-    color: var(--fgColor-secondary);
-  }
-  .tw\:search-results .suggestion-context {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    --tw-leading: calc(var(--tw-spacing) * 5);
-    line-height: calc(var(--tw-spacing) * 5);
-    overflow-wrap: break-word;
-    color: var(--fgColor-secondary);
-  }
-  .tw\:search-results .suggestion em {
-    background-color: var(--selection-bgColor);
-    font-style: normal;
-  }
-  .tw\:search-results .search-empty {
-    padding: calc(var(--tw-spacing) * 4);
-    text-align: center;
-  }
-  .tw\:search-results .search-query {
-    --tw-font-weight: var(--tw-font-weight-bold);
-    font-weight: var(--tw-font-weight-bold);
-    color: var(--search-empty-font-color);
-  }
-  .tw\:search-results .search-footer {
-    float: right;
-    padding-inline: calc(var(--tw-spacing) * 4);
-    padding-block: calc(var(--tw-spacing) * 2);
-    font-size: 0.8rem;
-    color: var(--fgColor-secondary);
-  }
-  .tw\:search-results .search-footer a {
-    font-size: 1rem;
-    color: var(--fgColor-link);
-    text-decoration-line: none;
-    &:hover {
-      @media (hover: hover) {
-        color: var(--fgColor-link-hover);
-      }
-    }
-    &:active {
-      color: var(--fgColor-link-hover);
-    }
-  }
   .tw\:right-0 {
     right: 0px;
   }
@@ -468,6 +385,12 @@
   .tw\:box-border {
     box-sizing: border-box;
   }
+  .tw\:line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
   .tw\:\[display\:-webkit-box\] {
     display: -webkit-box;
   }
@@ -534,6 +457,9 @@
   }
   .tw\:max-h-8 {
     max-height: calc(var(--tw-spacing) * 8);
+  }
+  .tw\:max-h-\[calc\(100dvh-var\(--header-height\)\)\] {
+    max-height: calc(100dvh - var(--header-height));
   }
   .tw\:max-h-full {
     max-height: 100%;
@@ -683,6 +609,9 @@
   .tw\:overflow-x-scroll {
     overflow-x: scroll;
   }
+  .tw\:overflow-y-auto {
+    overflow-y: auto;
+  }
   .tw\:overflow-y-hidden {
     overflow-y: hidden;
   }
@@ -822,6 +751,9 @@
   .tw\:py-2 {
     padding-block: calc(var(--tw-spacing) * 2);
   }
+  .tw\:py-3 {
+    padding-block: calc(var(--tw-spacing) * 3);
+  }
   .tw\:py-4 {
     padding-block: calc(var(--tw-spacing) * 4);
   }
@@ -910,6 +842,10 @@
   .tw\:text-3xl {
     font-size: var(--tw-text-3xl);
     line-height: var(--tw-leading, var(--tw-text-3xl--line-height));
+  }
+  .tw\:text-base {
+    font-size: var(--tw-text-base);
+    line-height: var(--tw-leading, var(--tw-text-base--line-height));
   }
   .tw\:text-base\/6 {
     font-size: var(--tw-text-base);
@@ -1294,6 +1230,9 @@
     .tw\:hover\:cursor-default:hover {
       cursor: default;
     }
+    .tw\:hover\:bg-\(--code-background-color-darken-5\):hover {
+      background-color: var(--code-background-color-darken-5);
+    }
     .tw\:hover\:bg-bgColor-secondary:hover {
       background-color: var(--bgColor-secondary);
     }
@@ -1354,6 +1293,9 @@
   }
   .tw\:aria-selected\:border-fgColor-link[aria-selected="true"] {
     border-color: var(--fgColor-link);
+  }
+  .tw\:aria-selected\:bg-\(--code-background-color-darken-5\)[aria-selected="true"] {
+    background-color: var(--code-background-color-darken-5);
   }
   .tw\:aria-selected\:font-bold[aria-selected="true"] {
     --tw-font-weight: var(--tw-font-weight-bold);
@@ -1418,9 +1360,6 @@
   }
   .tw\:\[\&_\*\]\:inline * {
     display: inline;
-  }
-  .tw\:\[\&_\.algolia-autocomplete\]\:w-full .algolia-autocomplete {
-    width: 100%;
   }
   .tw\:\[\&_a\]\:text-fgColor-link a {
     color: var(--fgColor-link);
@@ -1665,14 +1604,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-leading {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
@@ -1692,6 +1623,14 @@
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
 }
 @property --tw-tracking {
   syntax: "*";
@@ -1831,12 +1770,12 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
-      --tw-font-weight: initial;
-      --tw-leading: initial;
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
       --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
       --tw-tracking: initial;
       --tw-ordinal: initial;
       --tw-slashed-zero: initial;

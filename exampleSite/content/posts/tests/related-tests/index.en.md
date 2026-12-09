@@ -11,7 +11,6 @@ categories: []
 series: []
 
 hiddenFromHomePage: true
-hiddenFromSearch: true
 related:
     enable: true
     count: 2

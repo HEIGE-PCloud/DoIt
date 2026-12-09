@@ -101,6 +101,9 @@ other = "Clear"
 [cancel]
 other = "Cancel"
 
+[searchUnavailable]
+other = "Search unavailable"
+
 [noResultsFound]
 other = "No results found"
 

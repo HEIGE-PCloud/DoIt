@@ -1,8 +1,15 @@
 title = "DoIt UI test site"
 defaultContentLanguage = "en"
 
-[outputs]
-home = ["HTML", "RSS", "JSON"]
+[search]
+enable = true
+fragments = true
+
+[[search.includes]]
+kind = "page"
+
+[[search.excludes]]
+path = "/excluded"
 
 [params]
 defaultTheme = "light"
@@ -10,13 +17,6 @@ mainSections = ["posts"]
 
 [params.home.posts]
 paginate = 1
-
-[params.search]
-enable = true
-type = "fuse"
-
-[params.search.fuse]
-threshold = 0.3
 
 [params.page.toc]
 enable = true
@@ -47,3 +47,6 @@ label = "English"
 
 [languages.fr]
 label = "Français"
+
+[languages.zh-cn]
+label = "简体中文"

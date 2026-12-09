@@ -7,7 +7,6 @@ description: "Tab Tests"
 categories: [Tests]
 authors: [PCloud]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 sponsor: 
     enable: false
 ---

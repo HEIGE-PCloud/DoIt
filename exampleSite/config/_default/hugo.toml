@@ -31,3 +31,13 @@ themesDir = "../.."
 # [module]
 # [[module.imports]]
 # path = "github.com/HEIGE-PCloud/DoIt"
+
+[search]
+  enable = true
+  fragments = true
+
+  [[search.includes]]
+    kind = "page"
+
+  [[search.excludes]]
+    path = "/posts/tests/**"

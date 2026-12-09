@@ -2,6 +2,8 @@
 
 [English README](https://github.com/HEIGE-PCloud/DoIt/blob/main/README.md) | 简体中文说明
 
+需要 Hugo v0.172.0 或更新版本。
+
 > [DoIt](https://github.com/HEIGE-PCloud/DoIt) 是一个**简洁**、**优雅**且**高效**的 [Hugo](https://gohugo.io/) 博客主题。
 
 它的原型基于 [LoveIt 主题](https://github.com/dillonzq/LoveIt), [LeaveIt 主题](https://github.com/liuzc/LeaveIt) 和 [KeepIt 主题](https://github.com/Fastbyte01/KeepIt)。
@@ -57,7 +59,7 @@ DoIt 主题增加了许多新的功能与配置项，查看[变更日志](https:
 * 一些美观的 **CSS 动画**
 * 易用和自动展开的**文章目录**
 * 支持更多的**社交链接**、**网站分享**和**评论系统**
-* 支持基于 [algolia](https://www.algolia.com/) 或 [Fuse.js](https://fusejs.io/) 的**搜索**
+* Hugo 内置**搜索**
 * 一键**复制代码**到剪贴板
 * 支持基于 **[Font Awesome](https://fontawesome.com/) 图标**的扩展 Markdown 语法
 * 支持**上标注释**的扩展 Markdown 语法
@@ -128,7 +130,7 @@ DoIt 主题增加了许多新的功能与配置项，查看[变更日志](https:
 
 ### 扩展功能
 
-* 支持基于 [algolia](https://www.algolia.com/) 或 [Fuse.js](https://fusejs.io/) 的**搜索**
+* Hugo 内置**搜索**
 * 支持 **Twemoji**
 * 支持**代码高亮**
 * 一键**复制代码**到剪贴板
@@ -196,9 +198,6 @@ DoIt 主题中用到了以下项目，感谢它们的作者：
 
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
-* [autocomplete.js](https://github.com/algolia/autocomplete.js)
-* [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [Fuse.js](https://fusejs.io/)
 * [object-fit-images](https://github.com/fregante/object-fit-images)
 * [Twemoji](https://github.com/twitter/twemoji)
 * [lightgallery.js](https://github.com/sachinchoolur/lightgallery.js)

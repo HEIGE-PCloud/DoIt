@@ -8,7 +8,6 @@ description: "Test codeblock rendering"
 categories: [Tests]
 authors: [PCloud]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

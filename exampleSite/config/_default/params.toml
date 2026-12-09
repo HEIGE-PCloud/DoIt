@@ -137,9 +137,6 @@ bundle = false
   # whether to hide a page from home page
   # 是否在主页隐藏一篇文章
   hiddenFromHomePage = false
-  # whether to hide a page from search results
-  # 是否在搜索结果中隐藏一篇文章
-  hiddenFromSearch = false
   # whether to enable twemoji
   # 是否使用 twemoji
   twemoji = false

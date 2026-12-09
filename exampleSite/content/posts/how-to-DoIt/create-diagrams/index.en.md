@@ -12,7 +12,6 @@ categories: ["Documentation"]
 series: [how-to-doit]
 
 hiddenFromHomePage: false
-hiddenFromSearch: false
 
 featuredImage: ""
 featuredImagePreview: ""

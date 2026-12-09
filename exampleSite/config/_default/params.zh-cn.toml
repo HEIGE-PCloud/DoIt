@@ -25,50 +25,8 @@ keywords = ["Theme", "Hugo"]
 # Search config
 # 搜索配置
 [search]
-  enable = true
-  # type of search engine ("algolia", "fuse", "pagefind")
-  # 搜索引擎的类型 ("algolia", "fuse", "pagefind")
-  type = "algolia"
-  # max index length of the chunked content
-  # 文章内容最长索引长度
-  contentLength = 4000
-  # placeholder of the search bar
-  # 搜索框的占位提示语
   placeholder = ""
-  # max number of results length
-  # 最大结果数目
   maxResultLength = 10
-  # snippet length of the result
-  # 结果内容片段长度
-  snippetLength = 50
-  # HTML tag name of the highlight part in results
-  # 搜索结果中高亮部分的 HTML 标签
-  highlightTag = "em"
-  # whether to use the absolute URL based on the baseURL in search index
-  # 是否在搜索索引中使用基于 baseURL 的绝对路径
-  absoluteURL = false
-  [search.algolia]
-    index = "zh_cn_index"
-    appID = "5YGRNRQK1G"
-    searchKey = "0ff6874805de24b84aa1d5ebccad56cd"
-  [search.fuse]
-    # https://fusejs.io/api/options.html
-    isCaseSensitive = false
-    minMatchCharLength = 2
-    findAllMatches = false
-    location = 0
-    threshold = 0.1
-    distance = 100
-    ignoreLocation = true
-    useExtendedSearch = false
-    ignoreFieldNorm = false
-  [search.pagefind]
-    # https://pagefind.app/docs/search-config/#available-options
-    # run `npx pagefind --site $YOUR_PUBLIC_DIR` after site build to create pagefind index
-    termFrequency = 1.0
-    pageLength = 0.75
-    termSimilarity = 1.0
-    termSaturation = 1.4
 # Home page config
 # 主页信息设置
 [home]
