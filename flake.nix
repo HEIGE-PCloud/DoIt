@@ -20,23 +20,9 @@
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
-      packages = forAllSystems ({ pkgs }:
-        let
-          gitBundle = builtins.getEnv "DOIT_GIT_BUNDLE";
-          site = preview: pkgs.callPackage ./nix/site.nix {
-            inherit preview;
-            src = self;
-            gitHistory = if gitBundle == "" then null else builtins.path {
-              path = builtins.toPath gitBundle;
-              name = "history.bundle";
-            };
-          };
-        in
-        {
-          exampleSite = site false;
-          exampleSitePreview = site true;
-          inherit (pkgs) wrangler;
-        });
+      packages = forAllSystems ({ pkgs }: {
+        inherit (pkgs) wrangler;
+      });
 
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
@@ -58,6 +44,26 @@
           };
         in
         {
+          build-site = app "doit-build-site" ''
+            case "''${1:-production}" in
+              production) preview=false ;;
+              preview) preview=true ;;
+              *) echo "Usage: nix run .#build-site -- [production|preview]" >&2; exit 2 ;;
+            esac
+            if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+              echo "The site requires full history. Run git fetch --unshallow first." >&2
+              exit 1
+            fi
+
+            # Flake sources omit .git. Pass only HEAD's history to the sandbox.
+            tmp=$(mktemp -d)
+            trap 'rm -rf "$tmp"' EXIT
+            git bundle create "$tmp/history.bundle" --filter=blob:none HEAD
+            nix build --file ${./nix/site.nix} \
+              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = []; }' \
+              --arg src ${self} \
+              --argstr history "$tmp/history.bundle" --arg preview "$preview"
+          '';
           ci = app "doit-ci" ''
             node --test tests/algolia.test.mts
             npm ci

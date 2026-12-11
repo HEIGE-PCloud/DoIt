@@ -1,28 +1,23 @@
-{ lib, stdenvNoCC, hugo, gitMinimal, src, preview, gitHistory }:
+{ pkgs, src, history, preview }:
 
-stdenvNoCC.mkDerivation {
-  name = if preview then "doit-preview" else "doit-site";
-  inherit src;
-  sourceRoot = "DoIt";
-  unpackPhase = ''
-    cp -R "$src" DoIt
-    chmod -R u+w DoIt
-  '';
+let
+  bundle = builtins.path { path = history; name = "history.bundle"; };
+in
+pkgs.runCommand (if preview then "doit-preview" else "doit-site") {
+  nativeBuildInputs = [ pkgs.hugo pkgs.gitMinimal ];
+} ''
+  export HOME="$TMPDIR"
+  cp -R ${src} DoIt
+  chmod -R u+w DoIt
+  cd DoIt
 
-  nativeBuildInputs = [ hugo ] ++ lib.optional (gitHistory != null) gitMinimal;
-  buildPhase = ''
-    export HOME="$TMPDIR"
-    ${lib.optionalString (gitHistory != null) ''
-      git init -q
-      git fetch -q ${gitHistory} HEAD
-      git reset --soft FETCH_HEAD
-    ''}
+  # Hugo needs the commit and tree objects for GitInfo, but no historical blobs.
+  git init -q
+  git bundle unbundle ${bundle} > /dev/null
+  git update-ref HEAD "$(git bundle list-heads ${bundle} HEAD | cut -d' ' -f1)"
 
-    export HUGO_PARAMS_IMAGE_CACHEREMOTE=false
-    export HUGO_SECURITY_HTTP_URLS=none
-    hugo --source exampleSite --destination "$out" \
-      --enableGitInfo=${lib.boolToString (gitHistory != null)} \
-      ${if preview then "--buildDrafts" else "--minify"}
-  '';
-  dontInstall = true;
-}
+  export HUGO_PARAMS_IMAGE_CACHEREMOTE=false
+  export HUGO_SECURITY_HTTP_URLS=none
+  hugo --source exampleSite --destination "$out" \
+    ${if preview then "--buildDrafts" else "--minify"}
+''
