@@ -20,6 +20,24 @@
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
+      packages = forAllSystems ({ pkgs }:
+        let
+          gitBundle = builtins.getEnv "DOIT_GIT_BUNDLE";
+          site = preview: pkgs.callPackage ./nix/site.nix {
+            inherit preview;
+            src = self;
+            gitHistory = if gitBundle == "" then null else builtins.path {
+              path = builtins.toPath gitBundle;
+              name = "history.bundle";
+            };
+          };
+        in
+        {
+          exampleSite = site false;
+          exampleSitePreview = site true;
+          inherit (pkgs) wrangler;
+        });
+
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
           packages = tools pkgs;
