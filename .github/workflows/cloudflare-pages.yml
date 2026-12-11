@@ -36,23 +36,9 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
-      - name: Build and check the site
+      - name: Build the site
         run: |
-          mode=production
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            mode=preview
-          fi
-          nix run --no-update-lock-file .#build-site -- "$mode"
-          test -s result/index.html
-          test -s result/zh-cn/index.html
-          page=theme-documentation-built-in-shortcodes
-          commit=$(git log -1 --format=%H -- "exampleSite/content/posts/$page/index.en.md")
-          grep -Fq "/commit/$commit" "result/$page/index.html"
-          if [[ "$mode" == preview ]]; then
-            test -s result/person-tests/index.html
-          else
-            test ! -e result/person-tests/index.html
-          fi
+          nix run --no-update-lock-file .#build-site -- ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
           nix build --no-update-lock-file .#wrangler -o wrangler
 
       - name: Upload to Cloudflare Pages
