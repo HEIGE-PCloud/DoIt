@@ -20,8 +20,7 @@ jobs:
        github.event.pull_request.head.repo.full_name == github.repository &&
        github.actor != 'dependabot[bot]') ||
       (github.event_name == 'push' &&
-       github.ref_name == github.event.repository.default_branch &&
-       vars.CLOUDFLARE_PAGES_PRODUCTION == 'true')
+       github.ref_name == github.event.repository.default_branch)
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.event_name == 'pull_request' && 'pages-preview' || 'pages-production' }}

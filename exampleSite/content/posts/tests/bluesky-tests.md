@@ -11,4 +11,4 @@ hiddenFromSearch: true
 
 <!--more-->
 
-{{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" >}}
+{{< bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" >}}

@@ -5,8 +5,8 @@ Run `nix build .#exampleSite` for minified production output or
 Serve the resulting `result/` directory as a static site.
 
 Both builds use the checked-in CSS and the locked Hugo package. They leave
-remote images at their original URLs and replace X and Bluesky embeds with
-links. These overrides only apply inside the Nix build.
+remote images at their original URLs. The example site renders X and
+Bluesky posts in the browser, with links for visitors who disable JavaScript.
 
 A flake source has no Git history. To include Hugo commit links and Git
 dates as in CI, run the following from a full checkout. The evaluator uses
@@ -30,13 +30,9 @@ DOIT_GIT_BUNDLE="$history_dir/history.bundle" nix build --impure .#exampleSitePr
    Check both languages, a page's commit link and the draft at
    `/person-tests/`. Confirm that Cloudflare lists the PR head SHA.
 3. After verifying the preview, confirm that the project's production
-   branch is `main`. Set the Actions repository variable
-   `CLOUDFLARE_PAGES_PRODUCTION` to `true` before merging. Verify the
-   main upload and check that the draft is absent.
-4. Under [Settings → Build → Branch control](https://developers.cloudflare.com/pages/configuration/git-integration/#disable-automatic-deployments),
+   branch is `main`. Under [Settings → Build → Branch control](https://developers.cloudflare.com/pages/configuration/git-integration/#disable-automatic-deployments),
    disable automatic production deployments and set preview branches to None.
-   Remove the hosted build command and the Hugo and Node version overrides.
    Keep the Git integration connected.
-
-To roll back, unset the production variable and restore the hosted build
-settings and branch controls.
+4. Merge the PR. Every push to `main` deploys production. Verify that the
+   draft is absent, then remove the hosted build command and the Hugo and
+   Node version overrides.

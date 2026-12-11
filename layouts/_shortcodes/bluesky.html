@@ -1,8 +1,16 @@
-{{- $link := .Get "link"  -}}
-{{- $query := querify "url" $link -}}
-{{- $request := printf "https://embed.bsky.app/oembed?%s" $query -}}
-
-{{- $jsonOembed := resources.GetRemote $request -}}
-{{- $jsonOembed = $jsonOembed | transform.Unmarshal -}}
-{{- $jsonOHTML := $jsonOembed.html -}}
-{{- $jsonOHTML | safeHTML -}}
+{{- $link := .Get "link" -}}
+{{- with findRESubmatch "^/profile/(did:[^/]+)/post/([a-zA-Z0-9._:~-]+)/?$" (urls.Parse $link).Path -}}
+    {{- $post := index . 0 -}}
+    <blockquote class="bluesky-embed" data-bluesky-uri="at://{{ index $post 1 }}/app.bsky.feed.post/{{ index $post 2 }}">
+        <a href="{{ $link }}">Bluesky</a>
+    </blockquote>
+    {{- if not ($.Page.Store.Get "blueskyScript") -}}
+        {{- $.Page.Store.Set "blueskyScript" true -}}
+        <script defer src="https://embed.bsky.app/static/embed.js"></script>
+    {{- end -}}
+{{- else -}}
+    {{/* Handle-based URLs need oEmbed to resolve the account DID. */}}
+    {{- $request := printf "https://embed.bsky.app/oembed?%s" (querify "url" $link) -}}
+    {{- $embed := resources.GetRemote $request | transform.Unmarshal -}}
+    {{- $embed.html | safeHTML -}}
+{{- end -}}

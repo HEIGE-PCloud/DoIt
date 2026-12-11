@@ -1597,14 +1597,14 @@ The `bluesky` shortcode has the following named parameters:
 
 * **link** *[required]*
 
-    URL of the Bluesky post.
+    URL of the Bluesky post. Use the account’s decentralized identifier (DID) in place of its handle to embed the post without a network request during the build.
 
 Example `bluesky` input:
 
 ```markdown
-{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" */>}}
+{{</* bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" */>}}
 ```
 
 The rendered output looks like this:
 
-{{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" >}}
+{{< bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" >}}

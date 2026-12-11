@@ -1,0 +1,6 @@
+{{- if not site.Config.Privacy.X.Disable -}}
+    <blockquote class="twitter-tweet" data-dnt="{{ site.Config.Privacy.X.EnableDNT }}">
+        <a href="https://x.com/{{ .Get "user" }}/status/{{ .Get "id" }}">@{{ .Get "user" }} on X</a>
+    </blockquote>
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+{{- end -}}

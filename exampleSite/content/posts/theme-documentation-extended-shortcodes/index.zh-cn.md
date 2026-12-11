@@ -1601,12 +1601,12 @@ print("Hello world!")
 
 * **link** *[必需]*
 
-    Bluesky 帖子的 URL。
+    Bluesky 帖子的 URL。使用账户的去中心化标识符（DID）代替用户名即可避免在构建时发送网络请求。
 
 一个 `bluesky` 示例:
 
 ```markdown
-{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" */>}}
+{{</* bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" */>}}
 ```
 
-呈现的输出效果为 {{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" >}}
+呈现的输出效果为 {{< bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" >}}
