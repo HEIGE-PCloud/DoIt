@@ -20,10 +20,6 @@
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
-      packages = forAllSystems ({ pkgs }: {
-        inherit (pkgs) wrangler;
-      });
-
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
           packages = tools pkgs;
@@ -63,6 +59,12 @@
               --arg pkgs 'import ${nixpkgs} { config = {}; overlays = []; }' \
               --arg src ${self} \
               --argstr history "$tmp/history.bundle" --arg preview "$preview"
+          '';
+          deploy-site = app "doit-deploy-site" ''
+            branch="''${1:?Usage: nix run .#deploy-site -- <branch>}"
+            exec ${pkgs.wrangler}/bin/wrangler pages deploy "$(realpath result)" \
+              --project-name hugodoit --branch "$branch" \
+              --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
           '';
           ci = app "doit-ci" ''
             node --test tests/algolia.test.mts

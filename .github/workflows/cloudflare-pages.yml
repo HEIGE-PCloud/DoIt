@@ -37,15 +37,10 @@ jobs:
       - uses: cachix/install-nix-action@v32
 
       - name: Build the site
-        run: |
-          nix run --no-update-lock-file .#build-site -- ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
-          nix build --no-update-lock-file .#wrangler -o wrangler
+        run: nix run --no-update-lock-file .#build-site -- ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
 
       - name: Upload to Cloudflare Pages
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          ./wrangler/bin/wrangler pages deploy "$(realpath result)" \
-            --project-name hugodoit --branch "$PAGES_BRANCH" \
-            --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
+        run: nix run --no-update-lock-file .#deploy-site -- "$PAGES_BRANCH"
