@@ -1603,10 +1603,14 @@ print("Hello world!")
 
     Bluesky 帖子的 URL。
 
+* **uri** *[可选]*
+
+    帖子的 AT URI。提供此参数时，浏览器会加载嵌入内容。否则，Hugo 会在构建时获取嵌入内容。
+
 一个 `bluesky` 示例:
 
 ```markdown
-{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" */>}}
+{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" */>}}
 ```
 
-呈现的输出效果为 {{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" >}}
+呈现的输出效果为 {{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" >}}

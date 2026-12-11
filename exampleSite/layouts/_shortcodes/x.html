@@ -1,0 +1,11 @@
+{{- if not site.Config.Privacy.X.Disable -}}
+    {{- $user := .Get "user" -}}
+    {{- $id := .Get "id" -}}
+    {{- if not (and $user $id) -}}
+        {{- errorf "Missing user or id for %q at %s" .Name .Position -}}
+    {{- end -}}
+    <blockquote class="twitter-tweet" data-dnt="{{ site.Config.Privacy.X.EnableDNT }}">
+        <a href="https://x.com/{{ $user }}/status/{{ $id }}">@{{ $user }} on X</a>
+    </blockquote>
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+{{- end -}}
