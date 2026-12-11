@@ -1597,14 +1597,18 @@ The `bluesky` shortcode has the following named parameters:
 
 * **link** *[required]*
 
-    URL of the Bluesky post. Use the account’s decentralized identifier (DID) in place of its handle to embed the post without a network request during the build.
+    URL of the Bluesky post.
+
+* **uri** *[optional]*
+
+    The post’s AT URI. When provided, the browser loads the embed. Otherwise, Hugo fetches it during the build.
 
 Example `bluesky` input:
 
 ```markdown
-{{</* bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" */>}}
+{{</* bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" */>}}
 ```
 
 The rendered output looks like this:
 
-{{< bluesky link="https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3latotljnec2h" >}}
+{{< bluesky link="https://bsky.app/profile/bsky.app/post/3latotljnec2h" uri="at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3latotljnec2h" >}}
