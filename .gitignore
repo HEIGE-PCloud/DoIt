@@ -31,3 +31,6 @@ jsconfig.json
 
 # Direnv
 .direnv/
+
+# Nix build output
+/result
