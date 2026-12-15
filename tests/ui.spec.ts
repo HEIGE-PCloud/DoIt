@@ -100,6 +100,7 @@ test("desktop search loads on demand and opens an anchored result with the keybo
     if (new URL(request.url()).pathname.includes("/_search/")) searchRequests.push(request.url());
   });
   await page.goto("/");
+  expect(await page.pageErrors()).toEqual([]);
   expect(searchRequests).toEqual([]);
 
   const input = page.locator("#search-input-desktop");

@@ -1,7 +1,7 @@
 {{- $params := .Scratch.Get "params" -}}
 {{- $cdn := .Scratch.Get "cdn" | default dict -}}
 {{- $fingerprint := .Scratch.Get "fingerprint" -}}
-{{- $config := (.Scratch.Get "this").config -}}
+{{- $config := (.Scratch.Get "this").config | default dict -}}
 
 {{- /* tablesort */ -}}
 {{- if $params.table | and $params.table.sort | and (.Scratch.Get "enableTablesort") -}}
