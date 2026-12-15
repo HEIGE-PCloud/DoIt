@@ -204,6 +204,19 @@ DoIt supports the following languages:
 
 All feedback is welcome! Head over to the [issue tracker](https://github.com/HEIGE-PCloud/DoIt/issues).
 
+### Developing the theme
+
+From a full Git checkout with Nix flakes enabled, run `nix run .#dev` to start Hugo and the Tailwind watcher. Open <http://localhost:1313/>. After changing template classes, commit the regenerated `assets/css/main.css` alongside your changes.
+
+| Task | Command |
+| --- | --- |
+| Regenerate CSS once | `nix run .#tailwind` |
+| Build production output in `result/` | `nix run .#build-site` |
+| Build with drafts | `nix run .#build-site -- preview` |
+| Check CSS and run browser tests | `nix run .#test-ui` |
+| Format files with Prettier | `nix run .#format` |
+| Validate preview HTML | `nix run .#validate` |
+
 ## License
 
 DoIt is licensed under the **MIT** license. Check the [LICENSE file](https://github.com/HEIGE-PCloud/DoIt/blob/master/LICENSE) for details.

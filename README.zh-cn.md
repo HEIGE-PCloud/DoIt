@@ -190,6 +190,19 @@ DoIt 支持下列语言:
 
 所有的反馈都是欢迎的！详见 [issue tracker](https://github.com/HEIGE-PCloud/DoIt/issues)。
 
+### 开发主题
+
+启用 Nix flakes 后，在包含完整 Git 历史的仓库根目录运行 `nix run .#dev`，同时启动 Hugo 和 Tailwind 文件监听。打开 <http://localhost:1313/> 预览网站。修改模板中的样式类后，请一并提交重新生成的 `assets/css/main.css`。
+
+| 任务 | 命令 |
+| --- | --- |
+| 重新生成 CSS | `nix run .#tailwind` |
+| 构建生产站点并输出到 `result/` | `nix run .#build-site` |
+| 构建包含草稿的预览站点 | `nix run .#build-site -- preview` |
+| 检查 CSS 并运行浏览器测试 | `nix run .#test-ui` |
+| 使用 Prettier 格式化文件 | `nix run .#format` |
+| 验证预览站点的 HTML | `nix run .#validate` |
+
 ## 许可协议
 
 DoIt 根据 **MIT** 许可协议授权。 更多信息请查看 [LICENSE 文件](https://github.com/HEIGE-PCloud/DoIt/blob/master/LICENSE)。
