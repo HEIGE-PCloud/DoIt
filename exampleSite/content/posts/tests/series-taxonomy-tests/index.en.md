@@ -7,7 +7,6 @@ description: "Series Taxonomy Tests"
 categories: [Tests]
 series: [Test series]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

@@ -94,23 +94,61 @@ test("desktop and mobile language selectors open the translated page", async ({ 
   await expect(page).toHaveURL("/sample/");
 });
 
-test("desktop search expands and styles its results", async ({ page }) => {
+test("desktop search loads on demand and opens an anchored result with the keyboard", async ({ page }) => {
+  const searchRequests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.includes("/_search/")) searchRequests.push(request.url());
+  });
   await page.goto("/");
+  expect(searchRequests).toEqual([]);
+
   const input = page.locator("#search-input-desktop");
   await expect(input).toHaveCSS("width", "40px");
-  await page.locator("#search-toggle-desktop").click();
+  await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
   await expect(input).toHaveCSS("width", "384px");
-  await expect(input).toHaveAttribute("role", "combobox");
 
-  await input.fill("Sample article");
+  await input.fill("Zebra");
   const dropdown = page.locator("#search-dropdown-desktop");
-  const result = dropdown.locator('a[href="/sample/#"]');
+  const result = dropdown.locator('a[href="/sample/#fixture-details"]');
   await expect(result).toBeVisible();
   await expect(result.locator(".suggestion-title")).toHaveCSS("font-weight", "700");
-  await expect(dropdown.locator(".dropdown-menu")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(dropdown).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  expect(searchRequests.some((url) => url.endsWith("/_search/client.js"))).toBe(true);
+
+  await input.press("ArrowDown");
+  await expect(result).toHaveAttribute("aria-selected", "true");
+  await expect(input).toHaveAttribute("aria-activedescendant", "search-option-desktop-0");
+  await input.press("Enter");
+  await expect(page).toHaveURL("/sample/#fixture-details");
+  await expect(page.getByRole("heading", { name: "Fixture details", level: 2 })).toBeVisible();
+});
+
+test("search excludes configured content and clears the dropdown on Escape", async ({ page }) => {
+  await page.goto("/excluded/");
+  await expect(page.getByRole("heading", { name: "Excluded search fixture" })).toBeVisible();
+  const toggle = page.locator("#search-toggle-desktop");
+  await toggle.click();
+  const input = page.locator("#search-input-desktop");
+  await input.fill("Silverbirch");
+  await expect(page.locator("#search-status-desktop")).toBeVisible();
+  await expect(page.locator("#search-list-desktop").getByRole("option")).toHaveCount(0);
+  await input.press("Escape");
+  await expect(page.locator("#search-dropdown-desktop")).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
+test("mobile search uses the Simplified Chinese index", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/zh-cn/");
+  await page.locator("#menu-toggle-mobile").click();
+  const input = page.locator("#search-input-mobile");
+  await expect(input).toHaveAttribute("data-search-client", "/zh-cn/_search/client.js");
+  await input.fill("量子灯塔");
+  const result = page.locator('#search-dropdown-mobile a[href="/zh-cn/sample/#optics"]');
+  await expect(result).toBeVisible();
   await result.click();
-  await expect(page).toHaveURL(/\/sample\/#?$/);
-  await expect(page.getByRole("heading", { name: "Sample article", level: 1 })).toBeVisible();
+  await expect(page).toHaveURL("/zh-cn/sample/#optics");
 });
 
 test("mobile search hides menu items until cancelled", async ({ page }) => {

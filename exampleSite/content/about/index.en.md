@@ -59,7 +59,7 @@ math:
 
 ### Extended Features
 
-* {{< fa-icon solid search >}} **Search** supported by [algolia](https://www.algolia.com/) or [Fuse.js](https://fusejs.io/)
+* {{< fa-icon solid search >}} Hugo’s built-in **search**
 * {{< fa-icon regular grin-tongue-wink >}} **Twemoji** supported
 * {{< fa-icon solid code >}} Automatically **highlighting** code
 * {{< fa-icon regular copy >}} **Copy code** to clipboard with one click
@@ -90,9 +90,6 @@ Thanks to the authors of following resources included in the theme:
 
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
-* [autocomplete.js](https://github.com/algolia/autocomplete.js)
-* [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [Fuse.js](https://fusejs.io/)
 * [object-fit-images](https://github.com/fregante/object-fit-images)
 * [Twemoji](https://github.com/twitter/twemoji)
 * [lightgallery.js](https://github.com/sachinchoolur/lightgallery.js)

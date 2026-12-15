@@ -7,7 +7,6 @@ description: "系列分类测试"
 categories: [Tests]
 series: [Test series]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

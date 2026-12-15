@@ -12,7 +12,6 @@ categories: []
 series: []
 
 hiddenFromHomePage: false
-hiddenFromSearch: false
 
 featuredImage: ""
 featuredImagePreview: ""

@@ -35,4 +35,4 @@ features = [
 
 [module]
   [module.hugoVersion]
-    min = "0.146.0"
+    min = "0.172.0"

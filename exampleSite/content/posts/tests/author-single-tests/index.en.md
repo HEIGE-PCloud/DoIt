@@ -7,7 +7,6 @@ authors: ["PCloud"]
 description: "Single Author Tests"
 categories: [Tests]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->
