@@ -6,7 +6,6 @@ draft: true
 description: "Person Shortcode Tests"
 categories: [Tests]
 hiddenFromHomePage: true
-hiddenFromSearch: true
 ---
 
 <!--more-->

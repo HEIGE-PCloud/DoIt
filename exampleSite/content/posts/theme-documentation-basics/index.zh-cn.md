@@ -26,10 +26,10 @@ toc:
 
 由于 Hugo 提供的便利性, [Hugo](https://gohugo.io/) 本身是这个主题唯一的依赖.
 
-直接安装满足你操作系统 (**Windows**, **Linux**, **macOS**) 的最新版本 [{{< fa-icon regular file-archive >}} Hugo (> 0.122.0)](https://gohugo.io/getting-started/installing/).
+直接安装满足你操作系统 (**Windows**, **Linux**, **macOS**) 的最新版本 [{{< fa-icon regular file-archive >}} Hugo (v0.172.0+)](https://gohugo.io/getting-started/installing/).
 
 {{< admonition note "为什么不支持早期版本的 Hugo?" >}}
-由于 [WebP 图像处理](https://gohugo.io/content-management/image-processing/#quality) 在 [Hugo 0.122.0版本](https://github.com/gohugoio/hugo/releases/tag/v0.122.0) 中被引入, 本主题只支持高于 **0.122.0** 的 Hugo 版本.
+DoIt 使用 Hugo v0.172.0 引入的搜索客户端与索引。
 {{< /admonition >}}
 
 ## 安装
@@ -243,39 +243,7 @@ optimizeImages = true
     # Windows v8-10磁贴颜色
     tileColor = "#da532c"
 
-  # {{< version 0.2.0 >}} 搜索配置
-  [params.search]
-    enable = true
-    # 搜索引擎的类型 ("algolia", "fuse")
-    type = "fuse"
-    # 文章内容最长索引长度
-    contentLength = 4000
-    # 搜索框的占位提示语
-    placeholder = ""
-    # {{< version 0.2.1 >}} 最大结果数目
-    maxResultLength = 10
-    # {{< version 0.2.3 >}} 结果内容片段长度
-    snippetLength = 50
-    # {{< version 0.2.1 >}} 搜索结果中高亮部分的 HTML 标签
-    highlightTag = "em"
-    # {{< version 0.2.4 >}} 是否在搜索索引中使用基于 baseURL 的绝对路径
-    absoluteURL = false
-    [params.search.algolia]
-      index = ""
-      appID = ""
-      searchKey = ""
-    [params.search.fuse]
-      # {{< version 0.2.12 >}} https://fusejs.io/api/options.html
-      isCaseSensitive = false
-      minMatchCharLength = 2
-      findAllMatches = false
-      location = 0
-      threshold = 0.3
-      distance = 100
-      ignoreLocation = false
-      useExtendedSearch = false
-      ignoreFieldNorm = false
-
+  # 主页配置
   [params.image]
     # 缓存图片链接到本地
     cacheRemote = true
@@ -456,8 +424,6 @@ optimizeImages = true
   [params.page]
     # {{< version 0.2.0 >}} 是否在主页隐藏一篇文章
     hiddenFromHomePage = false
-    # {{< version 0.2.0 >}} 是否在搜索结果中隐藏一篇文章
-    hiddenFromSearch = false
     # {{< version 0.2.0 >}} 是否使用 twemoji
     twemoji = false
     # 是否使用 lightgallery
@@ -934,7 +900,7 @@ optimizeImages = true
 # 用于 Hugo 输出文档的设置
 [outputs]
   # {{< version 0.2.0 changed >}}
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
   page = ["HTML", "MarkDown"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
@@ -1196,71 +1162,24 @@ defaultContentLanguage = "zh-cn"
 
 ## 搜索
 
-{{< version 0.2.0 >}}
-
-基于 [Lunr.js](https://lunrjs.com/) 或 [algolia](https://www.algolia.com/), **DoIt** 主题支持搜索功能.
-
-### 输出配置
-
-为了生成搜索功能所需要的 `index.json`, 请在你的 [网站配置](#site-configuration) 中添加 `JSON` 输出文件类型到 `outputs` 部分的 `home` 字段中.
+DoIt 使用 [Hugo 内置的客户端搜索](https://gohugo.io/configuration/search/)，需要 Hugo v0.172.0 或更新版本。将 `enable` 设为 `false` 可关闭索引并隐藏搜索框。
 
 ```toml
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
-```
-
-### 搜索配置
-
-基于 Hugo 生成的 `index.json` 文件, 你可以激活搜索功能.
-
-这是你的 [网站配置](#site-configuration) 中的搜索部分:
-
-```toml
-[params.search]
+[search]
   enable = true
-  # 搜索引擎的类型 ("algolia", "fuse")
-  type = "fuse"
-  # 文章内容最长索引长度
-  contentLength = 4000
-  # 搜索框的占位提示语
-  placeholder = ""
-  # {{< version 0.2.1 >}} 最大结果数目
-  maxResultLength = 10
-  # {{< version 0.2.3 >}} 结果内容片段长度
-  snippetLength = 50
-  # {{< version 0.2.1 >}} 搜索结果中高亮部分的 HTML 标签
-  highlightTag = "em"
-  # {{< version 0.2.4 >}} 是否在搜索索引中使用基于 baseURL 的绝对路径
-  absoluteURL = false
-  [params.search.algolia]
-    index = ""
-    appID = ""
-    searchKey = ""
-  [params.search.fuse]
-    # {{< version 0.2.12 >}} https://fusejs.io/api/options.html
-    isCaseSensitive = false
-    minMatchCharLength = 2
-    findAllMatches = false
-    location = 0
-    threshold = 0.3
-    distance = 100
-    ignoreLocation = false
-    useExtendedSearch = false
-    ignoreFieldNorm = false
+  fragments = true
+
+  [[search.includes]]
+    kind = "page"
+
+  [[search.excludes]]
+    path = "/posts/archive/**"
 ```
 
-{{< admonition note "怎样选择搜索引擎?" >}}
-以下是两种搜索引擎的对比:
+Hugo 为每种语言生成搜索客户端和索引。可通过 `params.search.placeholder` 和 `params.search.maxResultLength` 自定义搜索框。
 
-* `fuse`: 简单, 无需同步 `index.json`, 没有 `contentLength` 的限制, 性能高
-* `algolia`: 高性能并且占用带宽低, 但需要同步 `index.json` 且有 `contentLength` 的限制
+### 从 Algolia、Fuse.js 或 Pagefind 迁移
 
-{{< version 0.2.3 >}} 文章内容被 `h2` 和 `h3` HTML 标签切分来提高查询效果并且基本实现全文搜索.
-`contentLength` 用来限制 `h2` 和 `h3` HTML 标签开头的内容部分的最大长度.
-{{< /admonition >}}
-
-{{< admonition tip "关于 algolia 的使用技巧" >}}
-你需要将 `index.json` 上传到 Algolia 才能启用搜索功能。
-要在 DoIt 仓库中自动同步，请设置 `ALGOLIA_APP_ID`、`ALGOLIA_ADMIN_KEY`、`ALGOLIA_INDEX_NAME` 和 `ALGOLIA_INDEX_FILE`，然后运行 `nix run .#update-algolia-index`。请通过 CI 密钥或本地环境变量提供管理员密钥。
-为了兼容 Hugo 的多语言模式, 你需要上传不同语言的 `index.json` 文件到对应的 algolia index, 例如 `zh-cn/index.json` 或 `fr/index.json`...
-{{< /admonition >}}
+- 将 `params.search.enable` 移至顶层 `search.enable`，并移除旧搜索后端的配置、CDN 覆盖及索引命令。如果首页的 `JSON` 输出仅用于搜索，可将其移除。
+- 启用 Hugo 搜索前，将每个 `hiddenFromSearch: true` 改为 `[[search.excludes]]` 中的配置，然后删除旧字段。使用 Hugo 内容的逻辑路径，例如 `/posts/archive/**` 或单个页面的路径。参见 [Hugo 页面匹配规则](https://gohugo.io/configuration/search/#page-matcher)。 如果旧配置默认排除页面，请在 `search.includes` 中列出要索引的路径。
+- 重新构建并发布完整站点，包括各语言目录中的 `_search` 资源。

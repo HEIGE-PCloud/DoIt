@@ -59,7 +59,7 @@ math:
 
 ### 扩展功能
 
-* {{< fa-icon solid search >}} 支持基于 [algolia](https://www.algolia.com/) 或 [Fuse.js](https://fusejs.io/) 的**搜索**
+* {{< fa-icon solid search >}} Hugo 内置**搜索**
 * {{< fa-icon regular grin-tongue-wink >}} 支持 **Twemoji**
 * {{< fa-icon solid code >}} 支持**代码高亮**
 * {{< fa-icon regular copy >}} 一键**复制代码**到剪贴板
@@ -90,9 +90,6 @@ DoIt 主题中用到了以下项目，感谢它们的作者：
 
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
-* [autocomplete.js](https://github.com/algolia/autocomplete.js)
-* [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [Fuse.js](https://fusejs.io/)
 * [object-fit-images](https://github.com/fregante/object-fit-images)
 * [Twemoji](https://github.com/twitter/twemoji)
 * [lightgallery.js](https://github.com/sachinchoolur/lightgallery.js)

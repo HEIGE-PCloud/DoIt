@@ -15,13 +15,16 @@
       ];
 
       forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
-        pkgs = import nixpkgs { inherit system; };
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [ (import ./nix/hugo.nix) ];
+        };
       });
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
       packages = forAllSystems ({ pkgs }: {
-        inherit (pkgs) wrangler;
+        inherit (pkgs) hugo wrangler;
       });
 
       devShells = forAllSystems ({ pkgs }: {
@@ -60,12 +63,11 @@
             trap 'rm -rf "$tmp"' EXIT
             git bundle create "$tmp/history.bundle" --filter=blob:none HEAD
             nix build --file ${./nix/site.nix} \
-              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = []; }' \
+              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = [ (import ${./nix/hugo.nix}) ]; }' \
               --arg src ${self} \
               --argstr history "$tmp/history.bundle" --arg preview "$preview"
           '';
           ci = app "doit-ci" ''
-            node --test tests/algolia.test.mts
             npm ci
             npm run build
           '';
@@ -74,9 +76,6 @@
             npm run build:tailwind
             git diff --exit-code -- assets/css/main.css
             ${pkgs.lib.getExe pkgs.playwright-test} test "$@"
-          '';
-          update-algolia-index = app "doit-update-algolia-index" ''
-            exec node ${./scripts/update-algolia-index.mts}
           '';
         });
     };
