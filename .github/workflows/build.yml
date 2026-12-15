@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - uses: cachix/install-nix-action@v32
 
@@ -21,4 +24,4 @@ jobs:
           primary-key: nix-${{ github.job }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
 
       - name: Build
-        run: nix run .#ci --no-update-lock-file
+        run: nix run --no-update-lock-file .#build-site

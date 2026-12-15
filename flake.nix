@@ -10,7 +10,6 @@
       allSystems = [
         "x86_64-linux"
         "aarch64-linux"
-        "x86_64-darwin"
         "aarch64-darwin"
       ];
 
@@ -20,7 +19,6 @@
           overlays = [ (import ./nix/hugo.nix) ];
         };
       });
-      tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
       packages = forAllSystems ({ pkgs }: {
@@ -29,25 +27,21 @@
 
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
-          packages = tools pkgs;
-          shellHook = ''
-            npm install
-          '';
+          packages = with pkgs; [ hugo tailwindcss_4 prettier ];
         };
       });
 
       apps = forAllSystems ({ pkgs }:
         let
-          app = name: text: {
+          app = name: runtimeInputs: text: {
             type = "app";
             program = pkgs.lib.getExe (pkgs.writeShellApplication {
-              inherit name text;
-              runtimeInputs = tools pkgs ++ [ pkgs.git ];
+              inherit name runtimeInputs text;
             });
           };
         in
-        {
-          build-site = app "doit-build-site" ''
+        rec {
+          build-site = app "doit-build-site" [ pkgs.git ] ''
             case "''${1:-production}" in
               production) preview=false ;;
               preview) preview=true ;;
@@ -67,15 +61,39 @@
               --arg src ${self} \
               --argstr history "$tmp/history.bundle" --arg preview "$preview"
           '';
-          ci = app "doit-ci" ''
-            npm ci
-            npm run build
+
+          tailwind = app "doit-tailwind" [ pkgs.tailwindcss_4 ] ''
+            exec tailwindcss -i assets/css/tailwind.css -o assets/css/main.css "$@"
           '';
-          test-ui = app "doit-test-ui" ''
-            npm ci
-            npm run build:tailwind
+
+          server = app "doit-server" [ pkgs.hugo pkgs.git ] ''
+            args=(--source exampleSite --themesDir ../.. --theme "$(basename "$PWD")" --disableFastRender)
+            case "''${1:-development}" in
+              development) args+=(--buildDrafts --noHTTPCache) ;;
+              production) args+=(--environment production) ;;
+              *) echo "Usage: nix run .#server -- [development|production]" >&2; exit 2 ;;
+            esac
+            exec hugo server "''${args[@]}"
+          '';
+
+          dev = app "doit-dev" [ pkgs.concurrently ] ''
+            exec concurrently --kill-others "${server.program}" "${tailwind.program} --watch=always"
+          '';
+
+          format = app "doit-format" [ pkgs.prettier ] ''
+            if [[ $# == 0 ]]; then set -- . --write; fi
+            exec prettier "$@"
+          '';
+
+          validate = app "doit-validate" [ pkgs.validator-nu pkgs.coreutils ] ''
+            ${build-site.program} preview
+            exec vnu --skip-non-html --format json --stdout "$(realpath result)"
+          '';
+
+          test-ui = app "doit-test-ui" [ pkgs.hugo pkgs.git pkgs.nodejs_24 pkgs.playwright-test ] ''
+            ${tailwind.program}
             git diff --exit-code -- assets/css/main.css
-            ${pkgs.lib.getExe pkgs.playwright-test} test "$@"
+            exec playwright test "$@"
           '';
         });
     };

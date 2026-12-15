@@ -8,33 +8,20 @@ DoIt is a Hugo theme — a template package for the Hugo static site generator. 
 
 ## Commands
 
+Run flake apps from the repository root. Site builds use the full Git history for Hugo commit links. The optional `nix develop` shell provides Hugo, Tailwind CSS and Prettier without installing project dependencies.
+
 ```bash
-# Development (Hugo server + Tailwind CSS watch, concurrent)
-npm run dev
-
-# Production build
-npm run build
-
-# Build with draft content
-npm run build:preview
-
-# Hugo dev server only (no Tailwind)
-npm run server
-
-# Tailwind CSS only (watch mode)
-npm run server:tailwind
-
-# Format code
-npm run format
-
-# W3C HTML validation (requires Docker)
-npm run validate
-
-# UI tests (Nix supplies Hugo, Playwright, and Chromium)
-nix run .#test-ui
+nix run .#dev                       # Hugo and Tailwind watch together
+nix run .#server                    # Hugo with drafts
+nix run .#server -- production       # Hugo in production mode
+nix run .#tailwind                  # Regenerate assets/css/main.css
+nix run .#tailwind -- --watch       # Watch templates and styles
+nix run .#build-site                # Minified production site in result/
+nix run .#build-site -- preview      # Unminified site with drafts in result/
+nix run .#format                    # Format with Prettier
+nix run .#validate                  # Check preview HTML with Nu, report JSON
+nix run .#test-ui                   # Check generated CSS and run Playwright
 ```
-
-Hugo 0.172.0 or higher is required. Nix users: `flake.nix` provides the development environment via direnv. GitHub Actions uses the same pinned Hugo and Node packages through flake apps. Run `nix run .#ci` for the production build or `nix run .#test-ui` for the browser checks, using the Playwright runner and matching Chromium from Nixpkgs.
 
 ## Architecture
 
@@ -56,11 +43,11 @@ Hugo 0.172.0 or higher is required. Nix users: `flake.nix` provides the developm
 
 ### How It Fits Together
 
-Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is used for the GitHub Pages demo.
+Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is deployed to Cloudflare Pages.
 
 ### Tailwind CSS
 
-The theme uses Tailwind CSS v4. All classes use the `tw:` prefix (e.g., `tw:flex`, `tw:text-lg`). Use utilities in templates and plain CSS for generated Markdown and third-party markup. Both use the shared variables in `assets/css/tokens.css`. Run `npm run build:tailwind` after changing utilities in templates or the Tailwind entry point, and include the resulting `main.css` changes.
+The theme uses Tailwind CSS v4. All classes use the `tw:` prefix (e.g., `tw:flex`, `tw:text-lg`). Use utilities in templates and plain CSS for generated Markdown and third-party markup. Both use the shared variables in `assets/css/tokens.css`. Run `nix run .#tailwind` after changing utilities in templates or the Tailwind entry point, and include the resulting `main.css` changes.
 
 ### Testing
 
