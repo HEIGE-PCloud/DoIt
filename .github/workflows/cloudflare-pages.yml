@@ -40,6 +40,7 @@ jobs:
 
       - name: Deploy to Cloudflare Pages
         env:
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/pages.jsonl
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -55,8 +56,19 @@ jobs:
         run: |
           comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
           id=$(gh api --paginate "$comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pages-preview -->"))) | .id')
+          preview=$(jq -er 'select(.type == "pages-deploy") | .url' "$RUNNER_TEMP/pages.jsonl")
+          branch_url="https://$PAGES_BRANCH.hugodoit.pages.dev"
           body="<!-- pages-preview -->
-          [View Cloudflare Pages preview](https://$PAGES_BRANCH.hugodoit.pages.dev/) for $(git rev-parse --short HEAD)"
+          ## Deploying hugodoit with &nbsp;<a href='https://pages.dev'><img alt='Cloudflare Pages' src='https://user-images.githubusercontent.com/23264/106598434-9e719e00-654f-11eb-9e59-6167043cfa01.png' width='16'></a> &nbsp;Cloudflare Pages
+
+          <table>
+          <tr><td><strong>Latest commit:</strong></td><td><code>$(git rev-parse --short HEAD)</code></td></tr>
+          <tr><td><strong>Status:</strong></td><td>&nbsp;✅&nbsp; Deploy successful!</td></tr>
+          <tr><td><strong>Preview URL:</strong></td><td><a href='$preview'>$preview</a></td></tr>
+          <tr><td><strong>Branch Preview URL:</strong></td><td><a href='$branch_url'>$branch_url</a></td></tr>
+          </table>
+
+          [View logs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
           if [[ -n "$id" ]]; then
             gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body"
           else
