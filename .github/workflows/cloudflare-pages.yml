@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 concurrency:
   group: cloudflare-pages-${{ github.event.pull_request.number || github.ref }}
@@ -45,3 +46,19 @@ jobs:
           nix run --no-update-lock-file .#wrangler -- pages deploy "$(realpath result)" \
             --project-name hugodoit --branch "$PAGES_BRANCH" \
             --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
+
+      - name: Comment with preview URL
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          id=$(gh api --paginate "$comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pages-preview -->"))) | .id')
+          body="<!-- pages-preview -->
+          [View Cloudflare Pages preview](https://$PAGES_BRANCH.hugodoit.pages.dev/) for $(git rev-parse --short HEAD)"
+          if [[ -n "$id" ]]; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body"
+          else
+            gh api --silent -X POST "$comments" -f body="$body"
+          fi
