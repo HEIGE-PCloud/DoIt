@@ -20,6 +20,10 @@
       tools = pkgs: with pkgs; [ nodejs_24 hugo ];
     in
     {
+      packages = forAllSystems ({ pkgs }: {
+        inherit (pkgs) wrangler;
+      });
+
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
           packages = tools pkgs;
@@ -38,7 +42,14 @@
               runtimeInputs = tools pkgs ++ [ pkgs.git ];
             });
           };
-          siteInputs = ''
+        in
+        {
+          build-site = app "doit-build-site" ''
+            case "''${1:-production}" in
+              production) preview=false ;;
+              preview) preview=true ;;
+              *) echo "Usage: nix run .#build-site -- [production|preview]" >&2; exit 2 ;;
+            esac
             if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
               echo "The site requires full history. Run git fetch --unshallow first." >&2
               exit 1
@@ -48,31 +59,10 @@
             tmp=$(mktemp -d)
             trap 'rm -rf "$tmp"' EXIT
             git bundle create "$tmp/history.bundle" --filter=blob:none HEAD
-            siteArgs=(
-              --file ${./nix/site.nix}
-              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = []; }'
-              --arg src ${self}
-              --argstr history "$tmp/history.bundle"
-              --arg preview "$preview"
-            )
-          '';
-        in
-        {
-          build-site = app "doit-build-site" ''
-            case "''${1:-production}" in
-              production) preview=false ;;
-              preview) preview=true ;;
-              *) echo "Usage: nix run .#build-site -- [production|preview]" >&2; exit 2 ;;
-            esac
-            ${siteInputs}
-            nix build "''${siteArgs[@]}" site
-          '';
-          deploy-site = app "doit-deploy-site" ''
-            branch="''${1:?Usage: nix run .#deploy-site -- <branch>}"
-            preview=true
-            if [[ "$branch" == main ]]; then preview=false; fi
-            ${siteInputs}
-            nix run "''${siteArgs[@]}" deploy -- "$branch" "$(git rev-parse HEAD)"
+            nix build --file ${./nix/site.nix} \
+              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = []; }' \
+              --arg src ${self} \
+              --argstr history "$tmp/history.bundle" --arg preview "$preview"
           '';
           ci = app "doit-ci" ''
             node --test tests/algolia.test.mts
