@@ -52,4 +52,4 @@ The theme uses Tailwind CSS v4. All classes use the `tw:` prefix (e.g., `tw:flex
 
 ### Testing
 
-Playwright runs `tests/ui.spec.ts` in Chromium. It builds `tests/fixtures/site/` once in a temporary directory and serves the generated output on port 4173. The same suite runs on pull requests to main via `.github/workflows/playwright.yml`.
+Playwright runs `tests/ui.spec.ts` in Chromium. It builds `tests/fixtures/site/` once in a temporary directory and serves the generated output on port 4173. The same suite runs after the site build in `.github/workflows/build.yml`.

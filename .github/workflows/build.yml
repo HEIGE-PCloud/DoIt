@@ -25,3 +25,14 @@ jobs:
 
       - name: Build
         run: nix run --no-update-lock-file .#build-site
+
+      - name: Run UI checks
+        id: ui
+        run: nix run --no-update-lock-file .#test-ui
+
+      - uses: actions/upload-artifact@v7
+        if: failure() && steps.ui.outcome == 'failure'
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
