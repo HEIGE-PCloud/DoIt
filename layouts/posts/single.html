@@ -199,9 +199,9 @@
                                         <ul class="tw:m-0 tw:list-none tw:py-[0.4rem] tw:pr-4 tw:pl-[1.8rem] tw:indent-[-0.85rem]">
                                             {{- range $value.Pages -}}
                                                 {{- if .LinkTitle | eq $.Title -}}
-                                                    <li><span class="active tw:font-[bolder] tw:text-fgColor-link tw:before:mr-2 tw:before:text-fgColor-link-hover tw:before:content-['|']">{{ .LinkTitle }}</span></li>
+                                                    <li><span class="active tw:font-bold tw:text-fgColor-link tw:before:mr-2 tw:before:text-fgColor-link-hover tw:before:content-['|']">{{ .LinkTitle }}</span></li>
                                                 {{- else }}
-                                                    <li><a href="{{ .RelPermalink }}" class="tw:before:mr-2 tw:before:font-[bolder] tw:before:text-fgColor-link tw:before:content-['|']">{{ .LinkTitle }}</a></li>
+                                                    <li><a href="{{ .RelPermalink }}" class="tw:before:mr-2 tw:before:font-bold tw:before:text-fgColor-link tw:before:content-['|']">{{ .LinkTitle }}</a></li>
                                                 {{- end }}
                                             {{- end -}}
                                         </ul>

@@ -831,9 +831,6 @@
   .tw\:align-text-bottom {
     vertical-align: text-bottom;
   }
-  .tw\:font-\[bolder\] {
-    font-family: bolder;
-  }
   .tw\:text-2xl {
     font-size: var(--tw-text-2xl);
     line-height: var(--tw-leading, var(--tw-text-2xl--line-height));
@@ -1164,9 +1161,10 @@
     content: var(--tw-content);
     margin-right: calc(var(--tw-spacing) * 2);
   }
-  .tw\:before\:font-\[bolder\]::before {
+  .tw\:before\:font-bold::before {
     content: var(--tw-content);
-    font-family: bolder;
+    --tw-font-weight: var(--tw-font-weight-bold);
+    font-weight: var(--tw-font-weight-bold);
   }
   .tw\:before\:text-fgColor-link::before {
     content: var(--tw-content);
