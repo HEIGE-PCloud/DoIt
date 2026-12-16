@@ -1,16 +1,5 @@
 {{- $emoji := resources.Get (printf "data/emoji/%s" .File) | transform.Unmarshal -}}
 {{- with $emoji.dependency -}}
-    {{- $name := . -}}
-    {{- $package := index (resources.Get "data/dependencies.json" | transform.Unmarshal) $name -}}
-    {{- $url := index $.CDN $name -}}
-    {{- if not $url -}}
-        {{- range $file, $_ := $package.files -}}
-            {{- $path := printf "lib/%s/%s" $name $file -}}
-            {{- with partialCached "dependency.html" $path $path -}}
-                {{- $url = printf "%s/" (path.Dir .RelPermalink) -}}
-            {{- end -}}
-        {{- end -}}
-    {{- end -}}
-    {{- return dict "emojiCDN" $url "emojiMaps" $emoji.emojiMaps -}}
+    {{- return dict "emojiCDN" (index $.CDN .) "emojiMaps" $emoji.emojiMaps -}}
 {{- end -}}
 {{- return $emoji -}}

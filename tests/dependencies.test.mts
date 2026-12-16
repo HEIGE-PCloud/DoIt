@@ -96,6 +96,11 @@ test("CDN URLs follow the manifest, site settings and legacy presets", async t =
   assert.equal(await render('baseURL = "https://cdn.example"\nechartsJS = "https://other.example/a.js"'),
     `https://other.example/a.js|https://cdn.example/${css}`);
   assert.equal(await render('data = "custom.yml"'), "https://custom.example/custom.js|");
+  await writeFile(join(root, "layouts/home.html"),
+    '{{ index (partial "cdn.html" site.Params.cdn) "emoji-datasource-google" }}');
+  const emoji = `emoji-datasource-google@${lock["emoji-datasource-google"].version}/img/google/64/`;
+  assert.equal(await render('baseURL = ""'), `https://cdn.jsdelivr.net/npm/${emoji}`);
+  assert.equal(await render('baseURL = "https://mirror.example/npm/"'), `https://mirror.example/npm/${emoji}`);
 });
 
 test("a manifest prefix publishes only the requested companion directory", async t => {

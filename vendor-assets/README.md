@@ -2,15 +2,17 @@
 
 Hugo downloads and verifies the libraries, icons and supporting files used by
 the site. A cold build needs access to jsDelivr unless matching local files
-are available. Hugo caches downloads. Valine fetches the selected emoji set
-and MathJax includes fonts and dynamically loaded extensions, so these features
-can take longer on a cold cache.
+are available. Hugo caches downloads. MathJax includes fonts and dynamically
+loaded extensions, so it can take longer on a cold cache.
 
 - Set `params.dependencies.npmBase` to use another build-time mirror serving
   `<base>/<package>@<version>/<path>`. Hugo's HTTP allowlist must permit it.
 - Set `params.cdn.baseURL` for direct browser delivery in production.
   Direct CDN URLs bypass build-time checks. Inline icons still need their
   source files at build time.
+- Valine loads built-in emoji images in the browser from `params.cdn.baseURL`
+  or jsDelivr by default. Hugo and Nix skip these images. The manifest pins
+  each set's version and directory without individual PNG hashes.
 - The lock covers static dependencies. Hosted comments, analytics, embeds,
   map services, the optional polyfill service and other runtime content can
   still make external requests.

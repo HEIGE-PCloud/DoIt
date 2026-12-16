@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { posix } from "node:path";
 
 type Files = Record<string, { integrity: string; path: string; cdn?: string; publish?: string[] }>;
-type Dependency = { package?: string; files: Files; version: string; pinned?: boolean };
+type Dependency = { package?: string; files?: Files; version: string; pinned?: boolean };
 
 async function download(url: string) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
@@ -23,19 +23,24 @@ async function update(directory: string, dependency: Dependency) {
   if (!version || version.localeCompare(dependency.version, "en", { numeric: true }) <= 0) return;
 
   console.log(`${name}: ${dependency.version} -> ${version}`);
+  const current = dependency.files;
+  if (!current) {
+    dependency.version = version;
+    return;
+  }
   const files: Files = {};
   async function pin(local: string, path: string) {
     const response = await download(`https://cdn.jsdelivr.net/npm/${name}@${version}/${path}`);
     const data = Buffer.from(await response.arrayBuffer());
     const digest = createHash("sha256").update(data).digest("base64");
-    files[local] = { ...dependency.files[local], path, integrity: `sha256-${digest}` };
+    files[local] = { ...current[local], path, integrity: `sha256-${digest}` };
     return data;
   }
 
   // Rebuild CSS companion directories. Script-loaded files are explicitly listed.
-  const prefixes = Object.entries(dependency.files)
+  const prefixes = Object.entries(current)
     .flatMap(([local, file]) => local.endsWith(".css") ? file.publish ?? [] : []);
-  for (const [local, { path, publish }] of Object.entries(dependency.files)) {
+  for (const [local, { path, publish }] of Object.entries(current)) {
     if (prefixes.some(prefix => local.startsWith(prefix))) continue;
     const data = await pin(local, path);
     if (!publish || !local.endsWith(".css")) continue;

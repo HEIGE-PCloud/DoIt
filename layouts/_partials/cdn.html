@@ -19,13 +19,13 @@
         {{- errorf "DoIt: unknown CDN preset %q" . -}}
     {{- end -}}
 {{- end -}}
-{{- with $base -}}
-    {{- $manifest := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
-    {{- range $name, $package := $manifest -}}
-        {{- $prefix := printf "%s/%s@%s/" (strings.TrimSuffix "/" $base) ($package.package | default $name) $package.version -}}
-        {{- with $package.cdnPrefix -}}
-            {{- $urls = merge $urls (dict $name (print $prefix .)) -}}
-        {{- end -}}
+{{- $root := strings.TrimSuffix "/" ($base | default "https://cdn.jsdelivr.net/npm") -}}
+{{- range $name, $package := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
+    {{- $prefix := printf "%s/%s@%s/" $root ($package.package | default $name) $package.version -}}
+    {{- if $package.cdnPrefix -}}
+        {{- /* Runtime-only directories also use the CDN when libraries are self-hosted. */ -}}
+        {{- $urls = merge $urls (dict $name (print $prefix $package.cdnPrefix)) -}}
+    {{- else if $base -}}
         {{- range $package.files -}}
             {{- if .cdn -}}
                 {{- $urls = merge $urls (dict .cdn (print $prefix .path)) -}}
