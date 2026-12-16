@@ -1,0 +1,5 @@
+{{- /* For dynamic imports and workers that need a URL instead of a script tag. */ -}}
+{{- with .URL -}}
+    {{- return . -}}
+{{- end -}}
+{{- return (partialCached "dependency.html" .Path .Path).RelPermalink -}}

@@ -1,0 +1,5 @@
+{{- $emoji := resources.Get (printf "data/emoji/%s" .File) | transform.Unmarshal -}}
+{{- with $emoji.dependency -}}
+    {{- return dict "emojiCDN" (index $.CDN .) "emojiMaps" $emoji.emojiMaps -}}
+{{- end -}}
+{{- return $emoji -}}

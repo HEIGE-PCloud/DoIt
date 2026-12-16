@@ -98,6 +98,8 @@
           test-ui = app "doit-test-ui" [ pkgs.hugo pkgs.git pkgs.nodejs_26 pkgs.playwright-test ] ''
             ${tailwind.program}
             git diff --exit-code -- assets/css/main.css
+            export DOIT_BROWSER_ASSETS=${self.packages.${pkgs.stdenv.hostPlatform.system}.browser-assets}/lib
+            export HUGO_SECURITY_HTTP_URLS=none
             exec playwright test "$@"
           '';
         });

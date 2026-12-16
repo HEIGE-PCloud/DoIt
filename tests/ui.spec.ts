@@ -69,6 +69,8 @@ test("Hugo publishes CSS for enabled integrations", async ({ request }) => {
   const page = await request.get("/integrations/");
   await expect(page).toBeOK();
   const html = await page.text();
+  expect(html).toMatch(/https:\/\/cdn\.jsdelivr\.net\/npm\/emoji-datasource-google@[\d.]+\/img\/google\/64\//);
+  expect((await request.get("/lib/emoji-datasource-google/1f600.png")).status()).toBe(404);
 
   const styles = {
     "/lib/aplayer/dark.min.css": "var(--bgColor-surface)",
@@ -80,6 +82,15 @@ test("Hugo publishes CSS for enabled integrations", async ({ request }) => {
     await expect(stylesheet).toBeOK();
     expect(await stylesheet.text()).toContain(token);
   }
+});
+
+test("the site serves icons, Mermaid and MathJax without a CDN", async ({ page }) => {
+  await page.route("**/*", route => new URL(route.request().url()).hostname === "127.0.0.1"
+    ? route.continue() : route.abort());
+  await page.goto("/components/");
+  await expect(page.locator(".mermaid svg")).toBeVisible();
+  await expect(page.locator("mjx-container mjx-msup")).toBeVisible();
+  await expect(page.locator("article svg.icon path").first()).toBeAttached();
 });
 
 test("desktop and mobile language selectors open the translated page", async ({ page }) => {

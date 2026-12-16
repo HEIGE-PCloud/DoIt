@@ -1,43 +1,53 @@
 # Browser assets
 
-Hugo downloads ECharts and KaTeX when a page uses them. The first build needs
-access to jsDelivr unless matching local assets are available. Set
-`params.dependencies.npmBase` to use another mirror serving
-`<base>/<package>@<version>/<path>`. Keep Hugo's HTTP allowlist in mind.
+Hugo downloads and verifies the libraries, icons and supporting files used by
+the site. A cold build needs access to jsDelivr unless matching local files
+are available. Hugo caches downloads. MathJax includes fonts and dynamically
+loaded extensions, so it can take longer on a cold cache.
 
-The default path verifies SHA-256 before transforming or publishing files.
-A missing download or a mismatch fails the build. If a cached download is
-corrupt, rebuild with a fresh Hugo cache directory. Explicit runtime CDN
-URLs bypass the build-time resolver. Set `params.cdn.baseURL` to an npm CDN
-to deliver mapped files directly to browsers in production.
-
-In `assets/data/dependencies.json`, a locked file's `cdn` key names its URL
-override. A stylesheet's `publish` prefix selects companion files to verify
-and publish beside it. Packages with only a top-level `cdn` map retain their
-previous CDN versions and paths. Their local files still ship with the theme.
+- Set `params.dependencies.npmBase` to use another build-time mirror serving
+  `<base>/<package>@<version>/<path>`. Hugo's HTTP allowlist must permit it.
+- Set `params.cdn.baseURL` for direct browser delivery in production.
+  Direct CDN URLs bypass build-time checks. Inline icons still need their
+  source files at build time.
+- Valine loads built-in emoji images in the browser from `params.cdn.baseURL`
+  or jsDelivr by default. Hugo and Nix skip these images. The manifest pins
+  each set's version and directory without individual PNG hashes.
+- The lock covers static dependencies. Hosted comments, analytics, embeds,
+  map services, the optional polyfill service and other runtime content can
+  still make external requests.
 
 ## Offline builds
 
 Run `nix build .#browser-assets` in the theme repository while online.
-Copy the contents of `result/lib/` with `cp -RL` into the site's `assets/lib/` before
-building offline. Refresh those files whenever the lock changes. The Nix
-example site build supplies them automatically and disables Hugo HTTP access.
+Copy the contents of `result/lib/` with `cp -RL` into the site's `assets/lib/`
+before building offline. Refresh those files whenever the lock changes.
+The Nix site build and UI tests supply these files automatically and disable
+Hugo HTTP access. A checksum mismatch or missing download fails the build.
 
 ## Updating assets
 
 Run `nix run .#update-assets` from the repository root. The flake supplies
 Node 26. The scheduled workflow runs the same app and opens one PR for
-changes. For each new release the script downloads files from jsDelivr and records
-their SHA-256 hashes in `assets/data/dependencies.json`. It discovers KaTeX
-fonts from the new stylesheet. Hugo and Nix read this file directly.
+changes. Hugo and Nix read `assets/data/dependencies.json` directly.
 
-Review version and file changes before merging. Updates trust jsDelivr for
-the initial bytes. The committed hashes detect later changes and mismatched
-mirrors. The updater leaves unchanged versions pinned.
+Each key names a directory under `assets/lib/`. Set `package` when the npm
+name differs from that directory. File keys are local paths, `path` is the
+upstream path and `integrity` is the SHA-256 of the original bytes. Use
+published files because jsDelivr can generate minified variants on demand.
+The optional `cdn` key names a URL override. `cdnPrefix` supplies the remote
+directory for an emoji set. `publish` lists companion directories to publish
+alongside a file. The updater discovers CSS references and retains explicitly
+listed script dependencies.
 
-Macarons uses upstream `theme/macarons.js` because the CDN generates the
-minified variant dynamically. Hugo minifies it after verification.
-The local copy-tex selection stylesheet is retained separately.
-The root `dependencies.json` and scheduled updater still manage other libraries.
+The updater follows stable releases within each major version (minor for
+0.x). Review breaking changes separately. Entries marked `pinned` require a
+manual update. These include the Font Awesome 5 sprites, Simple Icons
+collection and the copy-tex stylesheet removed from KaTeX. For a name
+missing from the collection, supply `assets/lib/simple-icons/icons/<name>.svg`
+in your site. Site-level SVG overrides take precedence.
 
-Run `node --test tests/dependencies.test.mts` with Hugo on PATH to test the resolver.
+Updates trust jsDelivr for the initial bytes. Review version, file and
+license changes before merging. The committed hashes detect later changes
+and mismatched mirrors. To check the resolver, run
+`node --test tests/dependencies.test.mts` with Hugo on PATH.

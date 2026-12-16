@@ -4,7 +4,7 @@
 
 **不兼容变更**：DoIt 现需 Hugo v0.172.0 或更新版本。Hugo 内置搜索已取代 Algolia、Fuse.js 和 Pagefind。升级前请[迁移搜索配置和排除规则](exampleSite/content/posts/theme-documentation-basics/index.zh-cn.md#搜索)。
 
-首次使用 ECharts 或 KaTeX 时，Hugo 会下载并校验所需文件。离线构建和镜像配置请参阅[浏览器资源说明](vendor-assets/README.md)。
+首次构建时，Hugo 会按需下载并校验浏览器依赖和图标。离线构建需预先下载这些文件。离线构建和镜像配置请参阅[浏览器资源说明](vendor-assets/README.md)。
 
 > [DoIt](https://github.com/HEIGE-PCloud/DoIt) 是一个**简洁**、**优雅**且**高效**的 [Hugo](https://gohugo.io/) 博客主题。
 

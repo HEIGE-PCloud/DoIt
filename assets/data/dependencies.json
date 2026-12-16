@@ -1,44 +1,57 @@
 {
-  "@artalk/plugin-katex": {
-    "version": "0.1.5",
-    "cdn": {
-      "artalkPluginKaTeXJS": "dist/artalk-plugin-katex.js"
-    }
-  },
-  "@artalk/plugin-lightbox": {
-    "version": "0.1.1",
-    "cdn": {
-      "artalkPluginLightboxJS": "dist/artalk-plugin-lightbox.js"
-    }
-  },
-  "@waline/client": {
-    "version": "2.3.2",
-    "cdn": {
-      "walineJS": "dist/waline.js",
-      "walineCSS": "dist/waline.css"
-    }
-  },
   "aplayer": {
     "version": "1.10.1",
-    "cdn": {
-      "aplayerCSS": "dist/APlayer.min.css",
-      "aplayerJS": "dist/APlayer.min.js"
+    "files": {
+      "APlayer.min.css": {
+        "path": "dist/APlayer.min.css",
+        "cdn": "aplayerCSS",
+        "integrity": "sha256-uqQQGnDcmRKvhKwc5Vm4XT1GQ2oV6t1U0NR2N9tV+BQ="
+      },
+      "APlayer.min.js": {
+        "path": "dist/APlayer.min.js",
+        "cdn": "aplayerJS",
+        "integrity": "sha256-6Y7CJDaltoeNgk+ZftgCD9jLgmGv4xKUo8nQ0HgAwVo="
+      }
     }
   },
   "artalk": {
-    "version": "2.5.5",
-    "cdn": {
-      "artalkJS": "dist/Artalk.js",
-      "artalkCSS": "dist/Artalk.css",
-      "artalkLiteJS": "dist/ArtalkLite.js",
-      "artalkLiteCSS": "dist/ArtalkLite.css"
+    "version": "2.10.1",
+    "files": {
+      "Artalk.css": {
+        "path": "dist/Artalk.css",
+        "cdn": "artalkCSS",
+        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+      },
+      "Artalk.js": {
+        "path": "dist/Artalk.js",
+        "cdn": "artalkJS",
+        "integrity": "sha256-o70NoawKI/LVbetyvIS+G4lAOB3xdlrrUIM0949gNNA="
+      },
+      "ArtalkLite.css": {
+        "path": "dist/ArtalkLite.css",
+        "cdn": "artalkLiteCSS",
+        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+      },
+      "ArtalkLite.js": {
+        "path": "dist/ArtalkLite.js",
+        "cdn": "artalkLiteJS",
+        "integrity": "sha256-H1pgrNHFP0kkmok0nj5effaYBNyaBufmOD6ejCR80Us="
+      }
     }
   },
   "cookieconsent": {
     "version": "3.1.1",
-    "cdn": {
-      "cookieconsentCSS": "build/cookieconsent.min.css",
-      "cookieconsentJS": "build/cookieconsent.min.js"
+    "files": {
+      "cookieconsent.min.css": {
+        "path": "build/cookieconsent.min.css",
+        "cdn": "cookieconsentCSS",
+        "integrity": "sha256-zQ0LblD/Af8vOppw18+2anxsuaz3pWYyVWi+bTvTH8Q="
+      },
+      "cookieconsent.min.js": {
+        "path": "build/cookieconsent.min.js",
+        "cdn": "cookieconsentJS",
+        "integrity": "sha256-5VhCqFam2Cn+yjw61zbBNrbHVJ6SRydPeKopYlngbiQ="
+      }
     }
   },
   "echarts": {
@@ -56,11 +69,64 @@
     },
     "version": "6.1.0"
   },
+  "emoji-datasource-apple": {
+    "version": "5.0.1",
+    "cdnPrefix": "img/apple/64/"
+  },
+  "emoji-datasource-facebook": {
+    "version": "5.0.1",
+    "cdnPrefix": "img/facebook/64/"
+  },
+  "emoji-datasource-google": {
+    "version": "5.0.1",
+    "cdnPrefix": "img/google/64/"
+  },
+  "emoji-datasource-twitter": {
+    "version": "5.0.1",
+    "cdnPrefix": "img/twitter/64/"
+  },
+  "fontawesome-free": {
+    "package": "@fortawesome/fontawesome-free",
+    "version": "5.15.4",
+    "files": {
+      "brands.svg": {
+        "path": "sprites/brands.svg",
+        "integrity": "sha256-zV//xNMWcXVdMDanxgDye2bqw/6S7jKH529EEZqREH4="
+      },
+      "regular.svg": {
+        "path": "sprites/regular.svg",
+        "integrity": "sha256-3xH6g4fLwWnJC3kf6p8bt0ZGhDr1R+yR/Z+1MbtqdE4="
+      },
+      "solid.svg": {
+        "path": "sprites/solid.svg",
+        "integrity": "sha256-arE7GrZKh73cTanbEhqbi7x+JxG625QcarAYdc/g87k="
+      }
+    },
+    "pinned": true
+  },
   "gitalk": {
     "version": "1.7.2",
-    "cdn": {
-      "gitalkCSS": "dist/gitalk.min.css",
-      "gitalkJS": "dist/gitalk.min.js"
+    "files": {
+      "gitalk.css": {
+        "path": "dist/gitalk.css",
+        "cdn": "gitalkCSS",
+        "integrity": "sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U="
+      },
+      "gitalk.min.js": {
+        "path": "dist/gitalk.min.js",
+        "cdn": "gitalkJS",
+        "integrity": "sha256-Pmj85ojLaPOWwRtlMJwmezB/Qg8BzvJp5eTzvXaYAfA="
+      }
+    }
+  },
+  "instant.page": {
+    "version": "5.2.0",
+    "files": {
+      "instantpage.min.js": {
+        "path": "instantpage.js",
+        "cdn": "instantPageJS",
+        "integrity": "sha256-B2iaWvgA0cj+jFBa+1MTqbfv7BfWt4qWj51wO1GBBIM="
+      }
     }
   },
   "katex": {
@@ -319,7 +385,9 @@
         "integrity": "sha256-AOCwlBcbB/WEIgdfRptP6sKy97zhruyUPAjaTWl/Tc8=",
         "path": "dist/katex.min.css",
         "cdn": "katexCSS",
-        "publish": "fonts/"
+        "publish": [
+          "fonts/"
+        ]
       },
       "katex.min.js": {
         "integrity": "sha256-+hQEmLjPyDAsvl58sb28H5Urw4s/oljt4J5z7b+adLw=",
@@ -334,115 +402,718 @@
     },
     "version": "0.19.1"
   },
+  "katex-copy-tex": {
+    "package": "katex",
+    "version": "0.15.1",
+    "pinned": true,
+    "files": {
+      "copy-tex.min.css": {
+        "path": "dist/contrib/copy-tex.min.css",
+        "cdn": "katexCopyTexCSS",
+        "integrity": "sha256-+oItviPaTmqjDhk4y4fLLUIMgRQYDV/ZyrRNvQiebWM="
+      }
+    }
+  },
   "lg-thumbnail.js": {
     "version": "1.2.0",
-    "cdn": {
-      "lightgalleryThumbnailJS": "dist/lg-thumbnail.min.js"
+    "files": {
+      "lg-thumbnail.min.js": {
+        "path": "dist/lg-thumbnail.min.js",
+        "cdn": "lightgalleryThumbnailJS",
+        "integrity": "sha256-h70L9O3prxviKHrPHwrId33HakkgnURiB1KBHDyZOJc="
+      }
     }
   },
   "lg-zoom.js": {
     "version": "1.3.0",
-    "cdn": {
-      "lightgalleryZoomJS": "dist/lg-zoom.min.js"
+    "files": {
+      "lg-zoom.min.js": {
+        "path": "dist/lg-zoom.min.js",
+        "cdn": "lightgalleryZoomJS",
+        "integrity": "sha256-pw9GIEB9jGoek+S5xfa2Uz/8dZVjZsIYVJxy3jK3qgI="
+      }
     }
   },
-  "lightgallery.js": {
+  "lightgallery": {
+    "package": "lightgallery.js",
     "version": "1.4.0",
-    "cdn": {
-      "lightgalleryCSS": "dist/css/lightgallery.min.css",
-      "lightgalleryJS": "dist/js/lightgallery.min.js"
+    "files": {
+      "css/lightgallery.min.css": {
+        "path": "dist/css/lightgallery.min.css",
+        "cdn": "lightgalleryCSS",
+        "publish": [
+          "fonts/",
+          "img/"
+        ],
+        "integrity": "sha256-s47mXWRWvrLQNL9VRQX0ykfkIVSLfNJuingF/SZztsM="
+      },
+      "fonts/lg.svg": {
+        "path": "dist/fonts/lg.svg",
+        "integrity": "sha256-b1QG/Z9ybIlVgA+xa/QNwUPkZBlS5fBYqAdO1TtJ6FQ="
+      },
+      "fonts/lg.ttf": {
+        "path": "dist/fonts/lg.ttf",
+        "integrity": "sha256-AiMwDnucR7ef3o+IN/Sd+PI2LWCQ7Jhn3q4t2a1xnjM="
+      },
+      "fonts/lg.woff": {
+        "path": "dist/fonts/lg.woff",
+        "integrity": "sha256-2tFoG+I0+0KoVxOl1NqcnJvVk/WEG6pptsVbhi6wdAc="
+      },
+      "img/loading.gif": {
+        "path": "dist/img/loading.gif",
+        "integrity": "sha256-X0MGLDKYKCA5/GOtJ7a9lj2fu3ha9dlS+3jJ62dNHBc="
+      },
+      "img/video-play.png": {
+        "path": "dist/img/video-play.png",
+        "integrity": "sha256-4StWOGdqapwD5lR2oEXV6wI+eLd+fSsxFtcyRRZeFe0="
+      },
+      "img/vimeo-play.png": {
+        "path": "dist/img/vimeo-play.png",
+        "integrity": "sha256-XXzwPk3bMwl6ahfnAtaRYeJsfaMrabs9GQr9BDxZ48o="
+      },
+      "img/youtube-play.png": {
+        "path": "dist/img/youtube-play.png",
+        "integrity": "sha256-/IdOb6+3Yow+ahDrhliQZZFlva5gfsO4IUFOQ4TJ50Y="
+      },
+      "lightgallery.min.js": {
+        "path": "dist/js/lightgallery.min.js",
+        "cdn": "lightgalleryJS",
+        "integrity": "sha256-0Zhc9IDI5elFpwJZlvdAM4u/6qlxi4qIOUlHDVl5wjU="
+      }
     }
   },
   "mapbox-gl": {
     "version": "2.3.1",
-    "cdn": {
-      "mapboxGLCSS": "dist/mapbox-gl.min.css",
-      "mapboxGLJS": "dist/mapbox-gl.min.js"
+    "files": {
+      "mapbox-gl.min.css": {
+        "path": "dist/mapbox-gl.css",
+        "cdn": "mapboxGLCSS",
+        "integrity": "sha256-WtwSG924h7TXV6qapZ8x5GNlV/n5RXEp0KzBOC4nMzw="
+      },
+      "mapbox-gl.min.js": {
+        "path": "dist/mapbox-gl.js",
+        "cdn": "mapboxGLJS",
+        "integrity": "sha256-X1RZQK3SuMDYJB/XKghfejt+EMPolreMUdl3F9yY/pE="
+      }
+    }
+  },
+  "mapbox-gl-language": {
+    "package": "@mapbox/mapbox-gl-language",
+    "version": "0.10.1",
+    "files": {
+      "mapbox-gl-language.js": {
+        "path": "index.js",
+        "cdn": "mapboxLanguageJS",
+        "integrity": "sha256-3kFuySHAkJEBkRtRIWP8PB5rJky7nM4oM2xnP6wd+MU="
+      }
+    }
+  },
+  "mapbox-gl-rtl-text": {
+    "package": "@mapbox/mapbox-gl-rtl-text",
+    "version": "0.2.0",
+    "files": {
+      "mapbox-gl-rtl-text.js": {
+        "path": "mapbox-gl-rtl-text.js",
+        "cdn": "mapboxRTLJS",
+        "integrity": "sha256-Hk+YfkCSUl3CvQg92gX1+GR7t6Bl7kIZvUt2rtd4/1o="
+      }
+    }
+  },
+  "mathjax": {
+    "version": "3.2.2",
+    "files": {
+      "a11y/assistive-mml.js": {
+        "path": "es5/a11y/assistive-mml.js",
+        "integrity": "sha256-W4QU42zWPRVLkL6rZ+XjOZx0Oa/5f0tVZ2EiT4F29lc="
+      },
+      "a11y/complexity.js": {
+        "path": "es5/a11y/complexity.js",
+        "integrity": "sha256-zAXtycnq0blyQQ0OfBuGEcVlqH/lE4IrzpQmiVTQNGM="
+      },
+      "a11y/explorer.js": {
+        "path": "es5/a11y/explorer.js",
+        "integrity": "sha256-hymwm38jknxySgpQKwSsst8JQxCbt1YCwm22jLh2Q6w="
+      },
+      "a11y/semantic-enrich.js": {
+        "path": "es5/a11y/semantic-enrich.js",
+        "integrity": "sha256-Nm6Uy/PKSThkE9ZKkQ7PXbAYRJ++0DJ1+T1vLoHVxZY="
+      },
+      "a11y/sre.js": {
+        "path": "es5/a11y/sre.js",
+        "integrity": "sha256-pB3EhwN7ddba51Z342/i8D0dJoTyMtlvBCKhGzUFFmA="
+      },
+      "input/asciimath.js": {
+        "path": "es5/input/asciimath.js",
+        "integrity": "sha256-GbE25F7YLmkKn/mac5LnE987RTiiN1NKS8uhfcJa6Ec="
+      },
+      "input/mml.js": {
+        "path": "es5/input/mml.js",
+        "integrity": "sha256-Zckyd9mAhg80NBESxZUgudJ0XNRigNnC/gNnGLgmYk0="
+      },
+      "input/mml/entities.js": {
+        "path": "es5/input/mml/entities.js",
+        "integrity": "sha256-kO8PzwAqN8tss9HxFIzqS/y+d/mymCYrJgyHKgZu+XQ="
+      },
+      "input/mml/extensions/mml3.js": {
+        "path": "es5/input/mml/extensions/mml3.js",
+        "integrity": "sha256-F+jxoub89f4TdpMY8qDuZGvWC2QYXkQBIHFl8GjmH/c="
+      },
+      "input/mml/extensions/mml3.sef.json": {
+        "path": "es5/input/mml/extensions/mml3.sef.json",
+        "integrity": "sha256-OKy9XeTdAmDqplesNbqmzMJtrMPOyKEIVhLw9XdEdmM="
+      },
+      "input/tex-base.js": {
+        "path": "es5/input/tex-base.js",
+        "integrity": "sha256-hHnexq8g0B7MqPl4VgnG2A/54/wv9OA4QAYy54zsbFE="
+      },
+      "input/tex-full.js": {
+        "path": "es5/input/tex-full.js",
+        "integrity": "sha256-3naxUTVTBL3oIX2AViZNnCvsL0est//U0ULL4U9bADU="
+      },
+      "input/tex.js": {
+        "path": "es5/input/tex.js",
+        "integrity": "sha256-+mUkxbFsIL7T8EDJgz6Ix7irJf/piK+c2oOVAWoLZDw="
+      },
+      "input/tex/extensions/action.js": {
+        "path": "es5/input/tex/extensions/action.js",
+        "integrity": "sha256-N7RJZYk9r7QkgR86eHGKuiz9RQziqTRLU6Wn4k8odKc="
+      },
+      "input/tex/extensions/all-packages.js": {
+        "path": "es5/input/tex/extensions/all-packages.js",
+        "integrity": "sha256-tEZh/BNKW1OtPvW/TVh+m0Eul0Ic8z4NqyCV6g6KNJE="
+      },
+      "input/tex/extensions/ams.js": {
+        "path": "es5/input/tex/extensions/ams.js",
+        "integrity": "sha256-Yk1ZuLhYXT1pqBBrh7rGL4oklbbK6nkGoljOHxX/HqQ="
+      },
+      "input/tex/extensions/amscd.js": {
+        "path": "es5/input/tex/extensions/amscd.js",
+        "integrity": "sha256-fcclbrxYIjec359QRVkwnZfF8m4J4hUNJd1G41pqz5Q="
+      },
+      "input/tex/extensions/autoload.js": {
+        "path": "es5/input/tex/extensions/autoload.js",
+        "integrity": "sha256-dla8Rxy3WkMWf2vesoTJXzIzF4k9Jt9M6qZ21Amsnb8="
+      },
+      "input/tex/extensions/bbox.js": {
+        "path": "es5/input/tex/extensions/bbox.js",
+        "integrity": "sha256-c9IIo0Je0n3qftYfWYS0Osz7qJSbrXB30+rEfmaLp2Q="
+      },
+      "input/tex/extensions/boldsymbol.js": {
+        "path": "es5/input/tex/extensions/boldsymbol.js",
+        "integrity": "sha256-1ncf7gdy2yZXeWyNDiDhh4uzI39tPtHoKOGDSk/3Q8o="
+      },
+      "input/tex/extensions/braket.js": {
+        "path": "es5/input/tex/extensions/braket.js",
+        "integrity": "sha256-KrsDLKDq/5+yMiootdFLoFjnk00+VpdMVfV0BZ6Qekw="
+      },
+      "input/tex/extensions/bussproofs.js": {
+        "path": "es5/input/tex/extensions/bussproofs.js",
+        "integrity": "sha256-R8RuARlJ8HAO0CaYsaf8JDzA36lSnkmTXkXuXgkpm9o="
+      },
+      "input/tex/extensions/cancel.js": {
+        "path": "es5/input/tex/extensions/cancel.js",
+        "integrity": "sha256-DSY+zyZx0cwTE1uLSvzcpNQBUamupRtpQC5ord5M+Mk="
+      },
+      "input/tex/extensions/cases.js": {
+        "path": "es5/input/tex/extensions/cases.js",
+        "integrity": "sha256-nBHgZE2r21rfkGWt739iJDQOrsuW5Ip86aJ948cFbzw="
+      },
+      "input/tex/extensions/centernot.js": {
+        "path": "es5/input/tex/extensions/centernot.js",
+        "integrity": "sha256-oeS+HiDRkKVTx0eWBUM19fd5BBTeuWbNyKeOlBooo1E="
+      },
+      "input/tex/extensions/color.js": {
+        "path": "es5/input/tex/extensions/color.js",
+        "integrity": "sha256-f9yPfNoWMPNczVeTeboErdnexQxmzrvAWksSkCezJDU="
+      },
+      "input/tex/extensions/colortbl.js": {
+        "path": "es5/input/tex/extensions/colortbl.js",
+        "integrity": "sha256-2cDjljT0Pw4pxtboKjYk4J+YNXR/rlulYVZmD9Sqt5s="
+      },
+      "input/tex/extensions/colorv2.js": {
+        "path": "es5/input/tex/extensions/colorv2.js",
+        "integrity": "sha256-MMCcoZtdd4wXGMR+49drCjAd0gQPEfC0rjstWdZ//iE="
+      },
+      "input/tex/extensions/configmacros.js": {
+        "path": "es5/input/tex/extensions/configmacros.js",
+        "integrity": "sha256-ptRgTL06fnuWkesQgpHd0Ak7l1A1U1dHjGtjeq0NVBk="
+      },
+      "input/tex/extensions/empheq.js": {
+        "path": "es5/input/tex/extensions/empheq.js",
+        "integrity": "sha256-9CW4Na605Dc7YXa2IlkNcmkvGoXwUBjhA1+/z8O+GEI="
+      },
+      "input/tex/extensions/enclose.js": {
+        "path": "es5/input/tex/extensions/enclose.js",
+        "integrity": "sha256-iAT3VvNplGkZw4j1h/gM8tH9kVH3btN1cNAa+Nf7P0w="
+      },
+      "input/tex/extensions/extpfeil.js": {
+        "path": "es5/input/tex/extensions/extpfeil.js",
+        "integrity": "sha256-2NXs11q8Qwam1YlELfpmpDRd7hKINHWRvdrxlVE4gWM="
+      },
+      "input/tex/extensions/gensymb.js": {
+        "path": "es5/input/tex/extensions/gensymb.js",
+        "integrity": "sha256-n1WvJWYEuJp5gLn5A8bzPOPC0OJ5/TR7mkM/5MWN55Q="
+      },
+      "input/tex/extensions/html.js": {
+        "path": "es5/input/tex/extensions/html.js",
+        "integrity": "sha256-42R8hI8mrSKNBwQ/HmPFamRtqdIKbA8YCkBn+p4Q+sw="
+      },
+      "input/tex/extensions/mathtools.js": {
+        "path": "es5/input/tex/extensions/mathtools.js",
+        "integrity": "sha256-BCctaaC2R4PNW2aCDW+CIO5RBAnQsSw4YmQEvp7ZaJw="
+      },
+      "input/tex/extensions/mhchem.js": {
+        "path": "es5/input/tex/extensions/mhchem.js",
+        "integrity": "sha256-rsLh4cQjEpzz0v6GmAZCM1En0RYXNP/kfdme1nYDhic="
+      },
+      "input/tex/extensions/newcommand.js": {
+        "path": "es5/input/tex/extensions/newcommand.js",
+        "integrity": "sha256-pBZppK6SSrg8vD0I+VrpBJCjPNZJ7YZeg2dQEbhwirk="
+      },
+      "input/tex/extensions/noerrors.js": {
+        "path": "es5/input/tex/extensions/noerrors.js",
+        "integrity": "sha256-kxejOwDhFOZ5uzzwffBhAjQhMUEqPaztJbcz2jNPLM0="
+      },
+      "input/tex/extensions/noundefined.js": {
+        "path": "es5/input/tex/extensions/noundefined.js",
+        "integrity": "sha256-uQ7Pg4pvU2OyYKTdTpOYEquvBi+RI0/iD9Y9HH6IpD8="
+      },
+      "input/tex/extensions/physics.js": {
+        "path": "es5/input/tex/extensions/physics.js",
+        "integrity": "sha256-g9WtQ+pHi6+FXg75RW1j0tc10Qx4q3VEAZ4MsLgIOoM="
+      },
+      "input/tex/extensions/require.js": {
+        "path": "es5/input/tex/extensions/require.js",
+        "integrity": "sha256-1Qj4I8LPOVCb3QiPbdF/3iC0gaix1wKqJAYaAPOABsM="
+      },
+      "input/tex/extensions/setoptions.js": {
+        "path": "es5/input/tex/extensions/setoptions.js",
+        "integrity": "sha256-olm4bJ9J/qCKu8Bb9OXtUQ5lhwudfRJ0BOhIZJO4rUA="
+      },
+      "input/tex/extensions/tagformat.js": {
+        "path": "es5/input/tex/extensions/tagformat.js",
+        "integrity": "sha256-oUB/C6ar3fU+0wSKrux9UpDfohOHgYFnn0pixgRRV4Q="
+      },
+      "input/tex/extensions/textcomp.js": {
+        "path": "es5/input/tex/extensions/textcomp.js",
+        "integrity": "sha256-bqpMk4FFpqzgQoBrLQxxDI1NgGOGyX6dDsDG1uX8MM8="
+      },
+      "input/tex/extensions/textmacros.js": {
+        "path": "es5/input/tex/extensions/textmacros.js",
+        "integrity": "sha256-zXg/BI9k9qN1DXFq8OEO0vZTnNGB2s8SBOMj4uQb1kA="
+      },
+      "input/tex/extensions/unicode.js": {
+        "path": "es5/input/tex/extensions/unicode.js",
+        "integrity": "sha256-kD59DRHV1jnrE5Mf09p41Ju/nFm1foKpRdqft7cQE30="
+      },
+      "input/tex/extensions/upgreek.js": {
+        "path": "es5/input/tex/extensions/upgreek.js",
+        "integrity": "sha256-QzXXImcbdxhtZJDjJq2tX3J+0tuVTer+zi0QgDy2UaE="
+      },
+      "input/tex/extensions/verb.js": {
+        "path": "es5/input/tex/extensions/verb.js",
+        "integrity": "sha256-/a+s48E9TyqeMBO/mG/KBNYxdcae7JmxdwXwBqZSjcc="
+      },
+      "output/chtml.js": {
+        "path": "es5/output/chtml.js",
+        "integrity": "sha256-KHAipWcssCEIEE32oMTRriGcydnlPgbMuMAjxH/4Z84="
+      },
+      "output/chtml/fonts/tex.js": {
+        "path": "es5/output/chtml/fonts/tex.js",
+        "integrity": "sha256-tSW3HkGn/bEk72orRNUlDLf8L1bX5zSUrQPQkNDk8oo="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff",
+        "integrity": "sha256-PeeE0HufqPEEwQkoqHjuh5zzMFyuUZXLpmPJwrsBles="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff",
+        "integrity": "sha256-rwRUKynqrARVChQMXxdgpkl4OYlCbyVAhVv0FXgZNn0="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff",
+        "integrity": "sha256-Jmg78gH7JYoiN9l1RhbenU7PTMHNOd0ZAkdt99dfHRY="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff",
+        "integrity": "sha256-chkhurDQAev/AgbCTLXebKE2RnvxhDp6oyAwugYdHpI="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff",
+        "integrity": "sha256-hwZz33LnD4fJGloxfVWMLDtUOSJkrXm7rcbUJK6HZf4="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff",
+        "integrity": "sha256-iLmMrTaIkV5Q2lVVP/atGF4NzhNLR/F26RsQD4qbF1w="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff",
+        "integrity": "sha256-NVJU25yhCgmjtfCSnXTrRnD0T76GTAdSagYhPgoMr2w="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff",
+        "integrity": "sha256-HLHDnqZC8mpN/tIwtK6hw8IYaJQh9unAp8GBFpPE+gc="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff",
+        "integrity": "sha256-jqjbsbAub3MPVbTLXUE7eFufXDmAfQoPp9ogaggkpFc="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff",
+        "integrity": "sha256-oAm+pAT3pQDe1I+LmtnPFuElBLMZXdniWXUom4JWsPA="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff",
+        "integrity": "sha256-wB0zIeibQDxLgRqhU8TmGO2jQh+S2KByoCyNGQeCoZE="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff",
+        "integrity": "sha256-MnkhBLXvae3tkFttFZjtBdgIdoTTjnqU1S48OLoW9H4="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff",
+        "integrity": "sha256-/G3fXfQCsmPPsViu2OiZclQsNLcZzYex2zBGGYX3vVs="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff",
+        "integrity": "sha256-tBgTbjs4S6qt7LcL08SKjamCUhATCyiX24CMRO/Ig8s="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff",
+        "integrity": "sha256-r5b2fXrM9f0qSmgtC5+LM5+Opv40wxDBaUyLp/bdyW8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff",
+        "integrity": "sha256-xJgQtT7MDYfYAodixRiSQZfdnT+QWwj5nqJBMBCFucs="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff",
+        "integrity": "sha256-MOiJtYy8Ua37sDirGpbcQCWqNUKjz/dxL8VezlEGdeI="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff",
+        "integrity": "sha256-XNpBVjoJW9cMeOLdoT0PjLkixxyQ//0KAETGUXOmboM="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff",
+        "integrity": "sha256-O8bsqufs9vjX+OoHvdusqGAeLLbonWrvWOeNn22KOY8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff",
+        "integrity": "sha256-xW2o1p8aAgi44HA2VsMmS23XSL1FJSTIKwOFtg9qaME="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff",
+        "integrity": "sha256-NuDXLYp6/GlqPnpcc2mAdjRkDemwIle8pEe98SYiGic="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff",
+        "integrity": "sha256-crxXM4bdHUjFu9KGMCyp40AMXrDymOfPv5RbnQj8aI8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Zero.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff",
+        "integrity": "sha256-SB45BCUIrjE6YGGK8eNxRquT6TJMmOTHi48X/lXUHgs="
+      },
+      "output/svg.js": {
+        "path": "es5/output/svg.js",
+        "integrity": "sha256-b97lmbJAhR/SezEBfhoYgC2ZdDrE+uggSZiZcXZkdgk="
+      },
+      "output/svg/fonts/tex.js": {
+        "path": "es5/output/svg/fonts/tex.js",
+        "integrity": "sha256-avuOf09/GSVcSxEfSgDAZxa3Dqm5d1FhJ8BU53mdLaQ="
+      },
+      "sre/mathmaps/base.json": {
+        "path": "es5/sre/mathmaps/base.json",
+        "integrity": "sha256-gzEYh7BpR2pqTQxq/n+OVQdchbRLApWIc5wNg1/JErg="
+      },
+      "sre/mathmaps/ca.json": {
+        "path": "es5/sre/mathmaps/ca.json",
+        "integrity": "sha256-3XDZWLC63ROST0zmZ4SSv8y3XE+1ijI/paj7wew/Rnc="
+      },
+      "sre/mathmaps/da.json": {
+        "path": "es5/sre/mathmaps/da.json",
+        "integrity": "sha256-h2J2OJr+eLiHDYYaV8mNDGwHPWgSzEKQJPNpoQ64Q2E="
+      },
+      "sre/mathmaps/de.json": {
+        "path": "es5/sre/mathmaps/de.json",
+        "integrity": "sha256-iectG5Tqjgt4HNNBuy/GbY1amdxft6wEaE0+McYA1g4="
+      },
+      "sre/mathmaps/en.json": {
+        "path": "es5/sre/mathmaps/en.json",
+        "integrity": "sha256-GdmzCdwNJdK94tMTC9N3K218P4MW672FMGvvVayJsqc="
+      },
+      "sre/mathmaps/es.json": {
+        "path": "es5/sre/mathmaps/es.json",
+        "integrity": "sha256-V0IbWItqgJAIvQoMUnxs0bPVdDGUnlKM21qVz2agD6g="
+      },
+      "sre/mathmaps/fr.json": {
+        "path": "es5/sre/mathmaps/fr.json",
+        "integrity": "sha256-665sGOiODGSkIqZOWGKkzQ1Y81cjfxNTjMvZz/JvdI0="
+      },
+      "sre/mathmaps/hi.json": {
+        "path": "es5/sre/mathmaps/hi.json",
+        "integrity": "sha256-bvbzXYNZDMDBDejdM2f5Hy2mVGF3AzAFrvECBxAwrP8="
+      },
+      "sre/mathmaps/it.json": {
+        "path": "es5/sre/mathmaps/it.json",
+        "integrity": "sha256-scNEnZib/RazD6NhN7f1Ly1ISCbeuLL7QEQhURkRoEA="
+      },
+      "sre/mathmaps/nb.json": {
+        "path": "es5/sre/mathmaps/nb.json",
+        "integrity": "sha256-ZxNGPy8feB2M3xPJc3flaHy44ukGDMwD1J4EwVoQWb4="
+      },
+      "sre/mathmaps/nemeth.json": {
+        "path": "es5/sre/mathmaps/nemeth.json",
+        "integrity": "sha256-NfJT5ZkS0uw70IvkJxRi/FiQTV2nTqNo4HPCpZPrlRY="
+      },
+      "sre/mathmaps/nn.json": {
+        "path": "es5/sre/mathmaps/nn.json",
+        "integrity": "sha256-ttFbYggZZfntB65rbBr7G8KhR2z2I5LTAq6Lbez2nWA="
+      },
+      "sre/mathmaps/sv.json": {
+        "path": "es5/sre/mathmaps/sv.json",
+        "integrity": "sha256-MSKJk+fe7CgcLCjyi82uCSCRJbK8SWyJnli+AL754us="
+      },
+      "tex-mml-chtml.js": {
+        "path": "es5/tex-mml-chtml.js",
+        "cdn": "mathjaxJS",
+        "publish": [
+          "a11y/",
+          "input/",
+          "output/",
+          "sre/",
+          "ui/"
+        ],
+        "integrity": "sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="
+      },
+      "ui/lazy.js": {
+        "path": "es5/ui/lazy.js",
+        "integrity": "sha256-ZMtTU/yXZrdgmhSAbbAw/mPuIfdrMfpE0v4xRecSJH4="
+      },
+      "ui/menu.js": {
+        "path": "es5/ui/menu.js",
+        "integrity": "sha256-qPZaEwV0qXmqZ6wi3WGDRqz7d/+pfN4RJJiwl7zxlw0="
+      },
+      "ui/safe.js": {
+        "path": "es5/ui/safe.js",
+        "integrity": "sha256-n+9I2GgneovBhS97p5azPq2BLTiRanExsKKepIlhpqQ="
+      }
     }
   },
   "mermaid": {
-    "version": "8.13.3",
-    "cdn": {
-      "mermaidJS": "dist/mermaid.min.js"
+    "version": "10.9.8",
+    "files": {
+      "mermaid.min.js": {
+        "path": "dist/mermaid.min.js",
+        "cdn": "mermaidJS",
+        "integrity": "sha256-jWB9fvHQd6iqIC4Y5iISv6mSxov+q8XPRdUaEo/mZ10="
+      }
     }
   },
   "meting": {
     "version": "2.0.1",
-    "cdn": {
-      "metingJS": "dist/Meting.min.js"
+    "files": {
+      "Meting.min.js": {
+        "path": "dist/Meting.min.js",
+        "cdn": "metingJS",
+        "integrity": "sha256-lOUP+l9qLbMTaCYKLNdL6sBZF+8JZrFxXmXrVbzSgj0="
+      }
     }
   },
   "plantuml-encoder": {
     "version": "1.4.0",
-    "cdn": {
-      "plantumlEncoderJS": "dist/plantuml-encoder.min.js"
+    "files": {
+      "plantuml-encoder.min.js": {
+        "path": "dist/plantuml-encoder.min.js",
+        "cdn": "plantumlEncoderJS",
+        "integrity": "sha256-eRScmk4VrcNB654K41xHWfTcj/+u+spbMkI7g+cAA+k="
+      }
     }
   },
-  "sharer.js": {
+  "plugin-katex": {
+    "package": "@artalk/plugin-katex",
+    "version": "0.2.5",
+    "files": {
+      "artalk-plugin-katex.js": {
+        "path": "dist/artalk-plugin-katex.js",
+        "cdn": "artalkPluginKaTeXJS",
+        "integrity": "sha256-saDaf3OroftSCIpez9JgZA6obvGnGW88Wipm5C14igM="
+      }
+    }
+  },
+  "plugin-lightbox": {
+    "package": "@artalk/plugin-lightbox",
+    "version": "0.2.5",
+    "files": {
+      "artalk-plugin-lightbox.js": {
+        "path": "dist/artalk-plugin-lightbox.js",
+        "cdn": "artalkPluginLightboxJS",
+        "integrity": "sha256-VZuRJe1hxsZs31nAcYcI3mraFlRWr7VwoxxMxlddIAU="
+      }
+    }
+  },
+  "sharer": {
+    "package": "sharer.js",
     "version": "0.4.2",
-    "cdn": {
-      "sharerJS": "sharer.min.js"
+    "files": {
+      "sharer.min.js": {
+        "path": "sharer.min.js",
+        "cdn": "sharerJS",
+        "integrity": "sha256-AK204Va4Cdkadvsmba+fiQ/KHVbycUjfzgqvefDp6+0="
+      }
     }
   },
   "simple-icons": {
-    "version": "5.21.1",
-    "cdn": {
-      "simpleIconsPrefix": "icons/"
-    }
+    "package": "@iconify-json/simple-icons",
+    "version": "1.1.97",
+    "files": {
+      "icons.json": {
+        "path": "icons.json",
+        "integrity": "sha256-+hr1sAbMja/ws9XQ+y++qu7KkQh+MAbhjbrefoi2Y7s="
+      }
+    },
+    "pinned": true
   },
   "tablesort": {
     "version": "5.3.0",
-    "cdn": {
-      "tablesort": "src/tablesort.min.js"
+    "files": {
+      "tablesort.min.js": {
+        "path": "dist/tablesort.min.js",
+        "cdn": "tablesort",
+        "integrity": "sha256-Rc3RmIeg0nGjZiC1F5lsy8kvRfaDNpbBnzc52/vSRTg="
+      }
+    }
+  },
+  "tabs": {
+    "package": "@github/tab-container-element",
+    "version": "4.5.0",
+    "files": {
+      "tabs.min.js": {
+        "path": "dist/bundle.js",
+        "cdn": "tabsjs",
+        "integrity": "sha256-x24+URxQ5EZFRkEW7si9g4NFiwFN9G6+c0FLX37ZVQ0="
+      }
     }
   },
   "twemoji": {
     "version": "13.1.0",
-    "cdn": {
-      "twemojiJS": "dist/twemoji.min.js"
+    "files": {
+      "twemoji.min.js": {
+        "path": "dist/twemoji.min.js",
+        "cdn": "twemojiJS",
+        "integrity": "sha256-Dg5SWeP/jqgF4MVmDGM29/RrFDMuPK+4KTnh2z2otvg="
+      }
     }
   },
   "twikoo": {
-    "version": "1.6.16",
-    "cdn": {
-      "twikooAllJS": "dist/twikoo.all.min.js",
-      "twikooJS": "dist/twikoo.min.js"
+    "version": "2.0.20",
+    "files": {
+      "twikoo.all.min.js": {
+        "path": "dist/twikoo.all.min.js",
+        "cdn": "twikooAllJS",
+        "integrity": "sha256-sSMxGiXuS8s++INYIrJQcQLVXE0kxk8YaAxAhX/sOi0="
+      },
+      "twikoo.min.js": {
+        "path": "dist/twikoo.min.js",
+        "cdn": "twikooJS",
+        "integrity": "sha256-wCl+ZzNRtTpuQDEbwKpSgPouRcYa2LVK5yc+mmhEYA0="
+      }
     }
   },
   "typeit": {
-    "version": "7.0.4",
-    "cdn": {
-      "typeitJS": "dist/typeit.min.js"
+    "version": "8.8.7",
+    "files": {
+      "typeit.min.js": {
+        "path": "dist/index.umd.js",
+        "cdn": "typeitJS",
+        "integrity": "sha256-kqlC25lZT50AqAcBaqrgkchqNVPpgCXfanJe2fKQxGg="
+      }
     }
   },
   "valine": {
     "version": "1.4.16",
-    "cdn": {
-      "valineJS": "dist/Valine.min.js"
+    "files": {
+      "Valine.min.js": {
+        "path": "dist/Valine.min.js",
+        "cdn": "valineJS",
+        "integrity": "sha256-ZVhCWftf6XOTUcX0ZuZZzN0svMZ8mNRD3znV0Lkl/64="
+      }
     }
   },
   "vssue": {
     "version": "1.4.8",
-    "cdn": {
-      "vssueBitbucketJS": "dist/vssue.bitbucket.min.js",
-      "vssueGiteaJS": "dist/vssue.gitea.min.js",
-      "vssueGiteeJS": "dist/vssue.gitee.min.js",
-      "vssueGithubJS": "dist/vssue.github.min.js",
-      "vssueGitlabJS": "dist/vssue.gitlab.min.js",
-      "vssueCSS": "dist/vssue.min.css"
+    "files": {
+      "vssue.bitbucket.min.js": {
+        "path": "dist/vssue.bitbucket.min.js",
+        "cdn": "vssueBitbucketJS",
+        "integrity": "sha256-FHpjQKyF3vpRDJpgFU3OoWa46jgs/oHSovK3QvMFIy8="
+      },
+      "vssue.gitea.min.js": {
+        "path": "dist/vssue.gitea.min.js",
+        "cdn": "vssueGiteaJS",
+        "integrity": "sha256-vYpFtLe44cV3PBF4rILAnpQujAxnyDNjF70/LVmA2Qk="
+      },
+      "vssue.gitee.min.js": {
+        "path": "dist/vssue.gitee.min.js",
+        "cdn": "vssueGiteeJS",
+        "integrity": "sha256-AfUJvnE5bNb6KoNX/SsA0Qp6ZfgOd8KvT1Cn8YgbPgA="
+      },
+      "vssue.github.min.js": {
+        "path": "dist/vssue.github.min.js",
+        "cdn": "vssueGithubJS",
+        "integrity": "sha256-VLWXtK/Vp2Qu5riVjO2+WsNV83qUIKhZrvxQGiqOmYQ="
+      },
+      "vssue.gitlab.min.js": {
+        "path": "dist/vssue.gitlab.min.js",
+        "cdn": "vssueGitlabJS",
+        "integrity": "sha256-Z6WKZ+aOGRJ0WxBi8IReIDrx30NYyUFcooA7hnBQjGM="
+      },
+      "vssue.min.css": {
+        "path": "dist/vssue.min.css",
+        "cdn": "vssueCSS",
+        "integrity": "sha256-TbwwDeex8tVnphEel4ohEGJhn3Mz6wQXATtj11u75ok="
+      }
     }
   },
   "vue": {
     "version": "2.6.14",
-    "cdn": {
-      "vueRuntimeJS": "dist/vue.runtime.min.js"
+    "files": {
+      "vue.runtime.min.js": {
+        "path": "dist/vue.runtime.min.js",
+        "cdn": "vueRuntimeJS",
+        "integrity": "sha256-3mkCdZP8OLlhwYrsLYP+Y9Il2eBqvqtVSNSm6deq0so="
+      }
+    }
+  },
+  "waline": {
+    "package": "@waline/client",
+    "version": "3.17.0",
+    "files": {
+      "waline.css": {
+        "path": "dist/waline.css",
+        "cdn": "walineCSS",
+        "integrity": "sha256-nkGK99OlB/bErdl5Mu1yjNCKgWk5NPZ3x1FDxyZSOXY="
+      },
+      "waline.js": {
+        "path": "dist/waline.umd.js",
+        "cdn": "walineJS",
+        "integrity": "sha256-nJlxltclSjSAlTvMlFmeL64SB8XHXJ0Za+MIf5wCIZg="
+      }
     }
   },
   "wavedrom": {
-    "version": "3.5.0",
-    "cdn": {
-      "wavedromJS": "wavedrom.min.js",
-      "wavedromDefaultSkinJS": "skins/default.js"
+    "version": "3.11.1",
+    "files": {
+      "skins/default.js": {
+        "path": "skins/default.js",
+        "cdn": "wavedromDefaultSkinJS",
+        "integrity": "sha256-bUKjUpel+qLgflZd3EfdbhIorwRYgSkaZKM2s/Bi0VI="
+      },
+      "wavedrom.min.js": {
+        "path": "wavedrom.min.js",
+        "cdn": "wavedromJS",
+        "integrity": "sha256-f6332vyE0N4xgEi0481qhu1ZOLK1ecU5ngKFsy5PG3k="
+      }
     }
   }
 }
