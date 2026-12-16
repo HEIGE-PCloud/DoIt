@@ -54,3 +54,42 @@ jobs:
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4.39.6
+
+  deploy:
+    needs: build
+    if: |
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: cloudflare-pages-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    environment:
+      name: ${{ github.event_name == 'pull_request' && 'pages-preview' || 'pages-production' }}
+      url: ${{ github.event_name == 'pull_request' && format('https://pr-{0}.hugodoit.pages.dev', github.event.number) || 'https://hugodoit.pages.dev' }}
+    env:
+      PAGES_BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Build the site
+        run: nix run --no-update-lock-file .#build-site -- ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          nix run --no-update-lock-file .#wrangler -- pages deploy "$(realpath result)" \
+            --project-name hugodoit --branch "$PAGES_BRANCH" \
+            --commit-hash "$(git rev-parse HEAD)" --commit-dirty=false
