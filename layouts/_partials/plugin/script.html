@@ -10,7 +10,7 @@
   {{- $resource := .Resource -}}
   {{- if and (not $resource) $src -}}
     {{- if (urls.Parse $src).Host | not -}}
-      {{- $resource = resources.Get $src -}}
+      {{- $resource = partialCached "dependency.html" $src $src -}}
     {{- end -}}
   {{- end -}}
   {{- if $resource -}}

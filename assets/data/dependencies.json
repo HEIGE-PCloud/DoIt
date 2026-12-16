@@ -1,0 +1,280 @@
+{
+  "echarts": {
+    "files": {
+      "echarts.min.js": {
+        "integrity": "sha256-tmslrrTfhOMxmdwhaUAU0zbSIsvZ3rDlp8FL1qoND9A=",
+        "path": "dist/echarts.min.js"
+      },
+      "macarons.min.js": {
+        "integrity": "sha256-Gqc/kz8P2SsC4+HeGCmbFaLVNuspxLl1W4qyXVT1ZA0=",
+        "path": "theme/macarons.js"
+      }
+    },
+    "version": "6.1.0"
+  },
+  "katex": {
+    "files": {
+      "auto-render.min.js": {
+        "integrity": "sha256-5TctGZvNrotN5x0PfOunKkuhJ3SifGCm8fd9A7MijuQ=",
+        "path": "dist/contrib/auto-render.min.js"
+      },
+      "copy-tex.min.js": {
+        "integrity": "sha256-xXHEm1IMuOkEAoczgoayF4Pjm0dmYLi1bZ4cA37q6v8=",
+        "path": "dist/contrib/copy-tex.min.js"
+      },
+      "fonts/KaTeX_AMS-Regular.ttf": {
+        "integrity": "sha256-aFNIQLz90r/7bw6N60hoTdAefwTqKBMmdXevuQbeHRM=",
+        "path": "dist/fonts/KaTeX_AMS-Regular.ttf"
+      },
+      "fonts/KaTeX_AMS-Regular.woff": {
+        "integrity": "sha256-MNqR6EyJP4deJSaJ+uvcWQsocRReitx/mp1NvYzgslE=",
+        "path": "dist/fonts/KaTeX_AMS-Regular.woff"
+      },
+      "fonts/KaTeX_AMS-Regular.woff2": {
+        "integrity": "sha256-DN04fJWQoan5eUVgAi27WWVKfYbxh6oMgUla1C06cwg=",
+        "path": "dist/fonts/KaTeX_AMS-Regular.woff2"
+      },
+      "fonts/KaTeX_Caligraphic-Bold.ttf": {
+        "integrity": "sha256-B9jjA85PwStLtU8QBBcN0ZCh89tF1AD+aAYN8+CJcmg=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Bold.ttf"
+      },
+      "fonts/KaTeX_Caligraphic-Bold.woff": {
+        "integrity": "sha256-Gua9dHVZDpfn8UWongnM3jIvemvAuRYHsci47igpD+0=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Bold.woff"
+      },
+      "fonts/KaTeX_Caligraphic-Bold.woff2": {
+        "integrity": "sha256-3ncB5Czx9M8LdmwD+yeXcgfu4vT9XXb6ghiEBtpD6kw=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Bold.woff2"
+      },
+      "fonts/KaTeX_Caligraphic-Regular.ttf": {
+        "integrity": "sha256-7Qt0Ny/u/LucBmay4hDaN7fkn6f7vz7rEdtfaT2s+7c=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Regular.ttf"
+      },
+      "fonts/KaTeX_Caligraphic-Regular.woff": {
+        "integrity": "sha256-M5jdAjAlV6eT8oY/iOAtls4Q3yq/+gfI6fqQd1EW5lw=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Regular.woff"
+      },
+      "fonts/KaTeX_Caligraphic-Regular.woff2": {
+        "integrity": "sha256-XVPnCtYHwjUhYt7J4JI/tU7Nr6zL9gTNjc99APrLmJs=",
+        "path": "dist/fonts/KaTeX_Caligraphic-Regular.woff2"
+      },
+      "fonts/KaTeX_Fraktur-Bold.ttf": {
+        "integrity": "sha256-kWPfnHEiQy5klbQin6kHHPmuhqdYrl78SSTsLhptvOE=",
+        "path": "dist/fonts/KaTeX_Fraktur-Bold.ttf"
+      },
+      "fonts/KaTeX_Fraktur-Bold.woff": {
+        "integrity": "sha256-m+fOuIAEq4rRJAgiRvv8ykCR42OF1Oxu0d9nN12tUPs=",
+        "path": "dist/fonts/KaTeX_Fraktur-Bold.woff"
+      },
+      "fonts/KaTeX_Fraktur-Bold.woff2": {
+        "integrity": "sha256-dERO/Vk8AF4/RXO0RSRwTArwqTf+kRzKnpQGjQ0UDT8=",
+        "path": "dist/fonts/KaTeX_Fraktur-Bold.woff2"
+      },
+      "fonts/KaTeX_Fraktur-Regular.ttf": {
+        "integrity": "sha256-Hm+VeekOLKw3+PYKWXxDbgdcEUOFZSt8vrDewEISkbM=",
+        "path": "dist/fonts/KaTeX_Fraktur-Regular.ttf"
+      },
+      "fonts/KaTeX_Fraktur-Regular.woff": {
+        "integrity": "sha256-Xih1O+cX2sl/VZ9JvBC+nPPBJN3KvaZlnRHLaP68ZGM=",
+        "path": "dist/fonts/KaTeX_Fraktur-Regular.woff"
+      },
+      "fonts/KaTeX_Fraktur-Regular.woff2": {
+        "integrity": "sha256-UYFNJw0G/wJV26B5mZT6TYyE0R8JlR1HWV9Kux82Atw=",
+        "path": "dist/fonts/KaTeX_Fraktur-Regular.woff2"
+      },
+      "fonts/KaTeX_Main-Bold.ttf": {
+        "integrity": "sha256-E4rCjRZjswN+nF9SNx+lxj2DJPSjjSLNVz5uo6P9DPg=",
+        "path": "dist/fonts/KaTeX_Main-Bold.ttf"
+      },
+      "fonts/KaTeX_Main-Bold.woff": {
+        "integrity": "sha256-x2xdaWKX1RucsWOcfaQzTw597IG0KxEhO14l72cbuCI=",
+        "path": "dist/fonts/KaTeX_Main-Bold.woff"
+      },
+      "fonts/KaTeX_Main-Bold.woff2": {
+        "integrity": "sha256-D2DRuJeTjskYyM4HMJJBG6+UOPZzlGVpP/GLD50gsCE=",
+        "path": "dist/fonts/KaTeX_Main-Bold.woff2"
+      },
+      "fonts/KaTeX_Main-BoldItalic.ttf": {
+        "integrity": "sha256-cO4fZKIPIEjCGUDvRtAUT9IVuqlTymmv0eMemFRPcI8=",
+        "path": "dist/fonts/KaTeX_Main-BoldItalic.ttf"
+      },
+      "fonts/KaTeX_Main-BoldItalic.woff": {
+        "integrity": "sha256-pvfsDYRqx62XWtuJWcN+1JuUrLxK5DbbnOniAofkpkw=",
+        "path": "dist/fonts/KaTeX_Main-BoldItalic.woff"
+      },
+      "fonts/KaTeX_Main-BoldItalic.woff2": {
+        "integrity": "sha256-mc1Co8By2Rjy9EmEqAfPeqFuE1Rf0IdfwHxsZfmecVs=",
+        "path": "dist/fonts/KaTeX_Main-BoldItalic.woff2"
+      },
+      "fonts/KaTeX_Main-Italic.ttf": {
+        "integrity": "sha256-DYWufMMPI3kKfxpYxKES/cqKrnaba6EUKa8dmLG2yzo=",
+        "path": "dist/fonts/KaTeX_Main-Italic.ttf"
+      },
+      "fonts/KaTeX_Main-Italic.woff": {
+        "integrity": "sha256-8dbvhvOxGlKL1RhRmb0kQ+yysN6tltiGdLWiwSviS98=",
+        "path": "dist/fonts/KaTeX_Main-Italic.woff"
+      },
+      "fonts/KaTeX_Main-Italic.woff2": {
+        "integrity": "sha256-l0ecpszpBqvJYeyslvql+couYbjnZw1HWCa83umnwmc=",
+        "path": "dist/fonts/KaTeX_Main-Italic.woff2"
+      },
+      "fonts/KaTeX_Main-Regular.ttf": {
+        "integrity": "sha256-0DMvUoaDcP2Drn+kZHD5DI8uqy/PErxPiAgLNAyVqDA=",
+        "path": "dist/fonts/KaTeX_Main-Regular.ttf"
+      },
+      "fonts/KaTeX_Main-Regular.woff": {
+        "integrity": "sha256-xjaNh+iho6XTN2I9g9jcS4aPJCqa1HYjfW+NHg8WjNw=",
+        "path": "dist/fonts/KaTeX_Main-Regular.woff"
+      },
+      "fonts/KaTeX_Main-Regular.woff2": {
+        "integrity": "sha256-wjQs2Lhp4BdSqTIdwXIT/EDU0Ex5aIwdQ/LPMWq9eGY=",
+        "path": "dist/fonts/KaTeX_Main-Regular.woff2"
+      },
+      "fonts/KaTeX_Math-BoldItalic.ttf": {
+        "integrity": "sha256-+Td6sCcc2lmvJLz/vUak0MijVy/6/bs43irV6nsNXuU=",
+        "path": "dist/fonts/KaTeX_Math-BoldItalic.ttf"
+      },
+      "fonts/KaTeX_Math-BoldItalic.woff": {
+        "integrity": "sha256-hQwK9cIjhJf+uvXkYdiAv0WMNB9C9PMw8bGrVpixmY4=",
+        "path": "dist/fonts/KaTeX_Math-BoldItalic.woff"
+      },
+      "fonts/KaTeX_Math-BoldItalic.woff2": {
+        "integrity": "sha256-3Ec0TbtstbZVyEYNVh9N9fUBuQyAStPGzsZf4yI1GrE=",
+        "path": "dist/fonts/KaTeX_Math-BoldItalic.woff2"
+      },
+      "fonts/KaTeX_Math-Italic.ttf": {
+        "integrity": "sha256-CM6Y5RsE1YlFowHmOeAraZivKf39Yae4r90Hu/xHnUo=",
+        "path": "dist/fonts/KaTeX_Math-Italic.ttf"
+      },
+      "fonts/KaTeX_Math-Italic.woff": {
+        "integrity": "sha256-io0kRYE3GRK48/WiPiQ3yypZzZvK67A0bnIsBXN6JXE=",
+        "path": "dist/fonts/KaTeX_Math-Italic.woff"
+      },
+      "fonts/KaTeX_Math-Italic.woff2": {
+        "integrity": "sha256-evWMXsjxMqLd3pAnxteBTezOTTuCKhEZKkKiDi6XMmQ=",
+        "path": "dist/fonts/KaTeX_Math-Italic.woff2"
+      },
+      "fonts/KaTeX_SansSerif-Bold.ttf": {
+        "integrity": "sha256-Hs4D95+VJ31X3H9rQ1p04TebDUYQSoUwKGtg/0k2nqA=",
+        "path": "dist/fonts/KaTeX_SansSerif-Bold.ttf"
+      },
+      "fonts/KaTeX_SansSerif-Bold.woff": {
+        "integrity": "sha256-7OA8/YPiLCEs3vZv64RC0loIO+uYjbPxiD8/lzjXULo=",
+        "path": "dist/fonts/KaTeX_SansSerif-Bold.woff"
+      },
+      "fonts/KaTeX_SansSerif-Bold.woff2": {
+        "integrity": "sha256-6ZrlEUS/EjLvzBv+Wt02JixoZrD6qyT6dXQOG5hXemI=",
+        "path": "dist/fonts/KaTeX_SansSerif-Bold.woff2"
+      },
+      "fonts/KaTeX_SansSerif-Italic.ttf": {
+        "integrity": "sha256-OTHdgfrthroCG7K73Db1vtmjjWtPQHespZsmWqGwIIM=",
+        "path": "dist/fonts/KaTeX_SansSerif-Italic.ttf"
+      },
+      "fonts/KaTeX_SansSerif-Italic.woff": {
+        "integrity": "sha256-ke5nUAzAEpqgrOOsXGH/FpIQLw8x0CtpNH+6Ndy3W/I=",
+        "path": "dist/fonts/KaTeX_SansSerif-Italic.woff"
+      },
+      "fonts/KaTeX_SansSerif-Italic.woff2": {
+        "integrity": "sha256-ALJqyCXiCVBWOW4FU7isJtP4rRWMOCbii0xFs4XEcUo=",
+        "path": "dist/fonts/KaTeX_SansSerif-Italic.woff2"
+      },
+      "fonts/KaTeX_SansSerif-Regular.ttf": {
+        "integrity": "sha256-826ol+GfSi5XHR6QDk43EOQ43rBahCSGBFugo+YWpK0=",
+        "path": "dist/fonts/KaTeX_SansSerif-Regular.ttf"
+      },
+      "fonts/KaTeX_SansSerif-Regular.woff": {
+        "integrity": "sha256-EeTcimRx/21u5WHVPRD96PdInnmCV/9EnF03wZdDVgU=",
+        "path": "dist/fonts/KaTeX_SansSerif-Regular.woff"
+      },
+      "fonts/KaTeX_SansSerif-Regular.woff2": {
+        "integrity": "sha256-aOjHPvQq/TzOxYvw+6MCzORIk45/wCCl4x+KlS7uE0I=",
+        "path": "dist/fonts/KaTeX_SansSerif-Regular.woff2"
+      },
+      "fonts/KaTeX_Script-Regular.ttf": {
+        "integrity": "sha256-HGfwaP6ouwm/CZwIixz2S9J1Fqbgf0aENEhzVku2amc=",
+        "path": "dist/fonts/KaTeX_Script-Regular.ttf"
+      },
+      "fonts/KaTeX_Script-Regular.woff": {
+        "integrity": "sha256-2WzfKzvdTWSo/V90pMRn8SOopzkxzUNYifCP+vm/lHo=",
+        "path": "dist/fonts/KaTeX_Script-Regular.woff"
+      },
+      "fonts/KaTeX_Script-Regular.woff2": {
+        "integrity": "sha256-A21OlRSbaf+bzAzVV3Hv6yX/o5Ryk+aazXjVrDKMaEs=",
+        "path": "dist/fonts/KaTeX_Script-Regular.woff2"
+      },
+      "fonts/KaTeX_Size1-Regular.ttf": {
+        "integrity": "sha256-lbbS8aUBc7/tuMY+HRyZsQQn0KTfQgHLRFE7ImlRois=",
+        "path": "dist/fonts/KaTeX_Size1-Regular.ttf"
+      },
+      "fonts/KaTeX_Size1-Regular.woff": {
+        "integrity": "sha256-yUPMmGOE9Z6GvqX9fcUKnE3+Vnp8BetA1nkHIN6tl8k=",
+        "path": "dist/fonts/KaTeX_Size1-Regular.woff"
+      },
+      "fonts/KaTeX_Size1-Regular.woff2": {
+        "integrity": "sha256-a0fEAWa22+IaXfyncYQT8hR/0jmb4bpgXYrTnO3yXf4=",
+        "path": "dist/fonts/KaTeX_Size1-Regular.woff2"
+      },
+      "fonts/KaTeX_Size2-Regular.ttf": {
+        "integrity": "sha256-prIJn7VVxg46DbOgiELr8dcyxutOS/RJE2E77U/E45s=",
+        "path": "dist/fonts/KaTeX_Size2-Regular.ttf"
+      },
+      "fonts/KaTeX_Size2-Regular.woff": {
+        "integrity": "sha256-IBTFI8MhC8wWZkjE1MxX8Ft0ffB6JCd79xxR5n3Hnj0=",
+        "path": "dist/fonts/KaTeX_Size2-Regular.woff"
+      },
+      "fonts/KaTeX_Size2-Regular.woff2": {
+        "integrity": "sha256-0ExUIZ+ersbU1P1C37KHhZdaR5TWsvxx5Wa5zW24Qt0=",
+        "path": "dist/fonts/KaTeX_Size2-Regular.woff2"
+      },
+      "fonts/KaTeX_Size3-Regular.ttf": {
+        "integrity": "sha256-UA4E1U8NUWZjMsnSCJqoA74iqoeOylOeWfpTxuUisII=",
+        "path": "dist/fonts/KaTeX_Size3-Regular.ttf"
+      },
+      "fonts/KaTeX_Size3-Regular.woff": {
+        "integrity": "sha256-ara2Lpti2uLADdkPeRvRCVC+Dsw0kNfWBF9Rwuj+CUk=",
+        "path": "dist/fonts/KaTeX_Size3-Regular.woff"
+      },
+      "fonts/KaTeX_Size3-Regular.woff2": {
+        "integrity": "sha256-c9WRJxsWBJYMsQu5D+4CFnCvcpcBfg6YSAszLRH1GZU=",
+        "path": "dist/fonts/KaTeX_Size3-Regular.woff2"
+      },
+      "fonts/KaTeX_Size4-Regular.ttf": {
+        "integrity": "sha256-xkc2fR3U4WJGhxfQIOH8Dx3Fwm6/3/vlUmFxO/iMWHc=",
+        "path": "dist/fonts/KaTeX_Size4-Regular.ttf"
+      },
+      "fonts/KaTeX_Size4-Regular.woff": {
+        "integrity": "sha256-mfnGdQtInJRivwSQC9P5Od+bgpM52qqqme9Ulc3d6lg=",
+        "path": "dist/fonts/KaTeX_Size4-Regular.woff"
+      },
+      "fonts/KaTeX_Size4-Regular.woff2": {
+        "integrity": "sha256-pK99QURAocF5CCXPtwDPnPQ7DyxLBPDrxSMBGtmFPsA=",
+        "path": "dist/fonts/KaTeX_Size4-Regular.woff2"
+      },
+      "fonts/KaTeX_Typewriter-Regular.ttf": {
+        "integrity": "sha256-8B8+h9nGphwMCBzrV3q9hk6wCmEvesFiDdaRX60u9ao=",
+        "path": "dist/fonts/KaTeX_Typewriter-Regular.ttf"
+      },
+      "fonts/KaTeX_Typewriter-Regular.woff": {
+        "integrity": "sha256-4U/tArGrp86fWv1YRLXQMhsiNR/rxyDg3ouHI1J2Cfc=",
+        "path": "dist/fonts/KaTeX_Typewriter-Regular.woff"
+      },
+      "fonts/KaTeX_Typewriter-Regular.woff2": {
+        "integrity": "sha256-cdUX1ngneHz6vfGGkUzDNY7aU543kxlB8rL9SiH2jAs=",
+        "path": "dist/fonts/KaTeX_Typewriter-Regular.woff2"
+      },
+      "katex.min.css": {
+        "integrity": "sha256-AOCwlBcbB/WEIgdfRptP6sKy97zhruyUPAjaTWl/Tc8=",
+        "path": "dist/katex.min.css"
+      },
+      "katex.min.js": {
+        "integrity": "sha256-+hQEmLjPyDAsvl58sb28H5Urw4s/oljt4J5z7b+adLw=",
+        "path": "dist/katex.min.js"
+      },
+      "mhchem.min.js": {
+        "integrity": "sha256-qvIBRcC47NRQzPbrDOvs4vd9jmoCww0pHyjBFntXst8=",
+        "path": "dist/contrib/mhchem.min.js"
+      }
+    },
+    "version": "0.19.1"
+  }
+}

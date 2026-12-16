@@ -4,6 +4,8 @@ English README | [简体中文说明](https://github.com/HEIGE-PCloud/DoIt/blob/
 
 **Breaking changes:** DoIt now requires Hugo v0.172.0 or later. Native Hugo search replaces Algolia, Fuse.js and Pagefind. [Migrate your search settings and exclusions](exampleSite/content/posts/theme-documentation-basics/index.en.md#search) before upgrading.
 
+Hugo downloads and verifies ECharts and KaTeX on first use. See [browser assets](vendor-assets/README.md) for offline builds and alternative mirrors.
+
 > **DoIt** is a **clean**, **elegant** and **advanced** blog theme for [Hugo](https://gohugo.io/).
 
 It is based on the [LoveIt Theme](https://github.com/dillonzq/LoveIt), [LeaveIt Theme](https://github.com/liuzc/LeaveIt) and [KeepIt Theme](https://github.com/Fastbyte01/KeepIt).

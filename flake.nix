@@ -23,6 +23,7 @@
     {
       packages = forAllSystems ({ pkgs }: {
         inherit (pkgs) hugo wrangler;
+        browser-assets = import ./nix/assets.nix { inherit pkgs; src = self; };
       });
 
       devShells = forAllSystems ({ pkgs }: {

@@ -1,0 +1,8 @@
+{
+  "name": "doit-browser-assets",
+  "private": true,
+  "dependencies": {
+    "echarts": "6.1.0",
+    "katex": "0.19.1"
+  }
+}
