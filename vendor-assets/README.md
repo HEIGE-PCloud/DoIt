@@ -40,9 +40,10 @@ listed script dependencies.
 
 The updater follows stable releases within each major version (minor for
 0.x). Review breaking changes separately. Entries marked `pinned` require a
-manual update. They preserve the Font Awesome 5 sprites, Simple Icons names
-including older releases, and the copy-tex stylesheet removed from KaTeX.
-Site-level SVG overrides in the original paths still take precedence.
+manual update. These include the Font Awesome 5 sprites, Simple Icons
+collection and the copy-tex stylesheet removed from KaTeX. For a name
+missing from the collection, supply `assets/lib/simple-icons/icons/<name>.svg`
+in your site. Site-level SVG overrides take precedence.
 
 Updates trust jsDelivr for the initial bytes. Review version, file and
 license changes before merging. The committed hashes detect later changes
