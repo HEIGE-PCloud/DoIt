@@ -26,10 +26,8 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: 24
-      - run: node vendor-assets/update.mts
+      - uses: cachix/install-nix-action@v32
+      - run: nix run --no-update-lock-file .#update-assets
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           branch: update-dependencies/browser-assets

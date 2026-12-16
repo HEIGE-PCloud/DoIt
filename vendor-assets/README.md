@@ -19,10 +19,9 @@ example site build supplies them automatically and disables Hugo HTTP access.
 
 ## Updating assets
 
-Run `node vendor-assets/update.mts` from the repository root with Node 24.
-No package installation is required. The scheduled
-workflow runs the same command and opens one PR for changes. For each new
-release the script downloads the selected files from jsDelivr and records
+Run `nix run .#update-assets` from the repository root. The flake supplies
+Node 26. The scheduled workflow runs the same app and opens one PR for
+changes. For each new release the script downloads files from jsDelivr and records
 their SHA-256 hashes in `assets/data/dependencies.json`. It discovers KaTeX
 fonts from the new stylesheet. Hugo and Nix read this file directly.
 
