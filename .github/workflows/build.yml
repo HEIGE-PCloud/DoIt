@@ -82,6 +82,12 @@ jobs:
 
       - uses: cachix/install-nix-action@v32
 
+      - name: Cache Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ github.job }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+
       - name: Build the site
         run: nix run --no-update-lock-file .#build-site -- ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
 
