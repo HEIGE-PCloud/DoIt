@@ -1,3 +1,24 @@
-{{- $path := printf "lib/simple-icons/icons/%v.svg" . -}}
-{{- $resource := (resources.Get $path).Content -}}
-{{- $resource | replaceRE `<svg role="img"` `<svg class="icon" role="img"` | safeHTML -}}
+{{- $file := printf "%s.svg" . -}}
+{{- with resources.Get (print "lib/simple-icons/icons/" $file) -}}
+    {{- .Content | replaceRE `<svg ` `<svg class="icon" ` | safeHTML -}}
+{{- else -}}
+    {{- $path := "lib/simple-icons/icons.json" -}}
+    {{- $set := partialCached "dependency.html" $path $path | transform.Unmarshal -}}
+    {{- with index $set.icons . -}}
+        <svg class="icon" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>{{ $ }}</title>{{ .body | safeHTML }}</svg>
+    {{- else -}}
+        {{- /* Names removed or renamed in later Simple Icons releases. */ -}}
+        {{- $legacy := "" -}}
+        {{- range $name, $package := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
+            {{- if and (eq $package.package "simple-icons") (index $package.files $file) -}}
+                {{- $legacy = printf "lib/%s/%s" $name $file -}}
+                {{- break -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if $legacy -}}
+            {{- (partialCached "dependency.html" $legacy $legacy).Content | replaceRE `<svg ` `<svg class="icon" ` | safeHTML -}}
+        {{- else -}}
+            {{- errorf "Simple Icons icon does not exist %s" $file -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

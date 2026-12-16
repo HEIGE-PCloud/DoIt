@@ -24,7 +24,7 @@
 
 {{- if not $resource -}}
     {{- $base := site.Params.dependencies.npmBase | default "https://cdn.jsdelivr.net/npm" -}}
-    {{- $url := printf "%s/%s@%s/%s" (strings.TrimSuffix "/" $base) $name $package.version $entry.path -}}
+    {{- $url := printf "%s/%s@%s/%s" (strings.TrimSuffix "/" $base) ($package.package | default $name) $package.version $entry.path -}}
     {{- $resource = resources.GetRemote $url -}}
     {{- if not $resource -}}
         {{- errorf "DoIt: missing dependency %s (%s)" $target $url -}}
@@ -38,7 +38,7 @@
     {{- return false -}}
 {{- end -}}
 {{- /* Publish companion files at the relative paths used by the parent. */ -}}
-{{- with $entry.publish -}}
+{{- range $entry.publish -}}
     {{- $prefix := . -}}
     {{- range $local, $_ := $package.files -}}
         {{- if hasPrefix $local $prefix -}}

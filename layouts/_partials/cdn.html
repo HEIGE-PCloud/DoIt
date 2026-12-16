@@ -22,9 +22,9 @@
 {{- with $base -}}
     {{- $manifest := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
     {{- range $name, $package := $manifest -}}
-        {{- $prefix := printf "%s/%s@%s/" (strings.TrimSuffix "/" $base) $name $package.version -}}
-        {{- range $key, $path := $package.cdn -}}
-            {{- $urls = merge $urls (dict $key (print $prefix $path)) -}}
+        {{- $prefix := printf "%s/%s@%s/" (strings.TrimSuffix "/" $base) ($package.package | default $name) $package.version -}}
+        {{- with $package.cdnPrefix -}}
+            {{- $urls = merge $urls (dict $name (print $prefix .)) -}}
         {{- end -}}
         {{- range $package.files -}}
             {{- if .cdn -}}

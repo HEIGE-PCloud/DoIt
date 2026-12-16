@@ -82,7 +82,7 @@ test("CDN URLs follow the manifest, site settings and legacy presets", async t =
     "prefix:\n  libFiles: https://custom.example/\nlibFiles:\n  echartsJS: custom.js\n");
   const lock = JSON.parse(await readFile(join(root, "assets/data/dependencies.json"), "utf8"));
   const chart = `echarts@${lock.echarts.version}/${lock.echarts.files["echarts.min.js"].path}`;
-  const css = `@waline/client@${lock["@waline/client"].version}/dist/waline.css`;
+  const css = `@waline/client@${lock.waline.version}/dist/waline.css`;
   async function render(config: string) {
     await writeFile(join(root, "hugo.toml"), "[params.cdn]\n" + config);
     await promisify(execFile)("hugo", [], { cwd: root });
@@ -110,7 +110,7 @@ test("a manifest prefix publishes only the requested companion directory", async
   await writeFile(join(root, "layouts/home.html"),
     '{{ with partialCached "dependency.html" "lib/demo/main.css" "lib/demo/main.css" }}{{ .RelPermalink }}{{ end }}');
   const files = {
-    "main.css": { integrity, publish: "images/" },
+    "main.css": { integrity, publish: ["images/"] },
     "images/icon.svg": { integrity },
     "unused.js": { integrity },
   };

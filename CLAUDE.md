@@ -35,7 +35,8 @@ nix run .#test-ui                   # Check generated CSS and run Playwright
 - `assets/` — processed by Hugo pipes
   - `css/` — Tailwind CSS entry point and custom styles
   - `js/` — theme JavaScript
-  - `lib/` — vendored third-party libraries (KaTeX, mermaid, ECharts, FontAwesome, etc.)
+  - `data/dependencies.json` — browser asset versions, paths and hashes managed by `nix run .#update-assets`
+  - `lib/` — theme-specific styles for third-party integrations
 - `i18n/` — translation strings for 27 languages (TOML files)
 - `archetypes/` — content templates for `hugo new` commands
 - `static/` — files copied as-is to the output (no processing)
@@ -43,7 +44,7 @@ nix run .#test-ui                   # Check generated CSS and run Playwright
 
 ### How It Fits Together
 
-Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. JavaScript and vendor libs in `assets/` are bundled by Hugo pipes at build time. The `exampleSite/` references the theme via a relative path and is deployed to Cloudflare Pages.
+Hugo processes `layouts/` templates, which pull in partials from `_partials/`. Tailwind CLI generates the checked-in `assets/css/main.css`. Hugo serves it with the plain CSS and optional site overrides. Hugo verifies local or downloaded browser assets before publishing. Nix supplies the offline files with `nix build .#browser-assets`. The `exampleSite/` references the theme via a relative path and is deployed to Cloudflare Pages.
 
 ### Tailwind CSS
 

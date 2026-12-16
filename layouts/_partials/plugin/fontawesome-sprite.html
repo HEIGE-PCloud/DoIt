@@ -1,0 +1,8 @@
+{{- $path := printf "lib/fontawesome-free/%s.svg" . -}}
+{{- $sprite := partialCached "dependency.html" $path $path -}}
+{{- $icons := newScratch -}}
+{{- $notice := delimit (findRE `(?s)<!--.*?-->` $sprite.Content 1) "" -}}
+{{- range findRESubmatch `(?s)<symbol id="([^"]+)" viewBox="([^"]+)">(.*?)</symbol>` $sprite.Content -}}
+    {{- $icons.Set (index . 1) (printf `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="%s">%s%s</svg>` (index . 2) $notice (index . 3)) -}}
+{{- end -}}
+{{- return $icons.Values -}}

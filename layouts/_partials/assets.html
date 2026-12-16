@@ -28,13 +28,13 @@
 
 {{- /* lightgallery.js */ -}}
 {{- if $params.lightgallery -}}
-    {{- $source := $cdn.lightgalleryCSS | default "lib/lightgallery/lightgallery.min.css" -}}
+    {{- $source := $cdn.lightgalleryCSS | default "lib/lightgallery/css/lightgallery.min.css" -}}
     {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
     {{- $source := $cdn.lightgalleryJS | default "lib/lightgallery/lightgallery.min.js" -}}
     {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-    {{- $source := $cdn.lightgalleryThumbnailJS | default "lib/lightgallery/lg-thumbnail.min.js" -}}
+    {{- $source := $cdn.lightgalleryThumbnailJS | default "lib/lg-thumbnail.js/lg-thumbnail.min.js" -}}
     {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-    {{- $source := $cdn.lightgalleryZoomJS | default "lib/lightgallery/lg-zoom.min.js" -}}
+    {{- $source := $cdn.lightgalleryZoomJS | default "lib/lg-zoom.js/lg-zoom.min.js" -}}
     {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
     {{- $config = dict "selector" ".lightgallery" "speed" 400 "hideBarsDelay" 2000 "thumbnail" true "exThumbImage" "data-thumbnail" "thumbWidth" 80 "thumbContHeight" 80 "actualSize" false | dict "lightGallery" | merge $config -}}
 {{- end -}}
@@ -67,7 +67,7 @@
 {{- end -}}
 {{- if $math.enable -}}
     {{- if $math.mathjax -}}
-        {{- $source := "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" -}}
+        {{- $source := $cdn.mathjaxJS | default "lib/mathjax/tex-mml-chtml.js" -}}
         {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
         {{- $options := dict -}}
         {{- $options = dict "targetPath" "js/mathjax.min.js" | merge $options -}}
@@ -84,7 +84,7 @@
         {{- $source := $cdn.katexAutoRenderJS | default "lib/katex/auto-render.min.js" -}}
         {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
         {{- if $math.copyTex -}}
-            {{- $source := $cdn.katexCopyTexCSS | default "lib/katex/copy-tex.min.css" -}}
+            {{- $source := $cdn.katexCopyTexCSS | default "lib/katex-copy-tex/copy-tex.min.css" -}}
             {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
             {{- $source := $cdn.katexCopyTexJS | default "lib/katex/copy-tex.min.js" -}}
             {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
@@ -117,9 +117,10 @@
 
 {{- /* mermaid */ -}}
 {{- if .Scratch.Get "enableMermaid" -}}
+{{- $source := $cdn.mermaidJS | default "lib/mermaid/mermaid.min.js" -}}
+{{- partial "plugin/script.html" (dict "Source" $source "Fingerprint" $fingerprint "Defer" true) -}}
 <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: (window.theme === 'dark' ? 'dark' : 'default') });
+    window.mermaid.initialize({ startOnLoad: true, theme: (window.theme === 'dark' ? 'dark' : 'default') });
 </script>
 {{- end -}}
 
@@ -148,8 +149,8 @@
     {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
     {{- $source := $cdn.mapboxGLJS | default "lib/mapbox-gl/mapbox-gl.min.js" -}}
     {{- dict "Source" $source "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-    {{- dict "Source" "lib/mapbox-gl/mapbox-gl-language.js" "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-    {{- $config = dict "accessToken" $params.mapbox.accessToken "RTLTextPlugin" "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.0/mapbox-gl-rtl-text.js" | dict "mapbox" | merge $config -}}
+    {{- dict "Source" ($cdn.mapboxLanguageJS | default "lib/mapbox-gl-language/mapbox-gl-language.js") "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
+    {{- $config = dict "accessToken" $params.mapbox.accessToken "RTLTextPlugin" (partial "dependency-url.html" (dict "URL" $cdn.mapboxRTLJS "Path" "lib/mapbox-gl-rtl-text/mapbox-gl-rtl-text.js")) | dict "mapbox" | merge $config -}}
 {{- end -}}
 
 {{- /* PlantUML */ -}}
@@ -175,7 +176,6 @@
 {{- end -}}
 
 {{- if .Scratch.Get "enableTabs" -}}
-{{- /*   <script type="module" src="https://cdn.jsdelivr.net/npm/@github/tab-container-element@4.5.0/dist/bundle.js"></script> */ -}}
   {{- $source := $cdn.tabsjs | default "lib/tabs/tabs.min.js" -}}
   {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true "Module" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
 {{- end -}}
@@ -281,12 +281,12 @@
 
 {{/*  Instant page  */}}
 {{- if $params.instantpage.enable -}}
-{{- $js := resources.Get "/lib/instant.page/instantpage.min.js" -}}
+    {{- $url := partial "dependency-url.html" (dict "URL" $cdn.instantPageJS "Path" "lib/instant.page/instantpage.min.js") -}}
     <script type="module">
         (async () => {
             const supportSpeculationRules = HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules");
             if (!supportSpeculationRules) {
-              await import("{{ $js.RelPermalink | safeJS }}");
+              await import({{ $url }});
             }
         })();
     </script>

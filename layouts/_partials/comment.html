@@ -55,7 +55,8 @@
             {{- with $valine.serverURLs -}}
                 {{- $commentConfig = dict "serverURLs" . | dict "valine" | merge $commentConfig -}}
             {{- end -}}
-            {{- $commentConfig = $valine.emoji | default "google.yml" | printf "data/emoji/%v" | resources.Get | transform.Unmarshal | dict "valine" | merge $commentConfig -}}
+            {{- $emoji := $valine.emoji | default "google.yml" -}}
+            {{- $commentConfig = partialCached "valine-emoji.html" (dict "File" $emoji "CDN" $cdn) $emoji | dict "valine" | merge $commentConfig -}}
             {{- $shims := dict "valine" "js/shims/valine.js" -}}
             {{- $options := dict -}}
             {{- $source := $cdn.valineJS | default "lib/valine/Valine.min.js" -}}
@@ -393,11 +394,11 @@
                 {{- dict "Source" $source "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/style.html" -}}
             {{ end }}
             {{ if $artalk.katex }}
-                {{- $source := $cdn.artalkPluginKaTeXJS | default "lib/artalk/artalk-plugin-katex.js" -}}
+                {{- $source := $cdn.artalkPluginKaTeXJS | default "lib/plugin-katex/artalk-plugin-katex.js" -}}
                 {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/commentScript.html" -}}
             {{ end }}
             {{- if $artalk.lightbox -}}
-                {{- $source := $cdn.artalkPluginLightboxJS | default "lib/artalk/artalk-plugin-lightbox.js" -}}
+                {{- $source := $cdn.artalkPluginLightboxJS | default "lib/plugin-lightbox/artalk-plugin-lightbox.js" -}}
                 {{- dict "Source" $source "Fingerprint" $fingerprint "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/commentScript.html" -}}
             {{- end -}}
             {{- $commentConfig = dict "el" "#artalk" "server" $artalk.server "site" $artalk.site | dict "artalk" | merge $commentConfig -}}

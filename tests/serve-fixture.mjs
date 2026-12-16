@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { basename, dirname, extname, join, resolve, sep } from "node:path";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
@@ -18,6 +18,17 @@ process.once("SIGTERM", () => process.exit(0));
 process.once("SIGINT", () => process.exit(0));
 
 cpSync(new URL("./fixtures/site/", import.meta.url), site, { recursive: true });
+if (process.env.DOIT_BROWSER_ASSETS) {
+  // Create writable directories so teardown can remove the read-only Nix files.
+  const lib = process.env.DOIT_BROWSER_ASSETS;
+  for (const file of readdirSync(lib, { recursive: true, withFileTypes: true })) {
+    if (file.isDirectory()) continue;
+    const path = join(file.parentPath, file.name);
+    const target = join(site, "assets/lib", relative(lib, path));
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(path, target);
+  }
+}
 const build = spawnSync(
   "hugo",
   [

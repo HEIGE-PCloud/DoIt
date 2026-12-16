@@ -1,44 +1,57 @@
 {
-  "@artalk/plugin-katex": {
-    "version": "0.1.5",
-    "cdn": {
-      "artalkPluginKaTeXJS": "dist/artalk-plugin-katex.js"
-    }
-  },
-  "@artalk/plugin-lightbox": {
-    "version": "0.1.1",
-    "cdn": {
-      "artalkPluginLightboxJS": "dist/artalk-plugin-lightbox.js"
-    }
-  },
-  "@waline/client": {
-    "version": "2.3.2",
-    "cdn": {
-      "walineJS": "dist/waline.js",
-      "walineCSS": "dist/waline.css"
-    }
-  },
   "aplayer": {
     "version": "1.10.1",
-    "cdn": {
-      "aplayerCSS": "dist/APlayer.min.css",
-      "aplayerJS": "dist/APlayer.min.js"
+    "files": {
+      "APlayer.min.css": {
+        "path": "dist/APlayer.min.css",
+        "cdn": "aplayerCSS",
+        "integrity": "sha256-uqQQGnDcmRKvhKwc5Vm4XT1GQ2oV6t1U0NR2N9tV+BQ="
+      },
+      "APlayer.min.js": {
+        "path": "dist/APlayer.min.js",
+        "cdn": "aplayerJS",
+        "integrity": "sha256-6Y7CJDaltoeNgk+ZftgCD9jLgmGv4xKUo8nQ0HgAwVo="
+      }
     }
   },
   "artalk": {
-    "version": "2.5.5",
-    "cdn": {
-      "artalkJS": "dist/Artalk.js",
-      "artalkCSS": "dist/Artalk.css",
-      "artalkLiteJS": "dist/ArtalkLite.js",
-      "artalkLiteCSS": "dist/ArtalkLite.css"
+    "version": "2.10.1",
+    "files": {
+      "Artalk.css": {
+        "path": "dist/Artalk.css",
+        "cdn": "artalkCSS",
+        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+      },
+      "Artalk.js": {
+        "path": "dist/Artalk.js",
+        "cdn": "artalkJS",
+        "integrity": "sha256-o70NoawKI/LVbetyvIS+G4lAOB3xdlrrUIM0949gNNA="
+      },
+      "ArtalkLite.css": {
+        "path": "dist/ArtalkLite.css",
+        "cdn": "artalkLiteCSS",
+        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+      },
+      "ArtalkLite.js": {
+        "path": "dist/ArtalkLite.js",
+        "cdn": "artalkLiteJS",
+        "integrity": "sha256-H1pgrNHFP0kkmok0nj5effaYBNyaBufmOD6ejCR80Us="
+      }
     }
   },
   "cookieconsent": {
     "version": "3.1.1",
-    "cdn": {
-      "cookieconsentCSS": "build/cookieconsent.min.css",
-      "cookieconsentJS": "build/cookieconsent.min.js"
+    "files": {
+      "cookieconsent.min.css": {
+        "path": "build/cookieconsent.min.css",
+        "cdn": "cookieconsentCSS",
+        "integrity": "sha256-zQ0LblD/Af8vOppw18+2anxsuaz3pWYyVWi+bTvTH8Q="
+      },
+      "cookieconsent.min.js": {
+        "path": "build/cookieconsent.min.js",
+        "cdn": "cookieconsentJS",
+        "integrity": "sha256-5VhCqFam2Cn+yjw61zbBNrbHVJ6SRydPeKopYlngbiQ="
+      }
     }
   },
   "echarts": {
@@ -56,11 +69,2440 @@
     },
     "version": "6.1.0"
   },
+  "emoji-datasource-apple": {
+    "version": "5.0.1",
+    "files": {
+      "1f479.png": {
+        "path": "img/apple/64/1f479.png",
+        "integrity": "sha256-vZkazTX2JcaYgy8J/H5l+s7bhYT6AOOo2JSFBTVtlbE="
+      },
+      "1f47a.png": {
+        "path": "img/apple/64/1f47a.png",
+        "integrity": "sha256-X5onFInZDGiNzEXhU/ydG4JfJzijK06RnX0CdPZ1PWk="
+      },
+      "1f47b.png": {
+        "path": "img/apple/64/1f47b.png",
+        "integrity": "sha256-AM7y4rO2ldUH2h5RE9itfhoSW7CljNhhiKlvlO5Q8mw="
+      },
+      "1f47d.png": {
+        "path": "img/apple/64/1f47d.png",
+        "integrity": "sha256-92lg96PudBcSJPdI3hSSesIt3SOXAG05vcFUjCDpxOE="
+      },
+      "1f47e.png": {
+        "path": "img/apple/64/1f47e.png",
+        "integrity": "sha256-w4rOnaJzdh/0v/xvKYqu7a1/4qh7J8D3/4Ksl6bJTVA="
+      },
+      "1f47f.png": {
+        "path": "img/apple/64/1f47f.png",
+        "integrity": "sha256-f9vHiRCOXPEfsXXdVMKvN5uisGJso96CU1IxHlVUe74="
+      },
+      "1f480.png": {
+        "path": "img/apple/64/1f480.png",
+        "integrity": "sha256-dgLbd+c99S1CuYkW6A1bQGI8YzIUlmS1nuDuNvOcyCU="
+      },
+      "1f48b.png": {
+        "path": "img/apple/64/1f48b.png",
+        "integrity": "sha256-GnHHrX5ckUIQRGQQNfXsgM+VnT+lIfMyWjld6utj6UY="
+      },
+      "1f48c.png": {
+        "path": "img/apple/64/1f48c.png",
+        "integrity": "sha256-DDSre6D4Ti3Ixogg2A/m45b/QbNs0IgsrbLFHJrsUh4="
+      },
+      "1f493.png": {
+        "path": "img/apple/64/1f493.png",
+        "integrity": "sha256-UUnquWClxOo/E1+P9nNwelZ791mcKcDVGf2+o2+UfOY="
+      },
+      "1f494.png": {
+        "path": "img/apple/64/1f494.png",
+        "integrity": "sha256-5uFbvjTBiEQlCj4tBr+qgLdkagkyvvk8PUxmC+5+M8Q="
+      },
+      "1f495.png": {
+        "path": "img/apple/64/1f495.png",
+        "integrity": "sha256-9RYnFsGwRV3K3fdr2IqH/z2NZkXtMo7CVjIGtEp/o+E="
+      },
+      "1f496.png": {
+        "path": "img/apple/64/1f496.png",
+        "integrity": "sha256-Pj8Hr0+conXerKXJitZM2wALIzBWg/VqhrKsU23re2M="
+      },
+      "1f497.png": {
+        "path": "img/apple/64/1f497.png",
+        "integrity": "sha256-qaRvyGJibtSFj3b1uYviUOu1nxiQ8+K0PYp4RRbd8hs="
+      },
+      "1f498.png": {
+        "path": "img/apple/64/1f498.png",
+        "integrity": "sha256-2IPKhiXEgznpZLeNF1vyTaA3C/o4igQ8L6Jz1f69cCs="
+      },
+      "1f499.png": {
+        "path": "img/apple/64/1f499.png",
+        "integrity": "sha256-7qU7oEWMTLY6uNk0MWbpwcKBZz6UeW3dT6VI818yaJ4="
+      },
+      "1f49a.png": {
+        "path": "img/apple/64/1f49a.png",
+        "integrity": "sha256-vl3lC9g7HP96gXx38dte4LE58svDg+1aRbGNUaTt0Rk="
+      },
+      "1f49b.png": {
+        "path": "img/apple/64/1f49b.png",
+        "integrity": "sha256-vzY4eBYQk00MQjMPt+Ab8u0LsUEDTtoFsjOWKAOOAuE="
+      },
+      "1f49c.png": {
+        "path": "img/apple/64/1f49c.png",
+        "integrity": "sha256-VTe++tBVDeh6AlfquhTQtoAWyeGZNgRFZynMzQXeENo="
+      },
+      "1f49d.png": {
+        "path": "img/apple/64/1f49d.png",
+        "integrity": "sha256-tOB0wQyFoQ/ovUaJdq4vojMCNnXa/KT+ZLFlCQ/Ag4M="
+      },
+      "1f49e.png": {
+        "path": "img/apple/64/1f49e.png",
+        "integrity": "sha256-VC8bkNPfWPlPuG6kjQrAVAd7KKMz718hnqr2E2wy3U8="
+      },
+      "1f49f.png": {
+        "path": "img/apple/64/1f49f.png",
+        "integrity": "sha256-9FCCYNKciAUvFhDoAon6gHI6j8fZYOr13mcu0yQxq4s="
+      },
+      "1f4a2.png": {
+        "path": "img/apple/64/1f4a2.png",
+        "integrity": "sha256-m/dehu4A3DWQc5CKJ7RNnZ4ax3/0NY8Tcx9+aRtZlwI="
+      },
+      "1f4a3.png": {
+        "path": "img/apple/64/1f4a3.png",
+        "integrity": "sha256-JtNZPhn76xRT7J7+ru5QgZlJ2J3cIl/9UuCVqvnUQPw="
+      },
+      "1f4a4.png": {
+        "path": "img/apple/64/1f4a4.png",
+        "integrity": "sha256-taA6+tMhI+FTxyHacOb+W/hVymZgJxyqtOEIBV7tKdE="
+      },
+      "1f4a5.png": {
+        "path": "img/apple/64/1f4a5.png",
+        "integrity": "sha256-o1RFid2TYipscr418vie0blw4aeOdAYX7waQa3w0Vvk="
+      },
+      "1f4a6.png": {
+        "path": "img/apple/64/1f4a6.png",
+        "integrity": "sha256-7QCxV+kjDPT97BjySAezGxf8hRB0HBkfGLOa63RsFmU="
+      },
+      "1f4a8.png": {
+        "path": "img/apple/64/1f4a8.png",
+        "integrity": "sha256-iyNjGWoP6N0Vlyos3zFVodo+rdC2Yu32PIgSYmbu++Y="
+      },
+      "1f4a9.png": {
+        "path": "img/apple/64/1f4a9.png",
+        "integrity": "sha256-TprSRfyStokIY7GwynbxFtCQShtyOFfdPvlB7sQyYl4="
+      },
+      "1f4ab.png": {
+        "path": "img/apple/64/1f4ab.png",
+        "integrity": "sha256-9FV28g2PuEckAu0nRm5QXiAyOBuXgLR/+Gk4XVaFOXA="
+      },
+      "1f4ac.png": {
+        "path": "img/apple/64/1f4ac.png",
+        "integrity": "sha256-FTiLOP9CRet8nd2g5HoE8rPNkHQxk88mrlGIFL1qGF4="
+      },
+      "1f4ad.png": {
+        "path": "img/apple/64/1f4ad.png",
+        "integrity": "sha256-5axbFoQGCM/5y/vRe6K9LdwVG8mYZ/oaJuC0MhbKdGA="
+      },
+      "1f4af.png": {
+        "path": "img/apple/64/1f4af.png",
+        "integrity": "sha256-1ep6e1GsCHGjxZaIYc8ANhDb2trYGGstNifwZnEsb/Y="
+      },
+      "1f573-fe0f.png": {
+        "path": "img/apple/64/1f573-fe0f.png",
+        "integrity": "sha256-pmNHmMvrcncILvcqi5HGrrzqdGxOUi+m5xIlXoGWl1A="
+      },
+      "1f5a4.png": {
+        "path": "img/apple/64/1f5a4.png",
+        "integrity": "sha256-k5QNdpqPq01Bg31avbP36/eLKqeuvJVc9IqHdrEgZmQ="
+      },
+      "1f5e8-fe0f.png": {
+        "path": "img/apple/64/1f5e8-fe0f.png",
+        "integrity": "sha256-4vVXeOQTRzqFJSOd0QHJMwsisNJEzoNJpBijePV1BZU="
+      },
+      "1f5ef-fe0f.png": {
+        "path": "img/apple/64/1f5ef-fe0f.png",
+        "integrity": "sha256-IllzSK2dRvZC2FYtHi2Ivh9THP+GlZtkQ9gsxZnlq3g="
+      },
+      "1f600.png": {
+        "path": "img/apple/64/1f600.png",
+        "integrity": "sha256-/qui7NvDqY936yG62VqoIY+57Ye2AnvQ0f8vlZVoHfE="
+      },
+      "1f601.png": {
+        "path": "img/apple/64/1f601.png",
+        "integrity": "sha256-z4f5WeJW5ucpZE5cvFGJaEY7G1Eq5IGpcasAl/RcsN8="
+      },
+      "1f602.png": {
+        "path": "img/apple/64/1f602.png",
+        "integrity": "sha256-kKjuGU4cLtJkGqREd4WPjh9Eheros4GCY1txYCA9s4M="
+      },
+      "1f603.png": {
+        "path": "img/apple/64/1f603.png",
+        "integrity": "sha256-lan1JMzajeJe9IH5dOWgs9f+AFTAYu2lBYZSRWG6Rg0="
+      },
+      "1f604.png": {
+        "path": "img/apple/64/1f604.png",
+        "integrity": "sha256-cZtRk4RII2YmjT6efHW/vqR22WQyNNyEaIdYSPYnLY4="
+      },
+      "1f605.png": {
+        "path": "img/apple/64/1f605.png",
+        "integrity": "sha256-pSLOXpl/nic6bDcTJDnXSnBdhayokTNpBfxbIWvRmks="
+      },
+      "1f606.png": {
+        "path": "img/apple/64/1f606.png",
+        "integrity": "sha256-MdQMuIov6YLfwlY46Dil77zzVVkCaQnfxXwlPKWowzY="
+      },
+      "1f607.png": {
+        "path": "img/apple/64/1f607.png",
+        "integrity": "sha256-9fMDe25HY3uSgS9lhRKvLQkMXhw2p53+z7n3pBoZrQ0="
+      },
+      "1f608.png": {
+        "path": "img/apple/64/1f608.png",
+        "integrity": "sha256-KYYBJ4I+k9ZY/Klg3F28rPHRBOE+n/sTELDPwblDROc="
+      },
+      "1f609.png": {
+        "path": "img/apple/64/1f609.png",
+        "integrity": "sha256-xZl5KbU51mB+yYvEqd/D0cyp7CdRKsBsTVEohfZIm+A="
+      },
+      "1f60a.png": {
+        "path": "img/apple/64/1f60a.png",
+        "integrity": "sha256-spJVt2fqrHpXSiEY812rwPTdNoZ6QJta+CAzXxe8ZVw="
+      },
+      "1f60b.png": {
+        "path": "img/apple/64/1f60b.png",
+        "integrity": "sha256-wHDcrZUMrRubvcuqQgoTKCm1foONRb8KCvSVVONPyL0="
+      },
+      "1f60c.png": {
+        "path": "img/apple/64/1f60c.png",
+        "integrity": "sha256-VdV4lUx6ZRwELg9DKTvfgrFXAOP2V7DxWHUvLbq45Y0="
+      },
+      "1f60d.png": {
+        "path": "img/apple/64/1f60d.png",
+        "integrity": "sha256-jP60dzN5pd3nNE6IE0JxczFXz+DZtsO4WTHftIqCg1U="
+      },
+      "1f60e.png": {
+        "path": "img/apple/64/1f60e.png",
+        "integrity": "sha256-Y3LViKkR3h3ErUGOYP1by5+fYMzWsg8/vsjJJBHO3eE="
+      },
+      "1f60f.png": {
+        "path": "img/apple/64/1f60f.png",
+        "integrity": "sha256-JWWdjpsbQuISW9Wxe3Mr2QRiKdJzL5Tpu4wtpcEkC+E="
+      },
+      "1f610.png": {
+        "path": "img/apple/64/1f610.png",
+        "integrity": "sha256-hac2q90LmURHhDPp8Exj7oIjknoO+IZLAZHN4TXYvrI="
+      },
+      "1f611.png": {
+        "path": "img/apple/64/1f611.png",
+        "integrity": "sha256-VWp/PM9dsk/6n7C+xaVYIUvIv+KatKbO1fuDKS75Zlw="
+      },
+      "1f612.png": {
+        "path": "img/apple/64/1f612.png",
+        "integrity": "sha256-ETQ+E7Wbls4PdWjZXlLQDU8T8UG6JXGUohUbLYRKs+E="
+      },
+      "1f613.png": {
+        "path": "img/apple/64/1f613.png",
+        "integrity": "sha256-IqcQlHkr3KuDhC9zhcyx0qRPAhqONxliRvfSmV3J+Tg="
+      },
+      "1f614.png": {
+        "path": "img/apple/64/1f614.png",
+        "integrity": "sha256-zRk6R0HRacLTr8qUPTiUFJKi6dGHwt8WE8bwgHorXT8="
+      },
+      "1f615.png": {
+        "path": "img/apple/64/1f615.png",
+        "integrity": "sha256-6Gpti6zY/wDzfrGlQO17SrreZvGskazXMgkX5i343KA="
+      },
+      "1f616.png": {
+        "path": "img/apple/64/1f616.png",
+        "integrity": "sha256-05R+k1mOcUk02sxrpqHGGwMv2+TGvEKGTk/XLzKkjKU="
+      },
+      "1f617.png": {
+        "path": "img/apple/64/1f617.png",
+        "integrity": "sha256-zVC3iJsjbk8eiXRDzMF6Ak4Yi/JVSwyq6N+Wv0M6tG4="
+      },
+      "1f618.png": {
+        "path": "img/apple/64/1f618.png",
+        "integrity": "sha256-oFx9xlwmnZIS1GspcIGpiodkju9ESThWd3a7fs7rn68="
+      },
+      "1f619.png": {
+        "path": "img/apple/64/1f619.png",
+        "integrity": "sha256-d6QBkMsoWqHF6SxhoBL1df9iARDVD/hBh7HICDnGg8E="
+      },
+      "1f61a.png": {
+        "path": "img/apple/64/1f61a.png",
+        "integrity": "sha256-OHJtU/9Vlm39BOje3HpVJWh3QKG8ulYNIN8qNwRVgoE="
+      },
+      "1f61b.png": {
+        "path": "img/apple/64/1f61b.png",
+        "integrity": "sha256-VRya3+S9MvSiYnUNGCg7dZw3rLI0gCg1bO3Yik1ktI4="
+      },
+      "1f61c.png": {
+        "path": "img/apple/64/1f61c.png",
+        "integrity": "sha256-TGZ+x6+YtJewgPkqiAIQLMW1SVnOZduOMZF+tXPbRlo="
+      },
+      "1f61d.png": {
+        "path": "img/apple/64/1f61d.png",
+        "integrity": "sha256-OnuQ+T1d6ulpc/0gg8DbHdB1YdbmBy/VJ6Vy5s5kBP8="
+      },
+      "1f61e.png": {
+        "path": "img/apple/64/1f61e.png",
+        "integrity": "sha256-JB2flYgxCHzJ8YFqpGy31OTwFXWzySiKUlpqGXfFG/k="
+      },
+      "1f61f.png": {
+        "path": "img/apple/64/1f61f.png",
+        "integrity": "sha256-f4lzz/PTg35W5dBvqOTORTe9wZyUZC5EeeTnNi7znFg="
+      },
+      "1f620.png": {
+        "path": "img/apple/64/1f620.png",
+        "integrity": "sha256-UNPoj5ZuphLKpLeDnwIbYM29pDQxJE7rP7GUqZ04h/Q="
+      },
+      "1f621.png": {
+        "path": "img/apple/64/1f621.png",
+        "integrity": "sha256-5cUWkj3LqIC+AfjEMqgVIGebhjDKWxv7lQ5EOyC7/e8="
+      },
+      "1f622.png": {
+        "path": "img/apple/64/1f622.png",
+        "integrity": "sha256-QYecAQCN+5VeNgGYJLYOJInDokBlJJNUchYwq2ehGqc="
+      },
+      "1f623.png": {
+        "path": "img/apple/64/1f623.png",
+        "integrity": "sha256-d0xfljitzlHlXdipK64kAajNa1qBGmarpS355hejq0E="
+      },
+      "1f624.png": {
+        "path": "img/apple/64/1f624.png",
+        "integrity": "sha256-QLGcvI4JZce66z2diwZ2j+UsvH5401cFuVVThST3GPA="
+      },
+      "1f625.png": {
+        "path": "img/apple/64/1f625.png",
+        "integrity": "sha256-TyAQu4lpvVILAgUKAapK0i6qUDldrkcF47Tx1F7zhOY="
+      },
+      "1f626.png": {
+        "path": "img/apple/64/1f626.png",
+        "integrity": "sha256-ESJS1v8Np8EWIKqN+fHe+tPGoX2qKkyTBiKcFrwh3PM="
+      },
+      "1f627.png": {
+        "path": "img/apple/64/1f627.png",
+        "integrity": "sha256-RIs3lTdV0QmGFd5mCZBre5XHm+SakgvNNZV/fVVnrCs="
+      },
+      "1f628.png": {
+        "path": "img/apple/64/1f628.png",
+        "integrity": "sha256-gphKIjabmNBciZ3IsNXPPQ27LsubmtKl0eoFvovXN2U="
+      },
+      "1f629.png": {
+        "path": "img/apple/64/1f629.png",
+        "integrity": "sha256-Ov5/Z9tLKc54Q1L+AoAWnhSUsO7XKHXRhuuF0JAl0m8="
+      },
+      "1f62a.png": {
+        "path": "img/apple/64/1f62a.png",
+        "integrity": "sha256-sKgdVyGQ9NuJ47I5HQcNT8M2XRSVEzbmYnrNoJDnX2Q="
+      },
+      "1f62b.png": {
+        "path": "img/apple/64/1f62b.png",
+        "integrity": "sha256-A1frcKYJ8Qaj9LjVptt7CHeBr3o6qm/0wyYisT4N2vI="
+      },
+      "1f62c.png": {
+        "path": "img/apple/64/1f62c.png",
+        "integrity": "sha256-GUGFIwFzHivc4dize6VHQldiUSmpknoWLYXS6VwHHvo="
+      },
+      "1f62d.png": {
+        "path": "img/apple/64/1f62d.png",
+        "integrity": "sha256-UCvVSva69QIsKZm8XZK6zl8tGQ+wPjoShl8Ce+1KvH0="
+      },
+      "1f62e.png": {
+        "path": "img/apple/64/1f62e.png",
+        "integrity": "sha256-V4XZ0oF2SwC3Ib4xjLJz21r7B7wvZpyJlCB4b78jMAo="
+      },
+      "1f62f.png": {
+        "path": "img/apple/64/1f62f.png",
+        "integrity": "sha256-+Jn69S5VB7omdRmytF8u/wgw34TJxyxKTkzTHdzKp7E="
+      },
+      "1f630.png": {
+        "path": "img/apple/64/1f630.png",
+        "integrity": "sha256-oH1BLs02ufskaA7uWTQj5dqFemeDsVhnou77xEJVOLw="
+      },
+      "1f631.png": {
+        "path": "img/apple/64/1f631.png",
+        "integrity": "sha256-9D9wIA8ZzyY/6XycJKM8aTqP1pSzcevN0fuAko+mb3Q="
+      },
+      "1f632.png": {
+        "path": "img/apple/64/1f632.png",
+        "integrity": "sha256-xIz3kzwi43qUIXf2HyUF4Yg6BWu0TwnCg6MkVxOeZtI="
+      },
+      "1f633.png": {
+        "path": "img/apple/64/1f633.png",
+        "integrity": "sha256-sg+E65nvRyj2lm0IabjZM1RHqn5A5uR1EpyBQO0rDPI="
+      },
+      "1f634.png": {
+        "path": "img/apple/64/1f634.png",
+        "integrity": "sha256-k60H7U4dsTNMDOQ9+zNtrt8Pfo464DR9s90SDKZSwH0="
+      },
+      "1f635.png": {
+        "path": "img/apple/64/1f635.png",
+        "integrity": "sha256-+rPDawI+0hjto7gKT0w8ACRh7AohrZh8irZ+cH7j0aA="
+      },
+      "1f636.png": {
+        "path": "img/apple/64/1f636.png",
+        "integrity": "sha256-e7GzyCpP/QN+q/gna4MLJTIwbCj1sdGR6+XfhZDv+mQ="
+      },
+      "1f637.png": {
+        "path": "img/apple/64/1f637.png",
+        "integrity": "sha256-fsCCVm/DJP+XAts8kFZwF4aATfvMkIil3mYuz7DJUvk="
+      },
+      "1f638.png": {
+        "path": "img/apple/64/1f638.png",
+        "integrity": "sha256-Q9c3xdCmL8IIDvcfykqIsH1qHB+RRCfxOWtCoToS0w8="
+      },
+      "1f639.png": {
+        "path": "img/apple/64/1f639.png",
+        "integrity": "sha256-rQ0LdOVEtzQTA6piChP+5rnrQ6H50lr5MrYNKIrBs1M="
+      },
+      "1f63a.png": {
+        "path": "img/apple/64/1f63a.png",
+        "integrity": "sha256-ebWcaiQiuvKDnN8pIwqxgxgUF6e6uJmbjo6+RuCXm1U="
+      },
+      "1f63b.png": {
+        "path": "img/apple/64/1f63b.png",
+        "integrity": "sha256-f77K+LdjQ9moqj8S4AWBb/dznWvG0o8U29pK3HeGu8M="
+      },
+      "1f63c.png": {
+        "path": "img/apple/64/1f63c.png",
+        "integrity": "sha256-5yBqbDImk99MBFGnTh4pNpSJEGT5pMD0nYJ/zVlRfhk="
+      },
+      "1f63d.png": {
+        "path": "img/apple/64/1f63d.png",
+        "integrity": "sha256-v5WMmQ/W4EvnpjVHErBzO8i6pq6v/sA6X2kIDQ8Y34E="
+      },
+      "1f63e.png": {
+        "path": "img/apple/64/1f63e.png",
+        "integrity": "sha256-vbpJruJ1VOLc/WRHuVs4c37g5EhvXDPbrPVJ7jclyh4="
+      },
+      "1f63f.png": {
+        "path": "img/apple/64/1f63f.png",
+        "integrity": "sha256-ISpBN6cO90hTr5W1v7JV4bLkDobTzotutaiDlhV8Dng="
+      },
+      "1f640.png": {
+        "path": "img/apple/64/1f640.png",
+        "integrity": "sha256-zhGs2fjZ7GtXOsZJvXakm8V33PT2Y4h6HzptegPyXgE="
+      },
+      "1f641.png": {
+        "path": "img/apple/64/1f641.png",
+        "integrity": "sha256-cQTttyNGBxlT2iZ3ibnJG+TtsQQtdjsFIOUVD2kIhSc="
+      },
+      "1f642.png": {
+        "path": "img/apple/64/1f642.png",
+        "integrity": "sha256-kA8hVz8bul9OlHZjrH9IpojM03bXAOmnGrhmaO8jNgo="
+      },
+      "1f643.png": {
+        "path": "img/apple/64/1f643.png",
+        "integrity": "sha256-oArmnEdQ9tNtF8h2nhaCZBnnFFIBBA0zIA23y2N9+58="
+      },
+      "1f644.png": {
+        "path": "img/apple/64/1f644.png",
+        "integrity": "sha256-HoLB6J+DPln+aehl0tUimOQFlQZfHOumoYv+ol/tdY8="
+      },
+      "1f648.png": {
+        "path": "img/apple/64/1f648.png",
+        "integrity": "sha256-UcdYBkBTiurPX8385WpB6fiBsYqpXDMDFIlkBu6g258="
+      },
+      "1f649.png": {
+        "path": "img/apple/64/1f649.png",
+        "integrity": "sha256-RJgldLPuiF+9DvMsszsdSFtMiHVHDFiTA2fdODgL03A="
+      },
+      "1f64a.png": {
+        "path": "img/apple/64/1f64a.png",
+        "integrity": "sha256-xKC7xqtOYghrfZ4R+bDvEJUCuNMUJQdlmqaZNujX240="
+      },
+      "1f90d.png": {
+        "path": "img/apple/64/1f90d.png",
+        "integrity": "sha256-3279KYtnM5EuJaD4jopbQYZUHIRnv8ypXjF9Fx9VRGg="
+      },
+      "1f90e.png": {
+        "path": "img/apple/64/1f90e.png",
+        "integrity": "sha256-UhXLFDXX9cpiN5clfNnVwYEszBBZXI7Z1qrXL8DahbU="
+      },
+      "1f910.png": {
+        "path": "img/apple/64/1f910.png",
+        "integrity": "sha256-5+QYJGcO7ftx/ot9VEVqr3XcqbJ11rPMcO4XNw/ytrc="
+      },
+      "1f911.png": {
+        "path": "img/apple/64/1f911.png",
+        "integrity": "sha256-Q773tpUCGHz2MrCbe4abB2QZyRS365uMBWF90afDiTU="
+      },
+      "1f912.png": {
+        "path": "img/apple/64/1f912.png",
+        "integrity": "sha256-PesdUpKkSCUlkHnKiW74lViWPxZLx/UBC9VWNziKtKw="
+      },
+      "1f913.png": {
+        "path": "img/apple/64/1f913.png",
+        "integrity": "sha256-ectFiYDnbe+2XVITcQ/OUl8FDX0EPj23qB05aUGJmsE="
+      },
+      "1f914.png": {
+        "path": "img/apple/64/1f914.png",
+        "integrity": "sha256-Wu/nhshxRkiJuzgRoWHUPBFxs1xmSVUFsT+ki4LjG5E="
+      },
+      "1f915.png": {
+        "path": "img/apple/64/1f915.png",
+        "integrity": "sha256-kiTnXJ2mL8u6NFtnjX6rJ7OybC3Xg8NNeC+Bc0O2lqc="
+      },
+      "1f916.png": {
+        "path": "img/apple/64/1f916.png",
+        "integrity": "sha256-FEhML3ZA0oe2DcmmlJKcxZaM64ISheeJyQsJ2d+42DI="
+      },
+      "1f917.png": {
+        "path": "img/apple/64/1f917.png",
+        "integrity": "sha256-SmpyBRJE83JjmXkefgKWizS4H4xUpeJOtGfwNOqzqPw="
+      },
+      "1f920.png": {
+        "path": "img/apple/64/1f920.png",
+        "integrity": "sha256-GGCtSp9zFzLv4LQsUu+5SQq8wg87Zuai57sfGMEWaJo="
+      },
+      "1f921.png": {
+        "path": "img/apple/64/1f921.png",
+        "integrity": "sha256-eacZD5bQYpO4Q+11/blL/Jslx3RIutj0ui3iVVB2/3g="
+      },
+      "1f922.png": {
+        "path": "img/apple/64/1f922.png",
+        "integrity": "sha256-/4UCfpqE4HhGQ3HbZGU1HrN1Xyqs9oIlS3mz97fNUW8="
+      },
+      "1f923.png": {
+        "path": "img/apple/64/1f923.png",
+        "integrity": "sha256-OnGGbhTnndJCmmLckhS8PaffJH/WqkdJwY98gLwh/cA="
+      },
+      "1f924.png": {
+        "path": "img/apple/64/1f924.png",
+        "integrity": "sha256-3Yx6OHTkDrN/3JAne6sdp73TIr75xrbw6mu/BZCH0CY="
+      },
+      "1f925.png": {
+        "path": "img/apple/64/1f925.png",
+        "integrity": "sha256-xo9k66sIb75MtXLOesC4wRZyt8jXSX9yc49jPVF2/go="
+      },
+      "1f927.png": {
+        "path": "img/apple/64/1f927.png",
+        "integrity": "sha256-6K2MYOFqHdN4tykNFsbglZ2WCBUL4uEiYqe68wE95oo="
+      },
+      "1f928.png": {
+        "path": "img/apple/64/1f928.png",
+        "integrity": "sha256-EqYtWTzyHO+SDSb+JJJZR/3PNMBBsexFUyDxUDBN7j4="
+      },
+      "1f929.png": {
+        "path": "img/apple/64/1f929.png",
+        "integrity": "sha256-VE/uFyV6pAonWHxK+P4eyks6maXE7ZYvq0YIfEtxgko="
+      },
+      "1f92a.png": {
+        "path": "img/apple/64/1f92a.png",
+        "integrity": "sha256-WIvxttPv80BHZMMcwjKfT11YYYAXScUFCkJ00WpM5Ts="
+      },
+      "1f92b.png": {
+        "path": "img/apple/64/1f92b.png",
+        "integrity": "sha256-+fBvDQU8whH/5Q6eiqq0TzsiIO2CAXts1QUHZ4DKKuU="
+      },
+      "1f92c.png": {
+        "path": "img/apple/64/1f92c.png",
+        "integrity": "sha256-h/8obLSqkSm4KGttCflJAyZv4z3F7hcAzUzJG6MwG3k="
+      },
+      "1f92d.png": {
+        "path": "img/apple/64/1f92d.png",
+        "integrity": "sha256-1sF5AC2TRDVF7qc/gCIdIeTxDD90DKyKb4DE8A7SYOE="
+      },
+      "1f92e.png": {
+        "path": "img/apple/64/1f92e.png",
+        "integrity": "sha256-4ilHcLC2s0ivytiyuzr5SYADh7j1kCmvEFzRtX5dHSk="
+      },
+      "1f92f.png": {
+        "path": "img/apple/64/1f92f.png",
+        "integrity": "sha256-al7lvA8LgiVp09evKUYFBZxQIG3qrYhMq21yuJ2yb00="
+      },
+      "1f970.png": {
+        "path": "img/apple/64/1f970.png",
+        "integrity": "sha256-bBZS97NY2K86wKUhCC8NIjTbpClLNGo22y9z5IMU36w="
+      },
+      "1f971.png": {
+        "path": "img/apple/64/1f971.png",
+        "integrity": "sha256-xxBmhuznsiW0C5Buu+Gd33PgwSpuJplEdw5Xpj2rMH8="
+      },
+      "1f973.png": {
+        "path": "img/apple/64/1f973.png",
+        "integrity": "sha256-ZFgpb8UGMTGCaBsnYPGKGgeavgTqtEuR4Hs1cTWqXbg="
+      },
+      "1f974.png": {
+        "path": "img/apple/64/1f974.png",
+        "integrity": "sha256-kGCJ0o9H1gUc3h19wdN8/atf5ZsNZ9dOKsvRjUg9p+Q="
+      },
+      "1f975.png": {
+        "path": "img/apple/64/1f975.png",
+        "integrity": "sha256-oHsXucFqb1r/CvRU2N/CDvzj/YMCLNp95/wAJKZq7ZA="
+      },
+      "1f976.png": {
+        "path": "img/apple/64/1f976.png",
+        "integrity": "sha256-pdLMccLWvcGwqUu0xUO7P4WkJMT/obj7E3c60LuUTQ4="
+      },
+      "1f97a.png": {
+        "path": "img/apple/64/1f97a.png",
+        "integrity": "sha256-MsDX3zYJr3P51gRAbUQuMkGMyYt4JuC5pDliNTUA3aw="
+      },
+      "1f9d0.png": {
+        "path": "img/apple/64/1f9d0.png",
+        "integrity": "sha256-W645bKPBDXl9YuvkljVUU8cL9FzJVq+fM7D58w0YrTs="
+      },
+      "1f9e1.png": {
+        "path": "img/apple/64/1f9e1.png",
+        "integrity": "sha256-RisGn/tPqU7jHxBqu+xuK9BDJ5o0fnShpmqe42sn2+k="
+      },
+      "2620-fe0f.png": {
+        "path": "img/apple/64/2620-fe0f.png",
+        "integrity": "sha256-k3tyF5pn9fFVln20rwlrCpUTO6iZdrQcio0krFRgdpA="
+      },
+      "2639-fe0f.png": {
+        "path": "img/apple/64/2639-fe0f.png",
+        "integrity": "sha256-FUEscjYAxwLMvHCBefUhvjrT6Xp6aR62XQa6UOt45Kw="
+      },
+      "263a-fe0f.png": {
+        "path": "img/apple/64/263a-fe0f.png",
+        "integrity": "sha256-UfWYr6eAyeNKXf47za+oatKQh4jrC+0nyfot/DXVctE="
+      },
+      "2763-fe0f.png": {
+        "path": "img/apple/64/2763-fe0f.png",
+        "integrity": "sha256-/VgM7Ybyll5s4hfAwG5RkJxEiwTCPmP+LkYKyHkI8Fc="
+      },
+      "2764-fe0f.png": {
+        "path": "img/apple/64/2764-fe0f.png",
+        "integrity": "sha256-IEKOy4E9B/S6/YKtUOHxjzyLMLpaQVafg2ecbyuStoo="
+      }
+    },
+    "cdnPrefix": "img/apple/64/"
+  },
+  "emoji-datasource-facebook": {
+    "version": "5.0.1",
+    "files": {
+      "1f479.png": {
+        "path": "img/facebook/64/1f479.png",
+        "integrity": "sha256-9nfXrdHHhsn41qU7+6oF5SHtc2E2JZsIcB9CyqFS9Ds="
+      },
+      "1f47a.png": {
+        "path": "img/facebook/64/1f47a.png",
+        "integrity": "sha256-PLhzrrugeFv+mvY3HHdMBzT2psmcgzt1EubaObJNEEE="
+      },
+      "1f47b.png": {
+        "path": "img/facebook/64/1f47b.png",
+        "integrity": "sha256-lLAxA7ViVp33sA+Vff6jGCgbcwi1hHNhoeW9ETbm2vE="
+      },
+      "1f47d.png": {
+        "path": "img/facebook/64/1f47d.png",
+        "integrity": "sha256-gG7JecpKy8uM8bKCz+exum5jZsGxTkjMIKcT+XB+R9Y="
+      },
+      "1f47e.png": {
+        "path": "img/facebook/64/1f47e.png",
+        "integrity": "sha256-PLq6baiOI4R5hWLO5xiNbjI1pcZehGLSiraDGtdBVnM="
+      },
+      "1f47f.png": {
+        "path": "img/facebook/64/1f47f.png",
+        "integrity": "sha256-Byy1Wz1lLjKEFAyaYznjkl9+8rewHrpY3GBhj0UeDSI="
+      },
+      "1f480.png": {
+        "path": "img/facebook/64/1f480.png",
+        "integrity": "sha256-zY8jl1ZE+mVltKor1Ny7F9rpCRuXL97oNuf95F0K9MA="
+      },
+      "1f48b.png": {
+        "path": "img/facebook/64/1f48b.png",
+        "integrity": "sha256-bX94K8nVNwt5phNdMWdnzgynKwGxS2VP96pCkCrmDUs="
+      },
+      "1f48c.png": {
+        "path": "img/facebook/64/1f48c.png",
+        "integrity": "sha256-Bodcciu0i8ynGgWB8g9fxmSpFcbGDqL/YVp9IbcUoZs="
+      },
+      "1f493.png": {
+        "path": "img/facebook/64/1f493.png",
+        "integrity": "sha256-5CLjEAkdcgXi5IRpNZ+IgxTNzSh7s/jrAY5Ks9ylrQc="
+      },
+      "1f494.png": {
+        "path": "img/facebook/64/1f494.png",
+        "integrity": "sha256-DjBXAIXxQ/kAa8iEmP6cWsG05zt0TKxu1BaGi0pDoUs="
+      },
+      "1f495.png": {
+        "path": "img/facebook/64/1f495.png",
+        "integrity": "sha256-qy5Kx5T8ANBCqTwFygp4N1xdEFA4sUHT/4R9IepVjVU="
+      },
+      "1f496.png": {
+        "path": "img/facebook/64/1f496.png",
+        "integrity": "sha256-JVZt1Fw9CMuioPAnkDtONwJtNdzBrwhebJEzVBugzoY="
+      },
+      "1f497.png": {
+        "path": "img/facebook/64/1f497.png",
+        "integrity": "sha256-tUDz/VqfHQYOFxi0dLes72odkRZiMLBaV3z0fAyvS4U="
+      },
+      "1f498.png": {
+        "path": "img/facebook/64/1f498.png",
+        "integrity": "sha256-W8T47Gg5xW8BZbbROSjzyfaA3cKmIK0HJy2r4LVZ62Y="
+      },
+      "1f499.png": {
+        "path": "img/facebook/64/1f499.png",
+        "integrity": "sha256-TY5oJJrWx+QHTwr4MrsKON6JmQRnGadDn1/yhV69wpU="
+      },
+      "1f49a.png": {
+        "path": "img/facebook/64/1f49a.png",
+        "integrity": "sha256-1r0T4DtdRN1UGuw02ox8cKgc0pMAYwOtWg7Ijd41340="
+      },
+      "1f49b.png": {
+        "path": "img/facebook/64/1f49b.png",
+        "integrity": "sha256-2ydeT3k+yagZagx4RWMsWrCQSSppNm4jdjusbldYpic="
+      },
+      "1f49c.png": {
+        "path": "img/facebook/64/1f49c.png",
+        "integrity": "sha256-yI/bdUwNKgLIbLlT6gAXdUWhWtD4UDoD4uu/3kBApf0="
+      },
+      "1f49d.png": {
+        "path": "img/facebook/64/1f49d.png",
+        "integrity": "sha256-GmbHZY5/ddQMgRyrFQWG8V290UTGlk+EUwIUzHF90IE="
+      },
+      "1f49e.png": {
+        "path": "img/facebook/64/1f49e.png",
+        "integrity": "sha256-Xa+dBm4tfaCv+Rv/Ikaz+SMXjwbJdamoO0sBdlDMFUk="
+      },
+      "1f49f.png": {
+        "path": "img/facebook/64/1f49f.png",
+        "integrity": "sha256-nmneShK/I/ug2OG3yTMI6Wot/XIsTee2/t1EWimsaPc="
+      },
+      "1f4a2.png": {
+        "path": "img/facebook/64/1f4a2.png",
+        "integrity": "sha256-DaVQomA78aA3JA95RXz+REgVPQxjjax8hI5t1Ak20ZU="
+      },
+      "1f4a3.png": {
+        "path": "img/facebook/64/1f4a3.png",
+        "integrity": "sha256-9hEdy/5x0EShtPlQXNEyS0Hi/xGhP2ptSbBuLgRfziE="
+      },
+      "1f4a4.png": {
+        "path": "img/facebook/64/1f4a4.png",
+        "integrity": "sha256-OSJGSWEArgxSQp63cXjFIaHCF/6FaivBrnFNN+764s8="
+      },
+      "1f4a5.png": {
+        "path": "img/facebook/64/1f4a5.png",
+        "integrity": "sha256-1hJrBTBmW0Tsk8VQZbkJzV49271RNZ2cJMWRWSVrk2o="
+      },
+      "1f4a6.png": {
+        "path": "img/facebook/64/1f4a6.png",
+        "integrity": "sha256-aIhqHyjMqyQd0fDFCejXGqnwMCfUdBkBG8ccDFnltxs="
+      },
+      "1f4a8.png": {
+        "path": "img/facebook/64/1f4a8.png",
+        "integrity": "sha256-mwhtLO4nvrjm3zIYpaXyKjXEzTedYwXy6yoSgdNnr8s="
+      },
+      "1f4a9.png": {
+        "path": "img/facebook/64/1f4a9.png",
+        "integrity": "sha256-1TSeKYVCXtEkOXPno5apsHsP261aitmx3hgPO4Gw4ZA="
+      },
+      "1f4ab.png": {
+        "path": "img/facebook/64/1f4ab.png",
+        "integrity": "sha256-r657VSzLw1KJ/LScwrXxUPtMPEkRjX249F57Ct00Wvw="
+      },
+      "1f4ac.png": {
+        "path": "img/facebook/64/1f4ac.png",
+        "integrity": "sha256-LtYWFggpN3PGe3Cq37ez8OaXhXtnBU6ThrUMqe9Dw1c="
+      },
+      "1f4ad.png": {
+        "path": "img/facebook/64/1f4ad.png",
+        "integrity": "sha256-18+tlB8E1jjqRUNut1g5IeYQBjMPdWz7C6KT2KaIfbo="
+      },
+      "1f4af.png": {
+        "path": "img/facebook/64/1f4af.png",
+        "integrity": "sha256-44f/UvrIuIio8Y9TfMLoHWrcB8+nH+5pDaSF8lC71ks="
+      },
+      "1f573-fe0f.png": {
+        "path": "img/facebook/64/1f573-fe0f.png",
+        "integrity": "sha256-7m0JnNCUEPE/2E4TBj0GOvYalzWp5Valz/D5eRljbfw="
+      },
+      "1f5a4.png": {
+        "path": "img/facebook/64/1f5a4.png",
+        "integrity": "sha256-MHtap06yYa4TD1AINm0lFTSr304/NeajWAfP5l6+t7I="
+      },
+      "1f5e8-fe0f.png": {
+        "path": "img/facebook/64/1f5e8-fe0f.png",
+        "integrity": "sha256-Bdmr2ieJrPVP8Ge3RGJ9YzccSeCAw1tldSmfdCkjs4U="
+      },
+      "1f5ef-fe0f.png": {
+        "path": "img/facebook/64/1f5ef-fe0f.png",
+        "integrity": "sha256-vj328gB38+Qu9S/JkdIAyB19sRDOzJo7kmSf+HULupA="
+      },
+      "1f600.png": {
+        "path": "img/facebook/64/1f600.png",
+        "integrity": "sha256-jIrSbmYDUt7tVO1jsohaSgoZniZ3O0tnrZgOQIeB2I4="
+      },
+      "1f601.png": {
+        "path": "img/facebook/64/1f601.png",
+        "integrity": "sha256-pj0eMQ75PwAtemGZPbFcjL2BRYHelVL/Ij0G5RKezVE="
+      },
+      "1f602.png": {
+        "path": "img/facebook/64/1f602.png",
+        "integrity": "sha256-ewBLRrrCUFfbjl9EImrA5ntpCtVWlQMVG8RwTDF2hQA="
+      },
+      "1f603.png": {
+        "path": "img/facebook/64/1f603.png",
+        "integrity": "sha256-sOeSMhtR6CZo+i9rxib8zu+XXFqFeXX90WL5+cjPXWg="
+      },
+      "1f604.png": {
+        "path": "img/facebook/64/1f604.png",
+        "integrity": "sha256-ryTCnD24zzbTqVSu1bopUD/NRC+v50DWVxYTCsGGVK4="
+      },
+      "1f605.png": {
+        "path": "img/facebook/64/1f605.png",
+        "integrity": "sha256-RCIfhejJWph3D6n4+BpMr1/8asNQFjniHU88Mx1QhF8="
+      },
+      "1f606.png": {
+        "path": "img/facebook/64/1f606.png",
+        "integrity": "sha256-QPlMk0mlZ2y67VQUzEsDsspxP0+zAZcQIEoJcxKaKIc="
+      },
+      "1f607.png": {
+        "path": "img/facebook/64/1f607.png",
+        "integrity": "sha256-HAl70fYuPeRSv/1/jYY+1OOpsMKNIJHaJX5aTgy6D0Y="
+      },
+      "1f608.png": {
+        "path": "img/facebook/64/1f608.png",
+        "integrity": "sha256-dT5Jh+vWMDnv3n8ndaR95MxQviY3IvOAgMCXlfG8CjU="
+      },
+      "1f609.png": {
+        "path": "img/facebook/64/1f609.png",
+        "integrity": "sha256-sU2xYpfuDFh2dm2lyal4z2tQpoaAwbGTzFm3I+5RjtE="
+      },
+      "1f60a.png": {
+        "path": "img/facebook/64/1f60a.png",
+        "integrity": "sha256-nybvCK/Hw/gOuL5b0GhlLnJEMehUw00nppzil86lxMY="
+      },
+      "1f60b.png": {
+        "path": "img/facebook/64/1f60b.png",
+        "integrity": "sha256-fd17eR2bLInQCI9/CxdTrFWCU16wdWvLb/ap9NWEP2A="
+      },
+      "1f60c.png": {
+        "path": "img/facebook/64/1f60c.png",
+        "integrity": "sha256-TppvcLktiZ6Vy16P84Ppeu6wzBdy155VlmMx0E0cCZA="
+      },
+      "1f60d.png": {
+        "path": "img/facebook/64/1f60d.png",
+        "integrity": "sha256-UzD2wwpI3otluewIZk8bK/jWQSKLvjMg/uuk/EJvQ7Q="
+      },
+      "1f60e.png": {
+        "path": "img/facebook/64/1f60e.png",
+        "integrity": "sha256-Bsy1jTgRMSHa0XOiUPQPgFv8IrZfeiB2DHr2hMVSuZ8="
+      },
+      "1f60f.png": {
+        "path": "img/facebook/64/1f60f.png",
+        "integrity": "sha256-UJJg+AoXi0gw3XL5vxuGWUafR9ElG/a0b+kQjFncB3o="
+      },
+      "1f610.png": {
+        "path": "img/facebook/64/1f610.png",
+        "integrity": "sha256-GGp73fSOq4NrLPYRZKfMRkbFQQCgl1vXFKnSpdFSP1Q="
+      },
+      "1f611.png": {
+        "path": "img/facebook/64/1f611.png",
+        "integrity": "sha256-RncoI1ikbuUyJs1BxH1JYCqai3EW13hEw+A8O3bYR5c="
+      },
+      "1f612.png": {
+        "path": "img/facebook/64/1f612.png",
+        "integrity": "sha256-06+G3BYH8WhO8X+UFdt3cuiNVBHVl90RF0qjON4ir5c="
+      },
+      "1f613.png": {
+        "path": "img/facebook/64/1f613.png",
+        "integrity": "sha256-rK0d4gJlLWbqNPXRRJlORjEx/PtuD7WT1mzncWxys7k="
+      },
+      "1f614.png": {
+        "path": "img/facebook/64/1f614.png",
+        "integrity": "sha256-BGtzkhG6HzPM35JtljyRLIwGrloXg5MGPgua9mTOspU="
+      },
+      "1f615.png": {
+        "path": "img/facebook/64/1f615.png",
+        "integrity": "sha256-aY+YifQKGRXAdQcGAkNfdAjkFvBZOyqgJq0ZeSw14Og="
+      },
+      "1f616.png": {
+        "path": "img/facebook/64/1f616.png",
+        "integrity": "sha256-SQDrEyPF5u7tE0uzHvRJ8rMrOgP0g4mv/6zanfhfn64="
+      },
+      "1f617.png": {
+        "path": "img/facebook/64/1f617.png",
+        "integrity": "sha256-qSUKYXLVOYyI7i5JkYD604VroXOrpTy6lEDYV+qp/RY="
+      },
+      "1f618.png": {
+        "path": "img/facebook/64/1f618.png",
+        "integrity": "sha256-SJJoqOx9iomc6Xnm9rwkNsLzraB+8QWC8W0Yf27teRQ="
+      },
+      "1f619.png": {
+        "path": "img/facebook/64/1f619.png",
+        "integrity": "sha256-ShIpur+6xNoTBa5tVkSI8kVxBzCdEzE3PdwQAtoA24M="
+      },
+      "1f61a.png": {
+        "path": "img/facebook/64/1f61a.png",
+        "integrity": "sha256-sH98rnB6NDbr+YzDg4BZU5Gg7fIdPTrDjy26HlyL4oE="
+      },
+      "1f61b.png": {
+        "path": "img/facebook/64/1f61b.png",
+        "integrity": "sha256-yHstxH83/ff6PDSUQRmB27sNwSz5c19y10SH9r1E/Bo="
+      },
+      "1f61c.png": {
+        "path": "img/facebook/64/1f61c.png",
+        "integrity": "sha256-QY5KPkFoizzVCK5TRemHDoNkRAW6cXycbX9dT8B1g4U="
+      },
+      "1f61d.png": {
+        "path": "img/facebook/64/1f61d.png",
+        "integrity": "sha256-3/dCtbzQWT/SYpOP8AZYi//3zgxdLbIEFEdMly0AS+Q="
+      },
+      "1f61e.png": {
+        "path": "img/facebook/64/1f61e.png",
+        "integrity": "sha256-xo073wdP7pAT0M7+Rw4a7Jzda8eY510ace5T7FpDiKI="
+      },
+      "1f61f.png": {
+        "path": "img/facebook/64/1f61f.png",
+        "integrity": "sha256-80JEkhKXxviagooeFKuEdWMsFQwPDNjlznrN4iJ5a4s="
+      },
+      "1f620.png": {
+        "path": "img/facebook/64/1f620.png",
+        "integrity": "sha256-Hxgflxionkyv9/h922LwpyL+wpdgT9QpYCwUA+vfE5I="
+      },
+      "1f621.png": {
+        "path": "img/facebook/64/1f621.png",
+        "integrity": "sha256-wMz9TNGbmlrlPLOujM1CoqJvUe1kW0aTPDgvYuAec2Y="
+      },
+      "1f622.png": {
+        "path": "img/facebook/64/1f622.png",
+        "integrity": "sha256-13EI4FNnz2tBUvfb1mOi9YoG4rxvL72vB9ZMpDiKkW8="
+      },
+      "1f623.png": {
+        "path": "img/facebook/64/1f623.png",
+        "integrity": "sha256-mz7Q+LRLeOoJKyAN0RCWfsMHhhypWDCpKnsgqt4VWI8="
+      },
+      "1f624.png": {
+        "path": "img/facebook/64/1f624.png",
+        "integrity": "sha256-vHMIMC0ZMha6a0kMMZgzaaUCHhbGzIHkIsE9Zju3bOQ="
+      },
+      "1f625.png": {
+        "path": "img/facebook/64/1f625.png",
+        "integrity": "sha256-RELPNSmHgFhwAZikilb5Jug/dfpaNJrqYwrQ2k/3KHA="
+      },
+      "1f626.png": {
+        "path": "img/facebook/64/1f626.png",
+        "integrity": "sha256-EKNmj5qO8dx8uYA4mfQTfT2RaRlrtKdfWlR/2do1U2w="
+      },
+      "1f627.png": {
+        "path": "img/facebook/64/1f627.png",
+        "integrity": "sha256-PvILQZUkUjmfxgd00+7RJ5n+zQVaJxYMDEEvjphxlbQ="
+      },
+      "1f628.png": {
+        "path": "img/facebook/64/1f628.png",
+        "integrity": "sha256-AB46ORtrleb94OH8SnnotgyeeZOx9DRniWxSCYoakXU="
+      },
+      "1f629.png": {
+        "path": "img/facebook/64/1f629.png",
+        "integrity": "sha256-YHCLF81+NUV7hDmWGZTpYaIbvrPG+tmiEGopEbku8Ng="
+      },
+      "1f62a.png": {
+        "path": "img/facebook/64/1f62a.png",
+        "integrity": "sha256-7NzG1Me+MmC/RVlUEnCs90hSSIU54U43Z6HG+grZ6sM="
+      },
+      "1f62b.png": {
+        "path": "img/facebook/64/1f62b.png",
+        "integrity": "sha256-0ouNFSNcml6M2YG+0EbN8ZV+dauB+UyooNYce7+ZdKg="
+      },
+      "1f62c.png": {
+        "path": "img/facebook/64/1f62c.png",
+        "integrity": "sha256-vbyL7iBySdiiZPgd1S0sO2KeX/qROIex91tocHQLXyQ="
+      },
+      "1f62d.png": {
+        "path": "img/facebook/64/1f62d.png",
+        "integrity": "sha256-GJ3ZjALt1QlsQ0/fSUsTLYAYgNVQnAFKCycfWqLcl70="
+      },
+      "1f62e.png": {
+        "path": "img/facebook/64/1f62e.png",
+        "integrity": "sha256-HREVFAGUZyIQ7+rro0MZIkc4QeIEE2806ZOwLAuvNaA="
+      },
+      "1f62f.png": {
+        "path": "img/facebook/64/1f62f.png",
+        "integrity": "sha256-8XwA7honNlryLSVAfNjBtVJN6iU5FHzwvanrdAE+6xY="
+      },
+      "1f630.png": {
+        "path": "img/facebook/64/1f630.png",
+        "integrity": "sha256-7rkAwUrNZa1sjPEthQOASrS2D0j4kyR5TT5bRZeVvk4="
+      },
+      "1f631.png": {
+        "path": "img/facebook/64/1f631.png",
+        "integrity": "sha256-37M2YjPw64mH/tlFfGGe68AILw3ACAfKDHdDtc8ffMw="
+      },
+      "1f632.png": {
+        "path": "img/facebook/64/1f632.png",
+        "integrity": "sha256-O1UHa2NdkTjur+0TI4Y193blKA//tBI+dG6GjbHY4YI="
+      },
+      "1f633.png": {
+        "path": "img/facebook/64/1f633.png",
+        "integrity": "sha256-GVT5gSBJJ7R8oEZHCG+ymB1p7ldNSOgGL7owHBwbFgY="
+      },
+      "1f634.png": {
+        "path": "img/facebook/64/1f634.png",
+        "integrity": "sha256-V6mZZa8WVhURB4eoQR1yq16wzISFD+umeNOC3sPRqCw="
+      },
+      "1f635.png": {
+        "path": "img/facebook/64/1f635.png",
+        "integrity": "sha256-fqgJPvNre2iqEVbDQl8tzQeNrgNh+M+f7kznIUluHG8="
+      },
+      "1f636.png": {
+        "path": "img/facebook/64/1f636.png",
+        "integrity": "sha256-APSSxT03smsZzDfFtviG0yRW9eBQrtHJltnQD+jYHD4="
+      },
+      "1f637.png": {
+        "path": "img/facebook/64/1f637.png",
+        "integrity": "sha256-c1NbzQN6awFSSrS+OaXll76JWPLwuWX4yd0tSuJOzlU="
+      },
+      "1f638.png": {
+        "path": "img/facebook/64/1f638.png",
+        "integrity": "sha256-xjxigDCaCKSq7ty9t/fZu2mFasR5bNvNPdikTwBSJxw="
+      },
+      "1f639.png": {
+        "path": "img/facebook/64/1f639.png",
+        "integrity": "sha256-mdHcuxZi+dGx8IztmYMyKCTSSXRMddWIjjMk8N+01IY="
+      },
+      "1f63a.png": {
+        "path": "img/facebook/64/1f63a.png",
+        "integrity": "sha256-BjB7CMSLz83yY48ofxokZ2YcdU1Ja519o2chHFWGyNQ="
+      },
+      "1f63b.png": {
+        "path": "img/facebook/64/1f63b.png",
+        "integrity": "sha256-JpuJvLi2JDdMEW9+varDThe+JlMLnk2KzlM4cq9blA8="
+      },
+      "1f63c.png": {
+        "path": "img/facebook/64/1f63c.png",
+        "integrity": "sha256-A9tYrGG0p6/PP3OzL4VZ+EVg9snjeFqjUxphQrqOLDE="
+      },
+      "1f63d.png": {
+        "path": "img/facebook/64/1f63d.png",
+        "integrity": "sha256-5ZUzLDcrTd4/9K2RQNrcpjCAlpJrSZR+bo5Q5gXQxSQ="
+      },
+      "1f63e.png": {
+        "path": "img/facebook/64/1f63e.png",
+        "integrity": "sha256-n/MiUtVsRAQNbPLhh9u2tJYk+DHNQYGM0ku3o1kIPP0="
+      },
+      "1f63f.png": {
+        "path": "img/facebook/64/1f63f.png",
+        "integrity": "sha256-dXVIP0zY7SIZ2vWDEFBD3maWxz+76xGUUijvb9rOA8w="
+      },
+      "1f640.png": {
+        "path": "img/facebook/64/1f640.png",
+        "integrity": "sha256-rLGIVcoxVT+vyIkJMv6Xzl++adUhcv4TUE2z6bbX9bk="
+      },
+      "1f641.png": {
+        "path": "img/facebook/64/1f641.png",
+        "integrity": "sha256-4YcqzDVPGcAPP5D/gbXiEKjP+YHJ+9qCNl7gb0/ShUQ="
+      },
+      "1f642.png": {
+        "path": "img/facebook/64/1f642.png",
+        "integrity": "sha256-zVBbgUmP+Xjdlohd9Fj9yWOE+0QNQRGPRuiIhJOP5wU="
+      },
+      "1f643.png": {
+        "path": "img/facebook/64/1f643.png",
+        "integrity": "sha256-xtzDHZdCxMSz5gk1yqZy5Jx/DGTGqXMeyZDw2bAtZsQ="
+      },
+      "1f644.png": {
+        "path": "img/facebook/64/1f644.png",
+        "integrity": "sha256-m2jkHNOt/CB/gdvwAohHEyrmFrUZOcSjZm3BhN2i0IY="
+      },
+      "1f648.png": {
+        "path": "img/facebook/64/1f648.png",
+        "integrity": "sha256-WrbViHzijvX6JaEOlmOh8NQ9j92hhTEE1g6HkeWVPk8="
+      },
+      "1f649.png": {
+        "path": "img/facebook/64/1f649.png",
+        "integrity": "sha256-Etpl5htuPSMbArZ/84XsjTgg6+DmFGn2WRwI8f9BSgU="
+      },
+      "1f64a.png": {
+        "path": "img/facebook/64/1f64a.png",
+        "integrity": "sha256-HkQ5LDN9l06D2jV+q0IXel9xL2OvBx3jZjWt/PVepWM="
+      },
+      "1f90d.png": {
+        "path": "img/facebook/64/1f90d.png",
+        "integrity": "sha256-wozb1ceeQ3l3xSoch3TLmCgecysMD3GqW4eg/IFsA7o="
+      },
+      "1f90e.png": {
+        "path": "img/facebook/64/1f90e.png",
+        "integrity": "sha256-mjnDVeY51KqXLXee9wkSSErAgeeugLxNXNG0iOBjDEA="
+      },
+      "1f910.png": {
+        "path": "img/facebook/64/1f910.png",
+        "integrity": "sha256-48kdNyZAEfBSWTTwFq2YWe6FROLK8JtxSZdhBTPh/pw="
+      },
+      "1f911.png": {
+        "path": "img/facebook/64/1f911.png",
+        "integrity": "sha256-kRrAgqvsjS5v9iIO+BLAMkjkxnk6LdOe5RQwDidDiEU="
+      },
+      "1f912.png": {
+        "path": "img/facebook/64/1f912.png",
+        "integrity": "sha256-ASmncSNhQ6VCRGiQNgY13NCjVKF5cOTOMFfeyi1fGtI="
+      },
+      "1f913.png": {
+        "path": "img/facebook/64/1f913.png",
+        "integrity": "sha256-gbyhKUDngj7lTjm6YW48b1vaBhu69Hh3kdKayKv+ZjQ="
+      },
+      "1f914.png": {
+        "path": "img/facebook/64/1f914.png",
+        "integrity": "sha256-0tUaNLiUZkZAAPNo0t/NdR/JMBNZ/3U2mpCpIWBMRQM="
+      },
+      "1f915.png": {
+        "path": "img/facebook/64/1f915.png",
+        "integrity": "sha256-KIfifEuklXEu60jhxL93kDOA151LUAXMqGyxaQnNI8s="
+      },
+      "1f916.png": {
+        "path": "img/facebook/64/1f916.png",
+        "integrity": "sha256-OWNsFjDDjDPLpK0Ci5hgbE4BprU3e0O1P6iKZECjAAg="
+      },
+      "1f917.png": {
+        "path": "img/facebook/64/1f917.png",
+        "integrity": "sha256-a8hDq9Gw+JEejnTxyzH3unhrUXoQl4/Osn3OmYfq4Us="
+      },
+      "1f920.png": {
+        "path": "img/facebook/64/1f920.png",
+        "integrity": "sha256-bhnpgx9HeLm4/h/UpmvBFNnTqZThIJyHRr51w7fqN5w="
+      },
+      "1f921.png": {
+        "path": "img/facebook/64/1f921.png",
+        "integrity": "sha256-zl7hsG+mNMrxcKXSA2sRK8HpOtDg7Y0bR07QB3plc5w="
+      },
+      "1f922.png": {
+        "path": "img/facebook/64/1f922.png",
+        "integrity": "sha256-Ng5peSxvu/gGEjEm5dW1A+08aJM+Ud5PksSGRdEI5Kw="
+      },
+      "1f923.png": {
+        "path": "img/facebook/64/1f923.png",
+        "integrity": "sha256-LlrKcNacb7QQA7L1niSHBo2Rgh0xRb/DMqiqyzv+b6Q="
+      },
+      "1f924.png": {
+        "path": "img/facebook/64/1f924.png",
+        "integrity": "sha256-qXDXCTAU1MkjIgLH/gmPQzTUE++1XKZYQaEKeOj0CDE="
+      },
+      "1f925.png": {
+        "path": "img/facebook/64/1f925.png",
+        "integrity": "sha256-3T1dPKI0Nrv1L7tKsH0E6YArKy/9Vm55NVdnRP+aNXw="
+      },
+      "1f927.png": {
+        "path": "img/facebook/64/1f927.png",
+        "integrity": "sha256-02RgWu55dRlht2YsdhJ4s7qnBkBDUQdje/z/PWdSQXU="
+      },
+      "1f928.png": {
+        "path": "img/facebook/64/1f928.png",
+        "integrity": "sha256-aXqLv8P9JEKpteExi3IBWlMAwaI1wZHJRs4Tfz/CEsE="
+      },
+      "1f929.png": {
+        "path": "img/facebook/64/1f929.png",
+        "integrity": "sha256-sWreEdCFkKe8dgixwVFq1KOVc9UZ5PbZXR2N3xx0JG0="
+      },
+      "1f92a.png": {
+        "path": "img/facebook/64/1f92a.png",
+        "integrity": "sha256-PTlBEdFETgjoHzcm/0MESC4tjmo4K7wD6l+19TUyic4="
+      },
+      "1f92b.png": {
+        "path": "img/facebook/64/1f92b.png",
+        "integrity": "sha256-ANWQfDmyaVK0YsbCzadkiweDLgeMUmmmoj8jey5tS6Y="
+      },
+      "1f92c.png": {
+        "path": "img/facebook/64/1f92c.png",
+        "integrity": "sha256-m/Qgky7WXLI1+dBw2bgxREzcekp/nNWl/RZltPQQhtE="
+      },
+      "1f92d.png": {
+        "path": "img/facebook/64/1f92d.png",
+        "integrity": "sha256-ztE11+tLJTi7yRMzMtFfa8TwEbIJc57OxnX/rru75iM="
+      },
+      "1f92e.png": {
+        "path": "img/facebook/64/1f92e.png",
+        "integrity": "sha256-QNq8OUZFXmwG3eRkvRFYLw1uPYs1hvq5Aw4UDAkyan0="
+      },
+      "1f92f.png": {
+        "path": "img/facebook/64/1f92f.png",
+        "integrity": "sha256-9HTFns+2BY8+3nLfWD4JiQpNz+V3SRuG2d39aYjmAsY="
+      },
+      "1f970.png": {
+        "path": "img/facebook/64/1f970.png",
+        "integrity": "sha256-yFMj9ocv6s4y/3W/TNS4Ex4LJe/kIAciqm1KFcx9ReE="
+      },
+      "1f971.png": {
+        "path": "img/facebook/64/1f971.png",
+        "integrity": "sha256-0/OYzuKUSDvrpyq/KAeCMcRERPJulwtDZH3RTX1c7S8="
+      },
+      "1f973.png": {
+        "path": "img/facebook/64/1f973.png",
+        "integrity": "sha256-R0c/GQnI4zZnQND40F5oMTL/97zOPMR9JZdQW1JuPF0="
+      },
+      "1f974.png": {
+        "path": "img/facebook/64/1f974.png",
+        "integrity": "sha256-HAqGl7Y3ljOdgeMr5Ta6IAg9+GG5I5MUdGGc6llyZ9c="
+      },
+      "1f975.png": {
+        "path": "img/facebook/64/1f975.png",
+        "integrity": "sha256-45sNQzSTq39ZrrvHpDJx2kvINLqxpkyeGCp8p8J5XXE="
+      },
+      "1f976.png": {
+        "path": "img/facebook/64/1f976.png",
+        "integrity": "sha256-bGRFgOUHdZCHcK+oDDISnsdD4gfqcfcg0lpmrE5i8i4="
+      },
+      "1f97a.png": {
+        "path": "img/facebook/64/1f97a.png",
+        "integrity": "sha256-bXr+dDQrF2ToXq13Dn3uBYw03S8PBq2y0NlRD8KZl7o="
+      },
+      "1f9d0.png": {
+        "path": "img/facebook/64/1f9d0.png",
+        "integrity": "sha256-EmhgXpenglp6z3p8uZ9bLQqXBG3NXuibc2x5rEug0A8="
+      },
+      "1f9e1.png": {
+        "path": "img/facebook/64/1f9e1.png",
+        "integrity": "sha256-L/d8RUEDTMDlXEKJEnGL6FsKH4FM6tLH51BDzNkcA8I="
+      },
+      "2620-fe0f.png": {
+        "path": "img/facebook/64/2620-fe0f.png",
+        "integrity": "sha256-n8it3iW7mqiB7wDKjMUtWM3pQSRHSwVC0vbGnLdc3Zs="
+      },
+      "2639-fe0f.png": {
+        "path": "img/facebook/64/2639-fe0f.png",
+        "integrity": "sha256-T3tRFWvx0aWin9OtH5e+Oz9iNmJ3d7W6avkqcgdbrGk="
+      },
+      "263a-fe0f.png": {
+        "path": "img/facebook/64/263a-fe0f.png",
+        "integrity": "sha256-yjtw6Ey5LZ5Xjk+AluNcMVH0YdnybXyzfttMnUJlLY4="
+      },
+      "2763-fe0f.png": {
+        "path": "img/facebook/64/2763-fe0f.png",
+        "integrity": "sha256-lIab3hjT5PrsGsGS395oqh4CDZ2kSMqEKGgocM7420g="
+      },
+      "2764-fe0f.png": {
+        "path": "img/facebook/64/2764-fe0f.png",
+        "integrity": "sha256-ddTw+TFQsYoAouv+b4MiEYNW0+JfG3nxhAB1TK9jKtE="
+      }
+    },
+    "cdnPrefix": "img/facebook/64/"
+  },
+  "emoji-datasource-google": {
+    "version": "5.0.1",
+    "files": {
+      "1f479.png": {
+        "path": "img/google/64/1f479.png",
+        "integrity": "sha256-MafY9yGVO7A8mbLJvgtpqgZLrrcC95NKn6/Y9BEGUHw="
+      },
+      "1f47a.png": {
+        "path": "img/google/64/1f47a.png",
+        "integrity": "sha256-QbVJZaGwFn/9bn7hlVPi0gciXyFNvNQNfbv0Qfx7msE="
+      },
+      "1f47b.png": {
+        "path": "img/google/64/1f47b.png",
+        "integrity": "sha256-gJ7LIHuWncswEcPAy5rKZw1TDQqZJHA++WTtazNnma0="
+      },
+      "1f47d.png": {
+        "path": "img/google/64/1f47d.png",
+        "integrity": "sha256-RKGnxO9zuHTKo18vNV8FrB4RsNtICRLN+ixLYwwDRtU="
+      },
+      "1f47e.png": {
+        "path": "img/google/64/1f47e.png",
+        "integrity": "sha256-vGW/qfdlu2cJNiBSgJnfgN5r2lT6tXVTm2iX35GFd3w="
+      },
+      "1f47f.png": {
+        "path": "img/google/64/1f47f.png",
+        "integrity": "sha256-EF/4q3E23T9Hn3d9cmay7k4an3urbCxWfnLIEJkb3zw="
+      },
+      "1f480.png": {
+        "path": "img/google/64/1f480.png",
+        "integrity": "sha256-jD3bQjLK3ft0iurwUaTFhg/QBMPcezpeDzImU+RVg/s="
+      },
+      "1f48b.png": {
+        "path": "img/google/64/1f48b.png",
+        "integrity": "sha256-fn4smAHdMq0+7j+Boo3XOnRZ11OtPTR/kfAxBD9Eii8="
+      },
+      "1f48c.png": {
+        "path": "img/google/64/1f48c.png",
+        "integrity": "sha256-kADs2w11B0L+/fvkUWhXhvDjJ0dwFUdBRsQjtDMGYXc="
+      },
+      "1f493.png": {
+        "path": "img/google/64/1f493.png",
+        "integrity": "sha256-tk2fWBd+DlDHDygXFP6cbli1G8XJvsbZBIJHgdbi+xo="
+      },
+      "1f494.png": {
+        "path": "img/google/64/1f494.png",
+        "integrity": "sha256-JtD/OcP9mw4sO32DX3YRkEtSUnbg7OlhAPmrE+1o9/Y="
+      },
+      "1f495.png": {
+        "path": "img/google/64/1f495.png",
+        "integrity": "sha256-JaA6x/kTC8CPHJyRQuzOaRogfeKBG5dw3u+EnLJDwyg="
+      },
+      "1f496.png": {
+        "path": "img/google/64/1f496.png",
+        "integrity": "sha256-OkRnKlOjGLEmqdDHg/0v6fOqPGKGKjMJXEj3DHOfH1Y="
+      },
+      "1f497.png": {
+        "path": "img/google/64/1f497.png",
+        "integrity": "sha256-B7VXC52/QEI0P6wo+gga0vMCCMHL0s+wO36t/vmxyI8="
+      },
+      "1f498.png": {
+        "path": "img/google/64/1f498.png",
+        "integrity": "sha256-su3K62TR1cX5pBllwOKHm5D3LAhtdP26/56LK6KeX1w="
+      },
+      "1f499.png": {
+        "path": "img/google/64/1f499.png",
+        "integrity": "sha256-pE/Lt2VCieQga1NuXUi2HhZwAJLwyse4/eSsnwMGBMg="
+      },
+      "1f49a.png": {
+        "path": "img/google/64/1f49a.png",
+        "integrity": "sha256-nHnaVWhcXyXmMo9Bmq/8PTWGvzTcMjApJrqqLtNKNbg="
+      },
+      "1f49b.png": {
+        "path": "img/google/64/1f49b.png",
+        "integrity": "sha256-hqkdXH/d9Q9bjl00FjKngcLXg7gUphRPqBxDRvIZl7A="
+      },
+      "1f49c.png": {
+        "path": "img/google/64/1f49c.png",
+        "integrity": "sha256-39Ii7X5ICrhGA3V+9GIgBSwEPd33IuHKJ2+Je3fhxMw="
+      },
+      "1f49d.png": {
+        "path": "img/google/64/1f49d.png",
+        "integrity": "sha256-d+JCUpfUqed0nOUfD/0OJJTfqxWZqgq7RTgPjSW+1Mk="
+      },
+      "1f49e.png": {
+        "path": "img/google/64/1f49e.png",
+        "integrity": "sha256-SIoIAt0r7wdj+APaGRz4OiBrfXQhMUD7DXy+E2gPBew="
+      },
+      "1f49f.png": {
+        "path": "img/google/64/1f49f.png",
+        "integrity": "sha256-vsqRkE1KgOC0xvv8mhehX2AC/R/H8DeQ6pXp1VZACSg="
+      },
+      "1f4a2.png": {
+        "path": "img/google/64/1f4a2.png",
+        "integrity": "sha256-TfCGn3X5OHsodX3koldpPyv8qS+twfsfuJgzpB1o04Q="
+      },
+      "1f4a3.png": {
+        "path": "img/google/64/1f4a3.png",
+        "integrity": "sha256-oqJi2FK2d8tKlWLilar+vo3XHtnmq3MHo8Hcy/HGUMk="
+      },
+      "1f4a4.png": {
+        "path": "img/google/64/1f4a4.png",
+        "integrity": "sha256-AjoZxNtmlMmI+wNSVAkXrUb62qXDRDbBM2Mq6udQegg="
+      },
+      "1f4a5.png": {
+        "path": "img/google/64/1f4a5.png",
+        "integrity": "sha256-Y4Ry8a2OVDcJgyJIOBmSbxiL2MKaSXZZQIE+V3eh6+M="
+      },
+      "1f4a6.png": {
+        "path": "img/google/64/1f4a6.png",
+        "integrity": "sha256-FFtuOjv+60juiqZZvMoJiCBx4UOqthE1Iu7UaU1NioY="
+      },
+      "1f4a8.png": {
+        "path": "img/google/64/1f4a8.png",
+        "integrity": "sha256-TiHMoDSHzNuOaYmuFE7gz+UssL8be2a10amZhu0ldBQ="
+      },
+      "1f4a9.png": {
+        "path": "img/google/64/1f4a9.png",
+        "integrity": "sha256-xKFuv8DvArzIgXjeuX358cADlzLlKMgRpefDvxEZZus="
+      },
+      "1f4ab.png": {
+        "path": "img/google/64/1f4ab.png",
+        "integrity": "sha256-K4Hz8cGE1j5mVHILhJcCTBNfBKGLeKkPm13QX4B/2Hw="
+      },
+      "1f4ac.png": {
+        "path": "img/google/64/1f4ac.png",
+        "integrity": "sha256-JOPAG/FX6VTB4VzsliRSyyP3oRPo5AU7tVu1o4ZGqwk="
+      },
+      "1f4ad.png": {
+        "path": "img/google/64/1f4ad.png",
+        "integrity": "sha256-L2pfgk5EKjxhkf04tLr0v8ZvVBh7j5j6wlFUOOJ+cFM="
+      },
+      "1f4af.png": {
+        "path": "img/google/64/1f4af.png",
+        "integrity": "sha256-W46UAEumHi6Vn3KAkgeIxLG+sl8AJ6yAHrgx+Jjn+ag="
+      },
+      "1f573-fe0f.png": {
+        "path": "img/google/64/1f573-fe0f.png",
+        "integrity": "sha256-JdtBNbOs54JjEWMpaAZjGHMcVht21GVtwNyd2cIqfow="
+      },
+      "1f5a4.png": {
+        "path": "img/google/64/1f5a4.png",
+        "integrity": "sha256-+NGxqP6zqbAKYuRJUDa5W10J9YQNeNOPtUYtIKtbX34="
+      },
+      "1f5e8-fe0f.png": {
+        "path": "img/google/64/1f5e8-fe0f.png",
+        "integrity": "sha256-E+elIU6+shoZgp6z1Y9Po46HnYcyHw5k+dFNTsEU5Go="
+      },
+      "1f5ef-fe0f.png": {
+        "path": "img/google/64/1f5ef-fe0f.png",
+        "integrity": "sha256-B/Z5w1w2EoWPqCj3G8B0GhEwvE5ShEQbOZXd5BFawpU="
+      },
+      "1f600.png": {
+        "path": "img/google/64/1f600.png",
+        "integrity": "sha256-KRYZUNbfYhScanA0xcyW9Ogu1+3R4dYnqTIwAkP+puY="
+      },
+      "1f601.png": {
+        "path": "img/google/64/1f601.png",
+        "integrity": "sha256-dFVxsK4Kg5Np9b6RbLExApuBigxsM3PARHuCh2cO1kw="
+      },
+      "1f602.png": {
+        "path": "img/google/64/1f602.png",
+        "integrity": "sha256-8pYyJgg1Hm1wfL2rm81dES/MkltCALgr7j0lPor0PLk="
+      },
+      "1f603.png": {
+        "path": "img/google/64/1f603.png",
+        "integrity": "sha256-6VPZDN2V7NpXBrheeFXJ/9puM9ZYVhwkno3b5LbDXlg="
+      },
+      "1f604.png": {
+        "path": "img/google/64/1f604.png",
+        "integrity": "sha256-sKeKouev/uNMXN6fqiaYg3JQ1jWKd7H2ZTgIcXJVJeE="
+      },
+      "1f605.png": {
+        "path": "img/google/64/1f605.png",
+        "integrity": "sha256-CUDKDsNqic25M1dxnSXgH8P/7Oq3BgOsbL10NBYks8Y="
+      },
+      "1f606.png": {
+        "path": "img/google/64/1f606.png",
+        "integrity": "sha256-VwxbIvSznb+rVdYJUeC6JLi1lCdNg5DAqWSMC2zm/nw="
+      },
+      "1f607.png": {
+        "path": "img/google/64/1f607.png",
+        "integrity": "sha256-AEritzSgmH6UuzYIboWfNDsiEwTX2fjTrC4i4AgGMnY="
+      },
+      "1f608.png": {
+        "path": "img/google/64/1f608.png",
+        "integrity": "sha256-DxaWCps0CWMl9ae4U7mAbHyi35Vik1FIRaOowznyLRc="
+      },
+      "1f609.png": {
+        "path": "img/google/64/1f609.png",
+        "integrity": "sha256-VSY6wCq+kDHMxFZ8nK5q8SOK/ukb0USUlKNrCSACtjE="
+      },
+      "1f60a.png": {
+        "path": "img/google/64/1f60a.png",
+        "integrity": "sha256-TQv37G+ZZYvD8V2N89GYmqXg+NLHlBxB+LbLW2A0dX8="
+      },
+      "1f60b.png": {
+        "path": "img/google/64/1f60b.png",
+        "integrity": "sha256-k0PPyD6wFmjckECig/mapl+gNGTkv/rKEsj3Mr9NZi0="
+      },
+      "1f60c.png": {
+        "path": "img/google/64/1f60c.png",
+        "integrity": "sha256-oQaSU4uYuKDukN9a0q5mDIzfrdnXGG1aeXhrYjlbf3c="
+      },
+      "1f60d.png": {
+        "path": "img/google/64/1f60d.png",
+        "integrity": "sha256-Z3QiBfWwiC0wv4ngzpvmkzsf/yAHUYlD9W8LxogO+CA="
+      },
+      "1f60e.png": {
+        "path": "img/google/64/1f60e.png",
+        "integrity": "sha256-1N61j3s06xBD99/GKt9djelkzN2ISBFbzKWjZ3pEWn4="
+      },
+      "1f60f.png": {
+        "path": "img/google/64/1f60f.png",
+        "integrity": "sha256-/iN/fZBWhpiHXPXu4Jekhm4GUEvPsxpNcm7kRy8aADA="
+      },
+      "1f610.png": {
+        "path": "img/google/64/1f610.png",
+        "integrity": "sha256-9Nt9ESONu7eGjqKVQ5QHMMNG/YSGCuO1Yg6S7RF3DVI="
+      },
+      "1f611.png": {
+        "path": "img/google/64/1f611.png",
+        "integrity": "sha256-8278QN4TFLxhw+dmyF0eEx3N0MW7IgpuTDWHfQecGDY="
+      },
+      "1f612.png": {
+        "path": "img/google/64/1f612.png",
+        "integrity": "sha256-KAZ0hyKXIWMKk+BUm0e9N+wxJsJBfNk0hptEPPTjPf8="
+      },
+      "1f613.png": {
+        "path": "img/google/64/1f613.png",
+        "integrity": "sha256-cTo3f0i5CgmJwKQDwkqWStnLEa3RYdfTk+83U2PJG44="
+      },
+      "1f614.png": {
+        "path": "img/google/64/1f614.png",
+        "integrity": "sha256-tNkxAcZD1TnAbMPOCMnMKQZSPXiHDI2lkDneSGWVK50="
+      },
+      "1f615.png": {
+        "path": "img/google/64/1f615.png",
+        "integrity": "sha256-vHnomr9XXsDyUSpbhR63VrNnpXi69S1pBDx1lv8UrbM="
+      },
+      "1f616.png": {
+        "path": "img/google/64/1f616.png",
+        "integrity": "sha256-17B9T5rCodX3yLlIxin7J6yGMchYea4fLYXE7cMBHI0="
+      },
+      "1f617.png": {
+        "path": "img/google/64/1f617.png",
+        "integrity": "sha256-wB75azv2zHV1HPLtrfKBrU7d0yd15SZxIhtbuyh012A="
+      },
+      "1f618.png": {
+        "path": "img/google/64/1f618.png",
+        "integrity": "sha256-7jNlRaqzV3H+Pe47OFjRsN8gg6AoJZ/8T9H67LIPFlA="
+      },
+      "1f619.png": {
+        "path": "img/google/64/1f619.png",
+        "integrity": "sha256-0NNwyynrghmaN7k6OIOrRe0zgTWtbiOBqVG+UkPIitc="
+      },
+      "1f61a.png": {
+        "path": "img/google/64/1f61a.png",
+        "integrity": "sha256-63hPUu8VDVlAFxBbolxyXraLOpyhFYq76IUvKumyHRI="
+      },
+      "1f61b.png": {
+        "path": "img/google/64/1f61b.png",
+        "integrity": "sha256-0Wb33NQ96gDfZLe1vIEl2W1f5Y13mkUxG5bhHCCKQxY="
+      },
+      "1f61c.png": {
+        "path": "img/google/64/1f61c.png",
+        "integrity": "sha256-KvWkVVDl+WtCfw/sXzPRTLlQlNPjNdvEKFcCBshn5NM="
+      },
+      "1f61d.png": {
+        "path": "img/google/64/1f61d.png",
+        "integrity": "sha256-Zn3HqXLbYA/+OFnu72BJy3dHgLCCck6OPoVjWJL8u3o="
+      },
+      "1f61e.png": {
+        "path": "img/google/64/1f61e.png",
+        "integrity": "sha256-NDvo9hBv0zQcIwMoUGZn8iyuvudMPoIg+9cjIzz/PsI="
+      },
+      "1f61f.png": {
+        "path": "img/google/64/1f61f.png",
+        "integrity": "sha256-YbGkHRlZmewR6YMW4CNgbUoTNwol70ygNAeU1NsEtFU="
+      },
+      "1f620.png": {
+        "path": "img/google/64/1f620.png",
+        "integrity": "sha256-lkS4zhDQDgGtYna5N3ETUdo6UGNQHz26LbfD49oLFr0="
+      },
+      "1f621.png": {
+        "path": "img/google/64/1f621.png",
+        "integrity": "sha256-JhJjL5hNZCo0plYu0jw1ceYuTg+OVIGwOXXBNWvKCxo="
+      },
+      "1f622.png": {
+        "path": "img/google/64/1f622.png",
+        "integrity": "sha256-pbh6S3Z/OOIrtOZ8KovR6iAUXf/C0nu69X6eRcmpY1E="
+      },
+      "1f623.png": {
+        "path": "img/google/64/1f623.png",
+        "integrity": "sha256-Dh7qwjE7YsID+MksNRsw/mRlcztr1UOQot/qeI1CO2k="
+      },
+      "1f624.png": {
+        "path": "img/google/64/1f624.png",
+        "integrity": "sha256-sbHDIFjSXzG4741PZAy1V4OA7dq/gcOL12p0dhrF4GU="
+      },
+      "1f625.png": {
+        "path": "img/google/64/1f625.png",
+        "integrity": "sha256-OMqDLbp3BVyLPPUjz8Xmrk9SaDxdwo93JD+pvoK/iqc="
+      },
+      "1f626.png": {
+        "path": "img/google/64/1f626.png",
+        "integrity": "sha256-n5wR1wQLxKfpbsdrxN/LCv/BzCSvWVYASHFXTstFCGo="
+      },
+      "1f627.png": {
+        "path": "img/google/64/1f627.png",
+        "integrity": "sha256-JMB/Agtgw5FUuijia9L7azbDxd3AYrgg8mc63hG2Eio="
+      },
+      "1f628.png": {
+        "path": "img/google/64/1f628.png",
+        "integrity": "sha256-/qsLqI2uDX2BvANgJOfX9VhqKyIU2q6N13z97jVusBI="
+      },
+      "1f629.png": {
+        "path": "img/google/64/1f629.png",
+        "integrity": "sha256-Agnn7PzkvPkMct0kt8rZvybp/sl3broPXZBNOIX/sBU="
+      },
+      "1f62a.png": {
+        "path": "img/google/64/1f62a.png",
+        "integrity": "sha256-7cmhQyImDQti1jUTAzbDU91z6u4e8WiKetAyn0um2Dc="
+      },
+      "1f62b.png": {
+        "path": "img/google/64/1f62b.png",
+        "integrity": "sha256-5nZ9BgrmiXH7h74FClC8TBQqw7KbiDhGecvrhptbVqY="
+      },
+      "1f62c.png": {
+        "path": "img/google/64/1f62c.png",
+        "integrity": "sha256-SQlCDB2nodStZkKWk+yZnk7lfKHcIDHTXSlviuyxWaI="
+      },
+      "1f62d.png": {
+        "path": "img/google/64/1f62d.png",
+        "integrity": "sha256-MJa+Z08PndaReNpxlwIRfrmMVrCJAk+SqMilaSt6PZg="
+      },
+      "1f62e.png": {
+        "path": "img/google/64/1f62e.png",
+        "integrity": "sha256-CrBwqCdopz/OD1Rw299YJl4ETOJeLnvVStFHbMn22Tc="
+      },
+      "1f62f.png": {
+        "path": "img/google/64/1f62f.png",
+        "integrity": "sha256-WP143pwtD/n1uETrL+7xd+wh1dKI8cHuZvxxaA8NnWU="
+      },
+      "1f630.png": {
+        "path": "img/google/64/1f630.png",
+        "integrity": "sha256-DGMKBq5+y24JWaE82lXL6+F8NMZbN64ONp1uPV+VL2Y="
+      },
+      "1f631.png": {
+        "path": "img/google/64/1f631.png",
+        "integrity": "sha256-VLC4zbhQZoD1IpRHUrmtDXYS0fi3wvvqEKjkMrpWhDY="
+      },
+      "1f632.png": {
+        "path": "img/google/64/1f632.png",
+        "integrity": "sha256-z4EOHOdf/GEZ4ILBfqcqmJqRY/x40A0YYxliUmi9MBw="
+      },
+      "1f633.png": {
+        "path": "img/google/64/1f633.png",
+        "integrity": "sha256-NUKQtntnPWgAicnLCsHKOSat9emKppzgROay16qw4iE="
+      },
+      "1f634.png": {
+        "path": "img/google/64/1f634.png",
+        "integrity": "sha256-4nA6dcA5OdJEagZovXXcAhSEvhZOEOslOBYTkNAI0gE="
+      },
+      "1f635.png": {
+        "path": "img/google/64/1f635.png",
+        "integrity": "sha256-VZl9JHldmt6Q6CT/5wYFiUYGswiQIMB0lsEmZXj/le8="
+      },
+      "1f636.png": {
+        "path": "img/google/64/1f636.png",
+        "integrity": "sha256-lsGdWNKEtf/qHK3/l8trdEAgzTyxP9fxa6UvUhZTQp8="
+      },
+      "1f637.png": {
+        "path": "img/google/64/1f637.png",
+        "integrity": "sha256-TKgfepxqC2FBIYdTz118dJbyZQ16xjUTBAdJTQnvSb4="
+      },
+      "1f638.png": {
+        "path": "img/google/64/1f638.png",
+        "integrity": "sha256-hD2NI/M3Yyjn8q1UD8ENBU94sDmfb0q5ec5+43ZhChU="
+      },
+      "1f639.png": {
+        "path": "img/google/64/1f639.png",
+        "integrity": "sha256-/5ppEBR0AtOPiUrAbiveCezGIs8iMtV2B81dv9sjeFM="
+      },
+      "1f63a.png": {
+        "path": "img/google/64/1f63a.png",
+        "integrity": "sha256-/syX4IeXx2oDI5ImjoUiMXUcCQsoN5/tiPW7zAAyVEk="
+      },
+      "1f63b.png": {
+        "path": "img/google/64/1f63b.png",
+        "integrity": "sha256-bxzy3rjyRxVvSnPncRyd2gtDngPd96q5948VGGfxiEU="
+      },
+      "1f63c.png": {
+        "path": "img/google/64/1f63c.png",
+        "integrity": "sha256-rrauh7Vn0YLpBhV63KSlNeeghwmUSTeNy9ky2amdo3w="
+      },
+      "1f63d.png": {
+        "path": "img/google/64/1f63d.png",
+        "integrity": "sha256-g8ONTy0g5sbp814DxbwRhbRrq1IMCn/iZSz6VqnAOb4="
+      },
+      "1f63e.png": {
+        "path": "img/google/64/1f63e.png",
+        "integrity": "sha256-8zajsdyLpIOraQzhAml2Ny5udtRbXDL8mFdDMa2BbM0="
+      },
+      "1f63f.png": {
+        "path": "img/google/64/1f63f.png",
+        "integrity": "sha256-jWbh8qySNd837GDbcaxwoYOx7qixxZMSTmpQQb1Jx94="
+      },
+      "1f640.png": {
+        "path": "img/google/64/1f640.png",
+        "integrity": "sha256-leHr9VUG3ElIDFJZ61Hw+NBxV/Je+r5NeElWuo1jQRU="
+      },
+      "1f641.png": {
+        "path": "img/google/64/1f641.png",
+        "integrity": "sha256-ZQNYPfELxJJkqetsH57s6WpKdxpdaT+wFpk6BiAlV88="
+      },
+      "1f642.png": {
+        "path": "img/google/64/1f642.png",
+        "integrity": "sha256-+ZsUZ7RhJZokIw7ztt0NCjzoVYKDj8IPfMtlZWxkkzo="
+      },
+      "1f643.png": {
+        "path": "img/google/64/1f643.png",
+        "integrity": "sha256-WPpYsbOhyos/BPpfn2YLSvXMCOlg+qoJBpcwBy5iXrE="
+      },
+      "1f644.png": {
+        "path": "img/google/64/1f644.png",
+        "integrity": "sha256-ubQHmftZvFHvF6Sh0GSvkrpA1zlaL/rg59o+dclKp5E="
+      },
+      "1f648.png": {
+        "path": "img/google/64/1f648.png",
+        "integrity": "sha256-eberJQz8jQJm9Xo1W3TW8lzPYWqM3ehxOjHff4rblp0="
+      },
+      "1f649.png": {
+        "path": "img/google/64/1f649.png",
+        "integrity": "sha256-mzutO4SmYrT6y31XH60NRHqPoZrIw9uXxlVrXxpBr58="
+      },
+      "1f64a.png": {
+        "path": "img/google/64/1f64a.png",
+        "integrity": "sha256-Uhqsmvcy3dlk6f62B3qO1+HbE2EZPnZpgzHTiNsULUI="
+      },
+      "1f90d.png": {
+        "path": "img/google/64/1f90d.png",
+        "integrity": "sha256-sMw/kB78ovbvS3411haW86CuCCGQiaFG28iBCPyPBBU="
+      },
+      "1f90e.png": {
+        "path": "img/google/64/1f90e.png",
+        "integrity": "sha256-geETJDiDuv50oRmMwIGmaX3n/yobmwjRgHUNPEYY4WU="
+      },
+      "1f910.png": {
+        "path": "img/google/64/1f910.png",
+        "integrity": "sha256-pvg9Wt839968dpn1q7IQ+IquvUuW3aALSmg2/T5CHfs="
+      },
+      "1f911.png": {
+        "path": "img/google/64/1f911.png",
+        "integrity": "sha256-zpufa9tyFBiBlyRJQn/b58s3hlIHK1TZiMGDROOyz9g="
+      },
+      "1f912.png": {
+        "path": "img/google/64/1f912.png",
+        "integrity": "sha256-d4ixSLwhBiyD+SSdfidK0sPGO3tLV5d6fJXjEp9Bk8E="
+      },
+      "1f913.png": {
+        "path": "img/google/64/1f913.png",
+        "integrity": "sha256-/x7pTvY0uJVRIBfGejzjNc/7WBB4Kf38vXYrMUrDfA4="
+      },
+      "1f914.png": {
+        "path": "img/google/64/1f914.png",
+        "integrity": "sha256-7saj447F+suDHHXXo3J01ClwVtG1PP3lc2eaulhtAo8="
+      },
+      "1f915.png": {
+        "path": "img/google/64/1f915.png",
+        "integrity": "sha256-/+ytorBRgQ4MoKpLSKHMxuX8n+c2j/vDwQi+qtt/B2I="
+      },
+      "1f916.png": {
+        "path": "img/google/64/1f916.png",
+        "integrity": "sha256-JqkDbQvvR4LcyhOMRkgdG7brOGa6XMjIGWLypV0iVE0="
+      },
+      "1f917.png": {
+        "path": "img/google/64/1f917.png",
+        "integrity": "sha256-/bLTsshsdmC9unfnTbz9/ExI9OBYtxUT5Cwqm7M5gHI="
+      },
+      "1f920.png": {
+        "path": "img/google/64/1f920.png",
+        "integrity": "sha256-S/AaMFL9L/Ifh29PLeo5Xabcal3rIt7Ar4iHgxUw0VY="
+      },
+      "1f921.png": {
+        "path": "img/google/64/1f921.png",
+        "integrity": "sha256-Q3goMNBn7vvv6iO+2Aig0H0yWNrQHrniznwinBiEiTU="
+      },
+      "1f922.png": {
+        "path": "img/google/64/1f922.png",
+        "integrity": "sha256-U9ARBv3n9WjvjewcVML3u8SsuKdkfPpbAXapUe9yaeI="
+      },
+      "1f923.png": {
+        "path": "img/google/64/1f923.png",
+        "integrity": "sha256-9Nsw6Se6gz4jr+2F3VwFeOKp1Hshrfkh61TEMYqUa5U="
+      },
+      "1f924.png": {
+        "path": "img/google/64/1f924.png",
+        "integrity": "sha256-/nan0mxnQg/cuDY2Eu+cnKd7WFrzqKeyxf2em21SZCI="
+      },
+      "1f925.png": {
+        "path": "img/google/64/1f925.png",
+        "integrity": "sha256-LbN16dS8HlIjRHLnOVdyMRePtv/LSvZFDG++tek2L0M="
+      },
+      "1f927.png": {
+        "path": "img/google/64/1f927.png",
+        "integrity": "sha256-9fNSpPZUM+RORhzo8lKOAFTS/yzo6oD9iKUc3rWxB3I="
+      },
+      "1f928.png": {
+        "path": "img/google/64/1f928.png",
+        "integrity": "sha256-sK/72HcHzffsWKenel3/3l2bxnjEwRkyEW2rl4Nm6Dk="
+      },
+      "1f929.png": {
+        "path": "img/google/64/1f929.png",
+        "integrity": "sha256-z61hfJnbqXwkPFA3IHHlxYHuE6sEHoONrWQXUFd1QdM="
+      },
+      "1f92a.png": {
+        "path": "img/google/64/1f92a.png",
+        "integrity": "sha256-f83igEncCz8+TRJjkylpXFuc4RvWNtDk1B81DlWlQJY="
+      },
+      "1f92b.png": {
+        "path": "img/google/64/1f92b.png",
+        "integrity": "sha256-Ed/zGBKrsYuMfcDvRlRL9ry/NMeMol36ZKhXotsN3Ic="
+      },
+      "1f92c.png": {
+        "path": "img/google/64/1f92c.png",
+        "integrity": "sha256-zvKEW5BDWy7qwxtDJngAI4GEMwh3eGmHufvRh82IW00="
+      },
+      "1f92d.png": {
+        "path": "img/google/64/1f92d.png",
+        "integrity": "sha256-v5vYl4/qz/S97Fe+9+3PLJdFBa87EOYYM+boY1lnvkE="
+      },
+      "1f92e.png": {
+        "path": "img/google/64/1f92e.png",
+        "integrity": "sha256-XFNpsKZMGt4WZjvlLfw2C7LHThFCt6xNlL3nWACoNkM="
+      },
+      "1f92f.png": {
+        "path": "img/google/64/1f92f.png",
+        "integrity": "sha256-s1Bb35mXbVsfgT6sJqdL2xbicDofUjiOVA4CSqhGNP0="
+      },
+      "1f970.png": {
+        "path": "img/google/64/1f970.png",
+        "integrity": "sha256-5TH3DLB8ItwdPh7YrP1oR7pFXPLIK1zlVCTIMEDaOPM="
+      },
+      "1f971.png": {
+        "path": "img/google/64/1f971.png",
+        "integrity": "sha256-tOMgrijVpAsan40U5SEAzWKWUktf8mE1W3ONBdj0Cw0="
+      },
+      "1f973.png": {
+        "path": "img/google/64/1f973.png",
+        "integrity": "sha256-OB6aqyfRwXTqI5xD/PXJ0E6yxs+TkUUanw40lByxu68="
+      },
+      "1f974.png": {
+        "path": "img/google/64/1f974.png",
+        "integrity": "sha256-nl2nKh8UbNHvThLuCS7I+u5bo+OcJW3EI+LJQ4bgMgI="
+      },
+      "1f975.png": {
+        "path": "img/google/64/1f975.png",
+        "integrity": "sha256-85OXD+Bc929SR+/1IXanziPs7jrgXqigv3nOulvDL24="
+      },
+      "1f976.png": {
+        "path": "img/google/64/1f976.png",
+        "integrity": "sha256-vItF8MVXJCpN61ouE142532JEJkKwBdHYfEB3HPJ5oM="
+      },
+      "1f97a.png": {
+        "path": "img/google/64/1f97a.png",
+        "integrity": "sha256-3uA/h4Q7r8y/nVqDLZyO3PxWheB+f3x3fhYxcrSOzUU="
+      },
+      "1f9d0.png": {
+        "path": "img/google/64/1f9d0.png",
+        "integrity": "sha256-FOlbcHKOAVnJWXf0lxAw5EUIvBmX/D8eJ7peIXJfdvc="
+      },
+      "1f9e1.png": {
+        "path": "img/google/64/1f9e1.png",
+        "integrity": "sha256-NAUI5Wueeq1WPRi6fkIkvvtjYJNxEKh8DwfdYpaQzqQ="
+      },
+      "2620-fe0f.png": {
+        "path": "img/google/64/2620-fe0f.png",
+        "integrity": "sha256-cnBIsvcvpqj73zVf7JeB5wqkiN+vvtcSm4Mg9TXVb2Y="
+      },
+      "2639-fe0f.png": {
+        "path": "img/google/64/2639-fe0f.png",
+        "integrity": "sha256-XLAEcgTdMzcI0MAZM46BAG8ARgQIsGdqYjgcb+2HKcE="
+      },
+      "263a-fe0f.png": {
+        "path": "img/google/64/263a-fe0f.png",
+        "integrity": "sha256-vVFMoKLLk+kuAIpXAD3J86nSBuZPFYlAP/3X3k8UUi4="
+      },
+      "2763-fe0f.png": {
+        "path": "img/google/64/2763-fe0f.png",
+        "integrity": "sha256-KyDcHKAE0r+AlFZp6rMTDY141lMPhMR6OsUD6ARTGws="
+      },
+      "2764-fe0f.png": {
+        "path": "img/google/64/2764-fe0f.png",
+        "integrity": "sha256-+KPvneuL36RwdIkXO9gVnbkZf+K+ntkxLvcDdMDVVeQ="
+      }
+    },
+    "cdnPrefix": "img/google/64/"
+  },
+  "emoji-datasource-twitter": {
+    "version": "5.0.1",
+    "files": {
+      "1f479.png": {
+        "path": "img/twitter/64/1f479.png",
+        "integrity": "sha256-TWEjiLGjh1b3kghGvGiRXz9dsRPwkZd3gZODc87qgpY="
+      },
+      "1f47a.png": {
+        "path": "img/twitter/64/1f47a.png",
+        "integrity": "sha256-51whNKq1gho/63wPkBDWCRVJw4IeVKqMzXvfoRu26N0="
+      },
+      "1f47b.png": {
+        "path": "img/twitter/64/1f47b.png",
+        "integrity": "sha256-7ngc4cIp88fJSRXs+SkbA1/viujby0qbtK5Z+NZW5As="
+      },
+      "1f47d.png": {
+        "path": "img/twitter/64/1f47d.png",
+        "integrity": "sha256-qv5wMyB76IvXFozncooNmeocnFlNISGeCUiNPHIhKh0="
+      },
+      "1f47e.png": {
+        "path": "img/twitter/64/1f47e.png",
+        "integrity": "sha256-43MFHRB6KZQkWJrWvz1ALfnxbjwN27lX0isyET6MB/A="
+      },
+      "1f47f.png": {
+        "path": "img/twitter/64/1f47f.png",
+        "integrity": "sha256-8hk2SStvD/BHaW59HUHUYVwubZ0QraRn/0ewJpU3YYE="
+      },
+      "1f480.png": {
+        "path": "img/twitter/64/1f480.png",
+        "integrity": "sha256-CYSTFzHAwAu0YUz/Fd+AFt8JZ51DcsGgqxEIfmnVgFI="
+      },
+      "1f48b.png": {
+        "path": "img/twitter/64/1f48b.png",
+        "integrity": "sha256-Ajuk43q5Q18DDG1SOQz5S6Vs1pGNCLxxyhPhlOLAwYw="
+      },
+      "1f48c.png": {
+        "path": "img/twitter/64/1f48c.png",
+        "integrity": "sha256-JOFBIq/adFDLHREifseP+EBabO3xc2arnNl2tAGwtcY="
+      },
+      "1f493.png": {
+        "path": "img/twitter/64/1f493.png",
+        "integrity": "sha256-nzmtELNPvxnALE3NSSgxZEZgC7UQlutvomtx29vaMkc="
+      },
+      "1f494.png": {
+        "path": "img/twitter/64/1f494.png",
+        "integrity": "sha256-S2IAYrGk/L2gK1yQI427g23kWxlXXGcXhsTYjl1jHcA="
+      },
+      "1f495.png": {
+        "path": "img/twitter/64/1f495.png",
+        "integrity": "sha256-KQWMWA/tJvFZgs58Ykq75Qes/i4KdwZYgAezk4YqX9o="
+      },
+      "1f496.png": {
+        "path": "img/twitter/64/1f496.png",
+        "integrity": "sha256-1aKMBo3pUpFDOegNKXaHWxpa6Wh7MSr/zZnBUvEby4g="
+      },
+      "1f497.png": {
+        "path": "img/twitter/64/1f497.png",
+        "integrity": "sha256-3IPxsKys/1To4Nk3He/xUP+zPLnB0YvkLPDPsjpuRfM="
+      },
+      "1f498.png": {
+        "path": "img/twitter/64/1f498.png",
+        "integrity": "sha256-q//HdAqvWwSVRWz1k2H41QgrWylC9pYw/vVznDcK2yo="
+      },
+      "1f499.png": {
+        "path": "img/twitter/64/1f499.png",
+        "integrity": "sha256-MI13PRuaFeR2yE9Ep7z/u230sPhBR2PFTFV9VaTHI3U="
+      },
+      "1f49a.png": {
+        "path": "img/twitter/64/1f49a.png",
+        "integrity": "sha256-ArG8a6mtStygrxUz47aTDWisiWHNAuPrHA6pyXjoSUE="
+      },
+      "1f49b.png": {
+        "path": "img/twitter/64/1f49b.png",
+        "integrity": "sha256-FFGDh9lp93Gt7x6k4+OwA3BX4/M8PN2LEynGXMy9QPQ="
+      },
+      "1f49c.png": {
+        "path": "img/twitter/64/1f49c.png",
+        "integrity": "sha256-hqVwNgji/n1J24F2VhQkMOKhwDUGU1UMIi6DGnchj/I="
+      },
+      "1f49d.png": {
+        "path": "img/twitter/64/1f49d.png",
+        "integrity": "sha256-Lh8jMdPGOsXFQqH68u0fTHKd6EyrIO5D6nSIQivu7JM="
+      },
+      "1f49e.png": {
+        "path": "img/twitter/64/1f49e.png",
+        "integrity": "sha256-6DEMERGyuAQGmabhumM00kveZSmYKaWfhUtSNLlDmBM="
+      },
+      "1f49f.png": {
+        "path": "img/twitter/64/1f49f.png",
+        "integrity": "sha256-48UTTmeuQvifee7S6Q3YLQ79abZ1XzXzofldHO4+KuE="
+      },
+      "1f4a2.png": {
+        "path": "img/twitter/64/1f4a2.png",
+        "integrity": "sha256-BLbBNasHk+S7OPOQE1BvXMq98uOeOz302hn/7u8ngOg="
+      },
+      "1f4a3.png": {
+        "path": "img/twitter/64/1f4a3.png",
+        "integrity": "sha256-/MmVy7kCUHQgPk/mooetZOJXkZm89GuAnugtZvoMfCE="
+      },
+      "1f4a4.png": {
+        "path": "img/twitter/64/1f4a4.png",
+        "integrity": "sha256-IaZC6iivqZbQMYhrNsloszL9MIud28Kjjr5G8UUa/gA="
+      },
+      "1f4a5.png": {
+        "path": "img/twitter/64/1f4a5.png",
+        "integrity": "sha256-t3rdBVG+c/BIhnGmBVo0Sj0kz1dq5UHbtfQYgi0Ukf4="
+      },
+      "1f4a6.png": {
+        "path": "img/twitter/64/1f4a6.png",
+        "integrity": "sha256-b1h/xLWS3O59mZ9BbXVf2FfvtvJV1dz6fRZt/JPPUCc="
+      },
+      "1f4a8.png": {
+        "path": "img/twitter/64/1f4a8.png",
+        "integrity": "sha256-NhslwQGAaId7Pk1bQacG8g5OAuKsHbZo8OqXixirKz4="
+      },
+      "1f4a9.png": {
+        "path": "img/twitter/64/1f4a9.png",
+        "integrity": "sha256-o90+nC3ny2cmxqeyLvSfuLsHHCSH1h8n7vjc6e2CTxE="
+      },
+      "1f4ab.png": {
+        "path": "img/twitter/64/1f4ab.png",
+        "integrity": "sha256-ttXs31bA9/JT5eGoaTn/OSwI+xetT2Hcb1pVcLqz1fc="
+      },
+      "1f4ac.png": {
+        "path": "img/twitter/64/1f4ac.png",
+        "integrity": "sha256-YeEzCSZFwAiEQ9kj4MzH7ZNIrYAUFyA2MWghXFc6ncQ="
+      },
+      "1f4ad.png": {
+        "path": "img/twitter/64/1f4ad.png",
+        "integrity": "sha256-CeCq+FRQLOnXkJwlJB51jyr5NjRLeb7mIzQnFqBq6yU="
+      },
+      "1f4af.png": {
+        "path": "img/twitter/64/1f4af.png",
+        "integrity": "sha256-WotkN3x5hRf+5srsoJIJKZniCdEo5kHIA4m9aEiI/fE="
+      },
+      "1f573-fe0f.png": {
+        "path": "img/twitter/64/1f573-fe0f.png",
+        "integrity": "sha256-hJDmx19rM3n16kJjQyQhgfjluV+oRevwrbdT5TBeYoI="
+      },
+      "1f5a4.png": {
+        "path": "img/twitter/64/1f5a4.png",
+        "integrity": "sha256-cPxit+EdZPKxwKD1WYmpmdjouK3Wht+YiWducPDTQ0Y="
+      },
+      "1f5e8-fe0f.png": {
+        "path": "img/twitter/64/1f5e8-fe0f.png",
+        "integrity": "sha256-9hOmqZ8Nm+dAfyZROeHe9xMx9oVnjrU7YRira1vGyWc="
+      },
+      "1f5ef-fe0f.png": {
+        "path": "img/twitter/64/1f5ef-fe0f.png",
+        "integrity": "sha256-XmRv+v7r5RimJ5V8BKhinz3w1xjpIc6E8vwsONC6h1s="
+      },
+      "1f600.png": {
+        "path": "img/twitter/64/1f600.png",
+        "integrity": "sha256-UOTKY98xuaBCfuKGAlAamSxZQSD27YkUwy5RsMMs4c4="
+      },
+      "1f601.png": {
+        "path": "img/twitter/64/1f601.png",
+        "integrity": "sha256-NlA8bgs1CQYV55N9BsaSoF8b1eV4O6XgMVoDjLEou+w="
+      },
+      "1f602.png": {
+        "path": "img/twitter/64/1f602.png",
+        "integrity": "sha256-yCRqrWEjuAPWFkbrGRIorSHoVK7fFDV30aCeYSYF+yI="
+      },
+      "1f603.png": {
+        "path": "img/twitter/64/1f603.png",
+        "integrity": "sha256-OyO1zRBc31YrtnFxZZ2cluK8ZayepIG4R2cmJEj5tHs="
+      },
+      "1f604.png": {
+        "path": "img/twitter/64/1f604.png",
+        "integrity": "sha256-/wqixOrptpOTD9W8VfczjUcM9xt56qSwnZr3VBqvxtc="
+      },
+      "1f605.png": {
+        "path": "img/twitter/64/1f605.png",
+        "integrity": "sha256-a2e/h8Hrwg5gZ1gKI4/kNAbIWoo+qDQehN24kSlfPiE="
+      },
+      "1f606.png": {
+        "path": "img/twitter/64/1f606.png",
+        "integrity": "sha256-t9rYuLMXePXAluVQzXPjILWqfVG3BgksYSUWRpUBiVo="
+      },
+      "1f607.png": {
+        "path": "img/twitter/64/1f607.png",
+        "integrity": "sha256-ZGaLBiEnTehU8Y26ze/8ULJ3lBy2tV8VIyQJliMoFYk="
+      },
+      "1f608.png": {
+        "path": "img/twitter/64/1f608.png",
+        "integrity": "sha256-d1i0joDbRT8JBvMSxdlOCFcP71LAqoaNbc0Y8DRtoQY="
+      },
+      "1f609.png": {
+        "path": "img/twitter/64/1f609.png",
+        "integrity": "sha256-GnIopz9rfo+RSmcQKXHTPmRA6Kxky4TlSe0D2Zgtbis="
+      },
+      "1f60a.png": {
+        "path": "img/twitter/64/1f60a.png",
+        "integrity": "sha256-dB59Cd6sX8y6dVHstAsF16P4ovyha6MHBQmmq5333lU="
+      },
+      "1f60b.png": {
+        "path": "img/twitter/64/1f60b.png",
+        "integrity": "sha256-K0mcPB1cQLF9TH6RAxJtK1zb+WDF6rzT0559XZdHUUA="
+      },
+      "1f60c.png": {
+        "path": "img/twitter/64/1f60c.png",
+        "integrity": "sha256-lVW8UIgPVRuUjvNkHiNnlhDM1PWBLNklJUmJxiaB+g0="
+      },
+      "1f60d.png": {
+        "path": "img/twitter/64/1f60d.png",
+        "integrity": "sha256-6PJaXuq5kMkJvhsL4UN9Yefgusvd6zuuuPMRlYWRnj4="
+      },
+      "1f60e.png": {
+        "path": "img/twitter/64/1f60e.png",
+        "integrity": "sha256-RQdFY0O+8e4IrmB5q7i2olMcp/0xxjUBnHQQwsCsgOk="
+      },
+      "1f60f.png": {
+        "path": "img/twitter/64/1f60f.png",
+        "integrity": "sha256-aw6DyXC1e4AtdA4T3FA0irv5A9G2aZymlRanQvfCBkg="
+      },
+      "1f610.png": {
+        "path": "img/twitter/64/1f610.png",
+        "integrity": "sha256-iJag8as0622qWCBkRzi0Q7hnJIGgC4xmehISKaxQ0hY="
+      },
+      "1f611.png": {
+        "path": "img/twitter/64/1f611.png",
+        "integrity": "sha256-ZpilJk3OYZVShv0RWKgMarwJFr+I+DgyyIh/IOBYenc="
+      },
+      "1f612.png": {
+        "path": "img/twitter/64/1f612.png",
+        "integrity": "sha256-q+nIAJqjlzpXHB/pAMwsyK3OEJXEYCKL3WiwxLMGjLs="
+      },
+      "1f613.png": {
+        "path": "img/twitter/64/1f613.png",
+        "integrity": "sha256-px4fSon9WGAlShzKfDx2r9V4vMFOe0tq0eR7iVe0Eyo="
+      },
+      "1f614.png": {
+        "path": "img/twitter/64/1f614.png",
+        "integrity": "sha256-P4SdjDS0QPm1YBh5U0UYbcOiIcznfCG1GQe4iz8bO2E="
+      },
+      "1f615.png": {
+        "path": "img/twitter/64/1f615.png",
+        "integrity": "sha256-IV1ko7IhjtD6rmfKCK3lkXxZvTsuAAbVuSjStYwPwoM="
+      },
+      "1f616.png": {
+        "path": "img/twitter/64/1f616.png",
+        "integrity": "sha256-3SNED2xu67eHPlim4iKFEU35M/2EjbUR+ZLf4fGurQw="
+      },
+      "1f617.png": {
+        "path": "img/twitter/64/1f617.png",
+        "integrity": "sha256-5pB50EoqJDgmPMEj+pjFQrJwWSE9EgslVwh3LVjy0rc="
+      },
+      "1f618.png": {
+        "path": "img/twitter/64/1f618.png",
+        "integrity": "sha256-cJC+XRQOZ6gA014RqGDPn/rEnKd6F67riObmXQJPkYM="
+      },
+      "1f619.png": {
+        "path": "img/twitter/64/1f619.png",
+        "integrity": "sha256-PA3awVCF5Sw6ysw/b9t44qwFLJheQT7SSw5DEq+DhLA="
+      },
+      "1f61a.png": {
+        "path": "img/twitter/64/1f61a.png",
+        "integrity": "sha256-+PwHtWLhBduAkA02cVCnkKZi6zfhzvmleXc9f65sDiU="
+      },
+      "1f61b.png": {
+        "path": "img/twitter/64/1f61b.png",
+        "integrity": "sha256-JXiF5OilSuUCKhp+9Fcs7A3IVf/8SdLTDMt/gYwBoVY="
+      },
+      "1f61c.png": {
+        "path": "img/twitter/64/1f61c.png",
+        "integrity": "sha256-3bYnCOJ0k7+Re7NUMlfHprXhMWcyzE69XXSfN7dg/PY="
+      },
+      "1f61d.png": {
+        "path": "img/twitter/64/1f61d.png",
+        "integrity": "sha256-nZriqKHVjo6GNv1lqT1Fzt2eKA2jth4IqMgGyUnWJe4="
+      },
+      "1f61e.png": {
+        "path": "img/twitter/64/1f61e.png",
+        "integrity": "sha256-/shH10bF3aBH8w+YriDiADZ5Xupyubyl5lQsr+v71DU="
+      },
+      "1f61f.png": {
+        "path": "img/twitter/64/1f61f.png",
+        "integrity": "sha256-QObKML/emBgOugQuWWXYaBr0EezuQXX/ZB4A0RL/szw="
+      },
+      "1f620.png": {
+        "path": "img/twitter/64/1f620.png",
+        "integrity": "sha256-Slx0ZKtS4fpBN735iHaub3kDUYS/pcqLjfS3h1Le1uE="
+      },
+      "1f621.png": {
+        "path": "img/twitter/64/1f621.png",
+        "integrity": "sha256-ZDHXANmnV6yvabAA2FLh5RhRk2IvFW+T4EOa7F5RVEA="
+      },
+      "1f622.png": {
+        "path": "img/twitter/64/1f622.png",
+        "integrity": "sha256-WyBLU6cGY7nVdI8UGONdYPMSh1j5FCG3B66Yih0Er2A="
+      },
+      "1f623.png": {
+        "path": "img/twitter/64/1f623.png",
+        "integrity": "sha256-y7npq7A70N3vicMR6ZeQ8fPrTyF8gAfIx91ggiZtlrs="
+      },
+      "1f624.png": {
+        "path": "img/twitter/64/1f624.png",
+        "integrity": "sha256-ZO13UZN27AXDVTXouIk/+VY13/P1IuOgr0bvaUBJHAA="
+      },
+      "1f625.png": {
+        "path": "img/twitter/64/1f625.png",
+        "integrity": "sha256-f8SCbUhifcRvUwRKfLQ9EtYIfzKX9Du2UwGH5EdherY="
+      },
+      "1f626.png": {
+        "path": "img/twitter/64/1f626.png",
+        "integrity": "sha256-rPRwsEssqtfZRE+oBIss/cNe0XLvT+5iaRaGRxHiFzg="
+      },
+      "1f627.png": {
+        "path": "img/twitter/64/1f627.png",
+        "integrity": "sha256-yaPI+lpt7oz/Nwc6KzxYXWGDNSgM6qoxBeZiqNlkzbQ="
+      },
+      "1f628.png": {
+        "path": "img/twitter/64/1f628.png",
+        "integrity": "sha256-WYkuZuiHiTCrec6IWkxVqUn34TyN6b1MasdJJqgcu1Q="
+      },
+      "1f629.png": {
+        "path": "img/twitter/64/1f629.png",
+        "integrity": "sha256-eDimlzmZkKGa6V9UEjDXiG0YsEW83mzwuWOW8GA9Xoo="
+      },
+      "1f62a.png": {
+        "path": "img/twitter/64/1f62a.png",
+        "integrity": "sha256-19SoMRjjqNlTqISDH+BHzX0gdfVwGuAAQU/9zZ+eWX8="
+      },
+      "1f62b.png": {
+        "path": "img/twitter/64/1f62b.png",
+        "integrity": "sha256-4skPAWz5tMPd3Khm+pvWDF+Ks/wEizB+ni9nSASkG2o="
+      },
+      "1f62c.png": {
+        "path": "img/twitter/64/1f62c.png",
+        "integrity": "sha256-MRbufk/ie5Mq82hEWnQhkrPG37W8BMnDxtbPzlo3mbw="
+      },
+      "1f62d.png": {
+        "path": "img/twitter/64/1f62d.png",
+        "integrity": "sha256-JRVV3h7e4ObF5k8gUCjkND/Ln2hXv6W5Axqpxj9Ryy0="
+      },
+      "1f62e.png": {
+        "path": "img/twitter/64/1f62e.png",
+        "integrity": "sha256-cnsmeMcPfq6dPdRGbseN6mhX/z4gHNJLLJ0FhRhM9N0="
+      },
+      "1f62f.png": {
+        "path": "img/twitter/64/1f62f.png",
+        "integrity": "sha256-ToSAa0K7KewNA6Z8XnNfgfGGeIeQGvlWHZk4Qgy1Go0="
+      },
+      "1f630.png": {
+        "path": "img/twitter/64/1f630.png",
+        "integrity": "sha256-YqjwpVUVL81WYtx5j/84tHWlg5sKzkOcJSeCgm5KaC0="
+      },
+      "1f631.png": {
+        "path": "img/twitter/64/1f631.png",
+        "integrity": "sha256-SA18hUv4MjglVlmdNSMFc2zqcXQ++uzbHaljWUpZq3k="
+      },
+      "1f632.png": {
+        "path": "img/twitter/64/1f632.png",
+        "integrity": "sha256-4+FKkrkdVYNFQDEO1pbVvLm9LIoeEfwk3q3LXIGsn4k="
+      },
+      "1f633.png": {
+        "path": "img/twitter/64/1f633.png",
+        "integrity": "sha256-0FgO697L5sFHGZCjzehp7go+REm0aMe4l9LWSk9Rtzw="
+      },
+      "1f634.png": {
+        "path": "img/twitter/64/1f634.png",
+        "integrity": "sha256-n7UIj2dNuWxtwBULPRnk6wXc0JwlcyGmVS8HRo+PdqM="
+      },
+      "1f635.png": {
+        "path": "img/twitter/64/1f635.png",
+        "integrity": "sha256-6Lb94Ol6xY/DnVOsapppcX7nPOkVGtKNfu2CkWA9wCE="
+      },
+      "1f636.png": {
+        "path": "img/twitter/64/1f636.png",
+        "integrity": "sha256-G9h/BLFOhJMuCQapAvdOf5qGyO8Gi/W376v/XVg4HCg="
+      },
+      "1f637.png": {
+        "path": "img/twitter/64/1f637.png",
+        "integrity": "sha256-+Jrb+89zUgAZTGLOEw3/8db+xkZWdgM3HTjYA/oDwa4="
+      },
+      "1f638.png": {
+        "path": "img/twitter/64/1f638.png",
+        "integrity": "sha256-yvO80YHp9lWbWrZjt3b6US93O1Cilu4wqdc38GULXcM="
+      },
+      "1f639.png": {
+        "path": "img/twitter/64/1f639.png",
+        "integrity": "sha256-A+51ajzFkQ47ke+bS771TOEZWOC7quOcxwPpOI4l7KM="
+      },
+      "1f63a.png": {
+        "path": "img/twitter/64/1f63a.png",
+        "integrity": "sha256-HZuRAxjO/jGqAzzgC972uLXBJzhdKPM+NlvZsQXe2RE="
+      },
+      "1f63b.png": {
+        "path": "img/twitter/64/1f63b.png",
+        "integrity": "sha256-PH0IsYVDdAH4ZtMfQPV8J3wq6pWL4FOwQyDQrENngbE="
+      },
+      "1f63c.png": {
+        "path": "img/twitter/64/1f63c.png",
+        "integrity": "sha256-JPJIhW9LMkjyO+xrsNykOeTNaDGQ2QMg7Y2j23Q4c6k="
+      },
+      "1f63d.png": {
+        "path": "img/twitter/64/1f63d.png",
+        "integrity": "sha256-rSspB1HYkG2pBwIHMcCDI35UtpWoPxG6gBm7rFTmnw0="
+      },
+      "1f63e.png": {
+        "path": "img/twitter/64/1f63e.png",
+        "integrity": "sha256-f6L31QEdXwyE807oPhW/g4IEYlUc4mHfS8hMrotVcdE="
+      },
+      "1f63f.png": {
+        "path": "img/twitter/64/1f63f.png",
+        "integrity": "sha256-tGUgZg9xEjTOo4+XT212UdvKjlc2LRfg7NJdrlr8O2A="
+      },
+      "1f640.png": {
+        "path": "img/twitter/64/1f640.png",
+        "integrity": "sha256-gfPKtcb8O1kEz+NN1Z9cG/DPfzidPMO+AUnq1m6rQzc="
+      },
+      "1f641.png": {
+        "path": "img/twitter/64/1f641.png",
+        "integrity": "sha256-sx83UbGra8yuOeZvC8ixg9+o425cbbE2HcI+RLQCd/4="
+      },
+      "1f642.png": {
+        "path": "img/twitter/64/1f642.png",
+        "integrity": "sha256-jPw3uQP3L8DZbE7qOAW4fk4FnANpPv5vnmdM4f/6VLY="
+      },
+      "1f643.png": {
+        "path": "img/twitter/64/1f643.png",
+        "integrity": "sha256-lBR2HqAn/uIL0IWKQeZIIH7GisU/1oz8mXgeIHmdT4U="
+      },
+      "1f644.png": {
+        "path": "img/twitter/64/1f644.png",
+        "integrity": "sha256-+6Ur3y7OUfXT6MVscKSZjaK6xpqiq1/mnoKyWoQOoxE="
+      },
+      "1f648.png": {
+        "path": "img/twitter/64/1f648.png",
+        "integrity": "sha256-tCCPgAEw+CvVXL5BuQmBm+/9Qy4WBOI5AkzAE9Wjshs="
+      },
+      "1f649.png": {
+        "path": "img/twitter/64/1f649.png",
+        "integrity": "sha256-Nd+uaE3tor9wBCI3EoJVU6t7/xFOuozSwBjz0tpOcrQ="
+      },
+      "1f64a.png": {
+        "path": "img/twitter/64/1f64a.png",
+        "integrity": "sha256-dzbYbsq/YDy00tpakw65xIQRP0Mj4MvbYmJA7ZURhPs="
+      },
+      "1f90d.png": {
+        "path": "img/twitter/64/1f90d.png",
+        "integrity": "sha256-sduHHOT+1UF6hbH6OZPaO3f6jznyEObITn4bGnxg3yQ="
+      },
+      "1f90e.png": {
+        "path": "img/twitter/64/1f90e.png",
+        "integrity": "sha256-W/BWsT1O659vZAEh24f1VPAljA8jO2k/x0Py7VoZ0Dw="
+      },
+      "1f910.png": {
+        "path": "img/twitter/64/1f910.png",
+        "integrity": "sha256-EJp2xz+VaZE7GqJmpt+AbZ5fndfpH7NRbyiSLxk3yoY="
+      },
+      "1f911.png": {
+        "path": "img/twitter/64/1f911.png",
+        "integrity": "sha256-9iSUDO1tiq6lm+Uf0iwVx30i7aczieYVOMNBFz+TIH4="
+      },
+      "1f912.png": {
+        "path": "img/twitter/64/1f912.png",
+        "integrity": "sha256-NRe8sHnFwG/EJaOPLmq3U/utcNxNGva00krQAy4t5Ek="
+      },
+      "1f913.png": {
+        "path": "img/twitter/64/1f913.png",
+        "integrity": "sha256-nskqLJHXItvpdo5YAzkPa4TepQSN+ZrUy7Il+zF9lF8="
+      },
+      "1f914.png": {
+        "path": "img/twitter/64/1f914.png",
+        "integrity": "sha256-u1b5R0UEWtCw8+2CJiiZ3g5HDy1siN88ERJKr/Xgw+Y="
+      },
+      "1f915.png": {
+        "path": "img/twitter/64/1f915.png",
+        "integrity": "sha256-fcWaRgJx6SzVfRkCWL7LEt3na0tfkVQqk6XM3wZZbOg="
+      },
+      "1f916.png": {
+        "path": "img/twitter/64/1f916.png",
+        "integrity": "sha256-aMC70Pm625r/6Z8W0S0SCk+XAWF6OHOhz599G1nFXaM="
+      },
+      "1f917.png": {
+        "path": "img/twitter/64/1f917.png",
+        "integrity": "sha256-BOwEgijaH8qMpBd3P7gPNpKt2gxBxGXxdV8z7SfFOF4="
+      },
+      "1f920.png": {
+        "path": "img/twitter/64/1f920.png",
+        "integrity": "sha256-c6lDw8UqQhfAFBDM14d4wpSuHvZ+T7onAGLcP9BudEE="
+      },
+      "1f921.png": {
+        "path": "img/twitter/64/1f921.png",
+        "integrity": "sha256-98EuGIsXuegXlmji/MGnn0Tb2xTX/whgGaGcleZ0/l4="
+      },
+      "1f922.png": {
+        "path": "img/twitter/64/1f922.png",
+        "integrity": "sha256-Xmwd2exB/sym14DO1oLG1QX9JgpuwD4fjFDmMnDVf9s="
+      },
+      "1f923.png": {
+        "path": "img/twitter/64/1f923.png",
+        "integrity": "sha256-YuPXkm/q+T5caRzcyL5eKhDxQejfk0ZjZ5GifsA2I38="
+      },
+      "1f924.png": {
+        "path": "img/twitter/64/1f924.png",
+        "integrity": "sha256-4AGhdtaE4Ote58bPr/XynOCg9/4ti+FzXW9niizvxO0="
+      },
+      "1f925.png": {
+        "path": "img/twitter/64/1f925.png",
+        "integrity": "sha256-Ux1XG5HxKIZJjGCZ4OREl+HRQBQp0T2hmAbjku+cihw="
+      },
+      "1f927.png": {
+        "path": "img/twitter/64/1f927.png",
+        "integrity": "sha256-YGkORyconz3aRXHW9uZSe/vqRBQIJ0dcq+agrFjA/i8="
+      },
+      "1f928.png": {
+        "path": "img/twitter/64/1f928.png",
+        "integrity": "sha256-UrFzYYroWLE2M+sLTgFGpH7YJ9hvx56RxhG4wajvuXw="
+      },
+      "1f929.png": {
+        "path": "img/twitter/64/1f929.png",
+        "integrity": "sha256-SNH7tTgi1I63ReZaUXTCDDEZflfhDsR0kE+7dnJrQn8="
+      },
+      "1f92a.png": {
+        "path": "img/twitter/64/1f92a.png",
+        "integrity": "sha256-l7/xhD0ZWSVrnRdZ6epsTJ27z++4Ybvz/TFhJ4SoF5Q="
+      },
+      "1f92b.png": {
+        "path": "img/twitter/64/1f92b.png",
+        "integrity": "sha256-U4t/WsSPq7U0mNjA/GNTGRztBNRdj9NBPcihg/VuNs8="
+      },
+      "1f92c.png": {
+        "path": "img/twitter/64/1f92c.png",
+        "integrity": "sha256-EQZpKPBhorV4nYh/VjvOgLug0gb+CDnF1j4HG61v2GI="
+      },
+      "1f92d.png": {
+        "path": "img/twitter/64/1f92d.png",
+        "integrity": "sha256-FWdgi/Wr0dLHezo2cQBFy+Z9f/bKe2V0atkpKJHC6CU="
+      },
+      "1f92e.png": {
+        "path": "img/twitter/64/1f92e.png",
+        "integrity": "sha256-zhREZWzfaOKiAGqsRAQynfx6zkT9xjABxfBp+P9g/lM="
+      },
+      "1f92f.png": {
+        "path": "img/twitter/64/1f92f.png",
+        "integrity": "sha256-mQzjjZRmpwyML1izzGVJi4bgnbvXaj1UHzv61nPsyG8="
+      },
+      "1f970.png": {
+        "path": "img/twitter/64/1f970.png",
+        "integrity": "sha256-oSx6259ax0DlheSiB79a6Px/yl0J9gDrZ40NFU2ZJaM="
+      },
+      "1f971.png": {
+        "path": "img/twitter/64/1f971.png",
+        "integrity": "sha256-iaKPqttpBAiunvb8x1E86/QVrtMUky8t+GpVUhTZV4c="
+      },
+      "1f973.png": {
+        "path": "img/twitter/64/1f973.png",
+        "integrity": "sha256-uquPkTKoR5YxYBEt052O9buKm38QjuQCQmlcYoiLCn8="
+      },
+      "1f974.png": {
+        "path": "img/twitter/64/1f974.png",
+        "integrity": "sha256-Re/pxPghGNnzB7SUvTC2CJzR99ahIWpfadYk36Dq6gA="
+      },
+      "1f975.png": {
+        "path": "img/twitter/64/1f975.png",
+        "integrity": "sha256-KAQa5+GWBO14tvEmqH5iaJy9GzdvtUYNVEc6YryIBhg="
+      },
+      "1f976.png": {
+        "path": "img/twitter/64/1f976.png",
+        "integrity": "sha256-wBEOEnGf81iU5Kqh3dbrOctRouVmm4OWt17nvEzxido="
+      },
+      "1f97a.png": {
+        "path": "img/twitter/64/1f97a.png",
+        "integrity": "sha256-peaNtBYgCfPPdhCMNyq38p2muX9B4s983DF9n8wijPw="
+      },
+      "1f9d0.png": {
+        "path": "img/twitter/64/1f9d0.png",
+        "integrity": "sha256-jNGnYNmNOwXe5l2+NHRDUEVTJa6pdvD8gtPvL45L8V0="
+      },
+      "1f9e1.png": {
+        "path": "img/twitter/64/1f9e1.png",
+        "integrity": "sha256-Ei2+US4LzpoHCtsVQp4rB3qIpiSBtwomvaRdgLbQzuU="
+      },
+      "2620-fe0f.png": {
+        "path": "img/twitter/64/2620-fe0f.png",
+        "integrity": "sha256-KIYqC2b0yseWpt9dKjG/ofipMvqhcjUN6rOBI5RSEsg="
+      },
+      "2639-fe0f.png": {
+        "path": "img/twitter/64/2639-fe0f.png",
+        "integrity": "sha256-ILNYpP4WtbAmoyFUXc29vtqNie7frPsczEY8DGdd834="
+      },
+      "263a-fe0f.png": {
+        "path": "img/twitter/64/263a-fe0f.png",
+        "integrity": "sha256-xZIttIwerBT/ipL6Gbn0X0spqSldlOBS+/EHch+/Zpk="
+      },
+      "2763-fe0f.png": {
+        "path": "img/twitter/64/2763-fe0f.png",
+        "integrity": "sha256-cQVD979UzjJ10PNadI+kyXmfs91+eAGfFJA4+K/Q1HI="
+      },
+      "2764-fe0f.png": {
+        "path": "img/twitter/64/2764-fe0f.png",
+        "integrity": "sha256-Y4gQP+CupB4+XuNaMPmRJEnijTVeGA/5RnOstoavGmg="
+      }
+    },
+    "cdnPrefix": "img/twitter/64/"
+  },
+  "fontawesome-free": {
+    "package": "@fortawesome/fontawesome-free",
+    "version": "5.15.4",
+    "files": {
+      "brands.svg": {
+        "path": "sprites/brands.svg",
+        "integrity": "sha256-zV//xNMWcXVdMDanxgDye2bqw/6S7jKH529EEZqREH4="
+      },
+      "regular.svg": {
+        "path": "sprites/regular.svg",
+        "integrity": "sha256-3xH6g4fLwWnJC3kf6p8bt0ZGhDr1R+yR/Z+1MbtqdE4="
+      },
+      "solid.svg": {
+        "path": "sprites/solid.svg",
+        "integrity": "sha256-arE7GrZKh73cTanbEhqbi7x+JxG625QcarAYdc/g87k="
+      }
+    },
+    "pinned": true
+  },
   "gitalk": {
     "version": "1.7.2",
-    "cdn": {
-      "gitalkCSS": "dist/gitalk.min.css",
-      "gitalkJS": "dist/gitalk.min.js"
+    "files": {
+      "gitalk.css": {
+        "path": "dist/gitalk.css",
+        "cdn": "gitalkCSS",
+        "integrity": "sha256-AJnUHL7dBv6PGaeyPQJcgQPDjt/Hn/PvYZde1iqfp8U="
+      },
+      "gitalk.min.js": {
+        "path": "dist/gitalk.min.js",
+        "cdn": "gitalkJS",
+        "integrity": "sha256-Pmj85ojLaPOWwRtlMJwmezB/Qg8BzvJp5eTzvXaYAfA="
+      }
+    }
+  },
+  "instant.page": {
+    "version": "5.2.0",
+    "files": {
+      "instantpage.min.js": {
+        "path": "instantpage.js",
+        "cdn": "instantPageJS",
+        "integrity": "sha256-B2iaWvgA0cj+jFBa+1MTqbfv7BfWt4qWj51wO1GBBIM="
+      }
     }
   },
   "katex": {
@@ -319,7 +2761,9 @@
         "integrity": "sha256-AOCwlBcbB/WEIgdfRptP6sKy97zhruyUPAjaTWl/Tc8=",
         "path": "dist/katex.min.css",
         "cdn": "katexCSS",
-        "publish": "fonts/"
+        "publish": [
+          "fonts/"
+        ]
       },
       "katex.min.js": {
         "integrity": "sha256-+hQEmLjPyDAsvl58sb28H5Urw4s/oljt4J5z7b+adLw=",
@@ -334,115 +2778,1259 @@
     },
     "version": "0.19.1"
   },
+  "katex-copy-tex": {
+    "package": "katex",
+    "version": "0.15.1",
+    "pinned": true,
+    "files": {
+      "copy-tex.min.css": {
+        "path": "dist/contrib/copy-tex.min.css",
+        "cdn": "katexCopyTexCSS",
+        "integrity": "sha256-+oItviPaTmqjDhk4y4fLLUIMgRQYDV/ZyrRNvQiebWM="
+      }
+    }
+  },
   "lg-thumbnail.js": {
     "version": "1.2.0",
-    "cdn": {
-      "lightgalleryThumbnailJS": "dist/lg-thumbnail.min.js"
+    "files": {
+      "lg-thumbnail.min.js": {
+        "path": "dist/lg-thumbnail.min.js",
+        "cdn": "lightgalleryThumbnailJS",
+        "integrity": "sha256-h70L9O3prxviKHrPHwrId33HakkgnURiB1KBHDyZOJc="
+      }
     }
   },
   "lg-zoom.js": {
     "version": "1.3.0",
-    "cdn": {
-      "lightgalleryZoomJS": "dist/lg-zoom.min.js"
+    "files": {
+      "lg-zoom.min.js": {
+        "path": "dist/lg-zoom.min.js",
+        "cdn": "lightgalleryZoomJS",
+        "integrity": "sha256-pw9GIEB9jGoek+S5xfa2Uz/8dZVjZsIYVJxy3jK3qgI="
+      }
     }
   },
-  "lightgallery.js": {
+  "lightgallery": {
+    "package": "lightgallery.js",
     "version": "1.4.0",
-    "cdn": {
-      "lightgalleryCSS": "dist/css/lightgallery.min.css",
-      "lightgalleryJS": "dist/js/lightgallery.min.js"
+    "files": {
+      "css/lightgallery.min.css": {
+        "path": "dist/css/lightgallery.min.css",
+        "cdn": "lightgalleryCSS",
+        "publish": [
+          "fonts/",
+          "img/"
+        ],
+        "integrity": "sha256-s47mXWRWvrLQNL9VRQX0ykfkIVSLfNJuingF/SZztsM="
+      },
+      "fonts/lg.svg": {
+        "path": "dist/fonts/lg.svg",
+        "integrity": "sha256-b1QG/Z9ybIlVgA+xa/QNwUPkZBlS5fBYqAdO1TtJ6FQ="
+      },
+      "fonts/lg.ttf": {
+        "path": "dist/fonts/lg.ttf",
+        "integrity": "sha256-AiMwDnucR7ef3o+IN/Sd+PI2LWCQ7Jhn3q4t2a1xnjM="
+      },
+      "fonts/lg.woff": {
+        "path": "dist/fonts/lg.woff",
+        "integrity": "sha256-2tFoG+I0+0KoVxOl1NqcnJvVk/WEG6pptsVbhi6wdAc="
+      },
+      "img/loading.gif": {
+        "path": "dist/img/loading.gif",
+        "integrity": "sha256-X0MGLDKYKCA5/GOtJ7a9lj2fu3ha9dlS+3jJ62dNHBc="
+      },
+      "img/video-play.png": {
+        "path": "dist/img/video-play.png",
+        "integrity": "sha256-4StWOGdqapwD5lR2oEXV6wI+eLd+fSsxFtcyRRZeFe0="
+      },
+      "img/vimeo-play.png": {
+        "path": "dist/img/vimeo-play.png",
+        "integrity": "sha256-XXzwPk3bMwl6ahfnAtaRYeJsfaMrabs9GQr9BDxZ48o="
+      },
+      "img/youtube-play.png": {
+        "path": "dist/img/youtube-play.png",
+        "integrity": "sha256-/IdOb6+3Yow+ahDrhliQZZFlva5gfsO4IUFOQ4TJ50Y="
+      },
+      "lightgallery.min.js": {
+        "path": "dist/js/lightgallery.min.js",
+        "cdn": "lightgalleryJS",
+        "integrity": "sha256-0Zhc9IDI5elFpwJZlvdAM4u/6qlxi4qIOUlHDVl5wjU="
+      }
     }
   },
   "mapbox-gl": {
     "version": "2.3.1",
-    "cdn": {
-      "mapboxGLCSS": "dist/mapbox-gl.min.css",
-      "mapboxGLJS": "dist/mapbox-gl.min.js"
+    "files": {
+      "mapbox-gl.min.css": {
+        "path": "dist/mapbox-gl.css",
+        "cdn": "mapboxGLCSS",
+        "integrity": "sha256-WtwSG924h7TXV6qapZ8x5GNlV/n5RXEp0KzBOC4nMzw="
+      },
+      "mapbox-gl.min.js": {
+        "path": "dist/mapbox-gl.js",
+        "cdn": "mapboxGLJS",
+        "integrity": "sha256-X1RZQK3SuMDYJB/XKghfejt+EMPolreMUdl3F9yY/pE="
+      }
+    }
+  },
+  "mapbox-gl-language": {
+    "package": "@mapbox/mapbox-gl-language",
+    "version": "0.10.1",
+    "files": {
+      "mapbox-gl-language.js": {
+        "path": "index.js",
+        "cdn": "mapboxLanguageJS",
+        "integrity": "sha256-3kFuySHAkJEBkRtRIWP8PB5rJky7nM4oM2xnP6wd+MU="
+      }
+    }
+  },
+  "mapbox-gl-rtl-text": {
+    "package": "@mapbox/mapbox-gl-rtl-text",
+    "version": "0.2.0",
+    "files": {
+      "mapbox-gl-rtl-text.js": {
+        "path": "mapbox-gl-rtl-text.js",
+        "cdn": "mapboxRTLJS",
+        "integrity": "sha256-Hk+YfkCSUl3CvQg92gX1+GR7t6Bl7kIZvUt2rtd4/1o="
+      }
+    }
+  },
+  "mathjax": {
+    "version": "3.2.2",
+    "files": {
+      "a11y/assistive-mml.js": {
+        "path": "es5/a11y/assistive-mml.js",
+        "integrity": "sha256-W4QU42zWPRVLkL6rZ+XjOZx0Oa/5f0tVZ2EiT4F29lc="
+      },
+      "a11y/complexity.js": {
+        "path": "es5/a11y/complexity.js",
+        "integrity": "sha256-zAXtycnq0blyQQ0OfBuGEcVlqH/lE4IrzpQmiVTQNGM="
+      },
+      "a11y/explorer.js": {
+        "path": "es5/a11y/explorer.js",
+        "integrity": "sha256-hymwm38jknxySgpQKwSsst8JQxCbt1YCwm22jLh2Q6w="
+      },
+      "a11y/semantic-enrich.js": {
+        "path": "es5/a11y/semantic-enrich.js",
+        "integrity": "sha256-Nm6Uy/PKSThkE9ZKkQ7PXbAYRJ++0DJ1+T1vLoHVxZY="
+      },
+      "a11y/sre.js": {
+        "path": "es5/a11y/sre.js",
+        "integrity": "sha256-pB3EhwN7ddba51Z342/i8D0dJoTyMtlvBCKhGzUFFmA="
+      },
+      "input/asciimath.js": {
+        "path": "es5/input/asciimath.js",
+        "integrity": "sha256-GbE25F7YLmkKn/mac5LnE987RTiiN1NKS8uhfcJa6Ec="
+      },
+      "input/mml.js": {
+        "path": "es5/input/mml.js",
+        "integrity": "sha256-Zckyd9mAhg80NBESxZUgudJ0XNRigNnC/gNnGLgmYk0="
+      },
+      "input/mml/entities.js": {
+        "path": "es5/input/mml/entities.js",
+        "integrity": "sha256-kO8PzwAqN8tss9HxFIzqS/y+d/mymCYrJgyHKgZu+XQ="
+      },
+      "input/mml/extensions/mml3.js": {
+        "path": "es5/input/mml/extensions/mml3.js",
+        "integrity": "sha256-F+jxoub89f4TdpMY8qDuZGvWC2QYXkQBIHFl8GjmH/c="
+      },
+      "input/mml/extensions/mml3.sef.json": {
+        "path": "es5/input/mml/extensions/mml3.sef.json",
+        "integrity": "sha256-OKy9XeTdAmDqplesNbqmzMJtrMPOyKEIVhLw9XdEdmM="
+      },
+      "input/tex-base.js": {
+        "path": "es5/input/tex-base.js",
+        "integrity": "sha256-hHnexq8g0B7MqPl4VgnG2A/54/wv9OA4QAYy54zsbFE="
+      },
+      "input/tex-full.js": {
+        "path": "es5/input/tex-full.js",
+        "integrity": "sha256-3naxUTVTBL3oIX2AViZNnCvsL0est//U0ULL4U9bADU="
+      },
+      "input/tex.js": {
+        "path": "es5/input/tex.js",
+        "integrity": "sha256-+mUkxbFsIL7T8EDJgz6Ix7irJf/piK+c2oOVAWoLZDw="
+      },
+      "input/tex/extensions/action.js": {
+        "path": "es5/input/tex/extensions/action.js",
+        "integrity": "sha256-N7RJZYk9r7QkgR86eHGKuiz9RQziqTRLU6Wn4k8odKc="
+      },
+      "input/tex/extensions/all-packages.js": {
+        "path": "es5/input/tex/extensions/all-packages.js",
+        "integrity": "sha256-tEZh/BNKW1OtPvW/TVh+m0Eul0Ic8z4NqyCV6g6KNJE="
+      },
+      "input/tex/extensions/ams.js": {
+        "path": "es5/input/tex/extensions/ams.js",
+        "integrity": "sha256-Yk1ZuLhYXT1pqBBrh7rGL4oklbbK6nkGoljOHxX/HqQ="
+      },
+      "input/tex/extensions/amscd.js": {
+        "path": "es5/input/tex/extensions/amscd.js",
+        "integrity": "sha256-fcclbrxYIjec359QRVkwnZfF8m4J4hUNJd1G41pqz5Q="
+      },
+      "input/tex/extensions/autoload.js": {
+        "path": "es5/input/tex/extensions/autoload.js",
+        "integrity": "sha256-dla8Rxy3WkMWf2vesoTJXzIzF4k9Jt9M6qZ21Amsnb8="
+      },
+      "input/tex/extensions/bbox.js": {
+        "path": "es5/input/tex/extensions/bbox.js",
+        "integrity": "sha256-c9IIo0Je0n3qftYfWYS0Osz7qJSbrXB30+rEfmaLp2Q="
+      },
+      "input/tex/extensions/boldsymbol.js": {
+        "path": "es5/input/tex/extensions/boldsymbol.js",
+        "integrity": "sha256-1ncf7gdy2yZXeWyNDiDhh4uzI39tPtHoKOGDSk/3Q8o="
+      },
+      "input/tex/extensions/braket.js": {
+        "path": "es5/input/tex/extensions/braket.js",
+        "integrity": "sha256-KrsDLKDq/5+yMiootdFLoFjnk00+VpdMVfV0BZ6Qekw="
+      },
+      "input/tex/extensions/bussproofs.js": {
+        "path": "es5/input/tex/extensions/bussproofs.js",
+        "integrity": "sha256-R8RuARlJ8HAO0CaYsaf8JDzA36lSnkmTXkXuXgkpm9o="
+      },
+      "input/tex/extensions/cancel.js": {
+        "path": "es5/input/tex/extensions/cancel.js",
+        "integrity": "sha256-DSY+zyZx0cwTE1uLSvzcpNQBUamupRtpQC5ord5M+Mk="
+      },
+      "input/tex/extensions/cases.js": {
+        "path": "es5/input/tex/extensions/cases.js",
+        "integrity": "sha256-nBHgZE2r21rfkGWt739iJDQOrsuW5Ip86aJ948cFbzw="
+      },
+      "input/tex/extensions/centernot.js": {
+        "path": "es5/input/tex/extensions/centernot.js",
+        "integrity": "sha256-oeS+HiDRkKVTx0eWBUM19fd5BBTeuWbNyKeOlBooo1E="
+      },
+      "input/tex/extensions/color.js": {
+        "path": "es5/input/tex/extensions/color.js",
+        "integrity": "sha256-f9yPfNoWMPNczVeTeboErdnexQxmzrvAWksSkCezJDU="
+      },
+      "input/tex/extensions/colortbl.js": {
+        "path": "es5/input/tex/extensions/colortbl.js",
+        "integrity": "sha256-2cDjljT0Pw4pxtboKjYk4J+YNXR/rlulYVZmD9Sqt5s="
+      },
+      "input/tex/extensions/colorv2.js": {
+        "path": "es5/input/tex/extensions/colorv2.js",
+        "integrity": "sha256-MMCcoZtdd4wXGMR+49drCjAd0gQPEfC0rjstWdZ//iE="
+      },
+      "input/tex/extensions/configmacros.js": {
+        "path": "es5/input/tex/extensions/configmacros.js",
+        "integrity": "sha256-ptRgTL06fnuWkesQgpHd0Ak7l1A1U1dHjGtjeq0NVBk="
+      },
+      "input/tex/extensions/empheq.js": {
+        "path": "es5/input/tex/extensions/empheq.js",
+        "integrity": "sha256-9CW4Na605Dc7YXa2IlkNcmkvGoXwUBjhA1+/z8O+GEI="
+      },
+      "input/tex/extensions/enclose.js": {
+        "path": "es5/input/tex/extensions/enclose.js",
+        "integrity": "sha256-iAT3VvNplGkZw4j1h/gM8tH9kVH3btN1cNAa+Nf7P0w="
+      },
+      "input/tex/extensions/extpfeil.js": {
+        "path": "es5/input/tex/extensions/extpfeil.js",
+        "integrity": "sha256-2NXs11q8Qwam1YlELfpmpDRd7hKINHWRvdrxlVE4gWM="
+      },
+      "input/tex/extensions/gensymb.js": {
+        "path": "es5/input/tex/extensions/gensymb.js",
+        "integrity": "sha256-n1WvJWYEuJp5gLn5A8bzPOPC0OJ5/TR7mkM/5MWN55Q="
+      },
+      "input/tex/extensions/html.js": {
+        "path": "es5/input/tex/extensions/html.js",
+        "integrity": "sha256-42R8hI8mrSKNBwQ/HmPFamRtqdIKbA8YCkBn+p4Q+sw="
+      },
+      "input/tex/extensions/mathtools.js": {
+        "path": "es5/input/tex/extensions/mathtools.js",
+        "integrity": "sha256-BCctaaC2R4PNW2aCDW+CIO5RBAnQsSw4YmQEvp7ZaJw="
+      },
+      "input/tex/extensions/mhchem.js": {
+        "path": "es5/input/tex/extensions/mhchem.js",
+        "integrity": "sha256-rsLh4cQjEpzz0v6GmAZCM1En0RYXNP/kfdme1nYDhic="
+      },
+      "input/tex/extensions/newcommand.js": {
+        "path": "es5/input/tex/extensions/newcommand.js",
+        "integrity": "sha256-pBZppK6SSrg8vD0I+VrpBJCjPNZJ7YZeg2dQEbhwirk="
+      },
+      "input/tex/extensions/noerrors.js": {
+        "path": "es5/input/tex/extensions/noerrors.js",
+        "integrity": "sha256-kxejOwDhFOZ5uzzwffBhAjQhMUEqPaztJbcz2jNPLM0="
+      },
+      "input/tex/extensions/noundefined.js": {
+        "path": "es5/input/tex/extensions/noundefined.js",
+        "integrity": "sha256-uQ7Pg4pvU2OyYKTdTpOYEquvBi+RI0/iD9Y9HH6IpD8="
+      },
+      "input/tex/extensions/physics.js": {
+        "path": "es5/input/tex/extensions/physics.js",
+        "integrity": "sha256-g9WtQ+pHi6+FXg75RW1j0tc10Qx4q3VEAZ4MsLgIOoM="
+      },
+      "input/tex/extensions/require.js": {
+        "path": "es5/input/tex/extensions/require.js",
+        "integrity": "sha256-1Qj4I8LPOVCb3QiPbdF/3iC0gaix1wKqJAYaAPOABsM="
+      },
+      "input/tex/extensions/setoptions.js": {
+        "path": "es5/input/tex/extensions/setoptions.js",
+        "integrity": "sha256-olm4bJ9J/qCKu8Bb9OXtUQ5lhwudfRJ0BOhIZJO4rUA="
+      },
+      "input/tex/extensions/tagformat.js": {
+        "path": "es5/input/tex/extensions/tagformat.js",
+        "integrity": "sha256-oUB/C6ar3fU+0wSKrux9UpDfohOHgYFnn0pixgRRV4Q="
+      },
+      "input/tex/extensions/textcomp.js": {
+        "path": "es5/input/tex/extensions/textcomp.js",
+        "integrity": "sha256-bqpMk4FFpqzgQoBrLQxxDI1NgGOGyX6dDsDG1uX8MM8="
+      },
+      "input/tex/extensions/textmacros.js": {
+        "path": "es5/input/tex/extensions/textmacros.js",
+        "integrity": "sha256-zXg/BI9k9qN1DXFq8OEO0vZTnNGB2s8SBOMj4uQb1kA="
+      },
+      "input/tex/extensions/unicode.js": {
+        "path": "es5/input/tex/extensions/unicode.js",
+        "integrity": "sha256-kD59DRHV1jnrE5Mf09p41Ju/nFm1foKpRdqft7cQE30="
+      },
+      "input/tex/extensions/upgreek.js": {
+        "path": "es5/input/tex/extensions/upgreek.js",
+        "integrity": "sha256-QzXXImcbdxhtZJDjJq2tX3J+0tuVTer+zi0QgDy2UaE="
+      },
+      "input/tex/extensions/verb.js": {
+        "path": "es5/input/tex/extensions/verb.js",
+        "integrity": "sha256-/a+s48E9TyqeMBO/mG/KBNYxdcae7JmxdwXwBqZSjcc="
+      },
+      "output/chtml.js": {
+        "path": "es5/output/chtml.js",
+        "integrity": "sha256-KHAipWcssCEIEE32oMTRriGcydnlPgbMuMAjxH/4Z84="
+      },
+      "output/chtml/fonts/tex.js": {
+        "path": "es5/output/chtml/fonts/tex.js",
+        "integrity": "sha256-tSW3HkGn/bEk72orRNUlDLf8L1bX5zSUrQPQkNDk8oo="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff",
+        "integrity": "sha256-PeeE0HufqPEEwQkoqHjuh5zzMFyuUZXLpmPJwrsBles="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Bold.woff",
+        "integrity": "sha256-rwRUKynqrARVChQMXxdgpkl4OYlCbyVAhVv0FXgZNn0="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Calligraphic-Regular.woff",
+        "integrity": "sha256-Jmg78gH7JYoiN9l1RhbenU7PTMHNOd0ZAkdt99dfHRY="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Bold.woff",
+        "integrity": "sha256-chkhurDQAev/AgbCTLXebKE2RnvxhDp6oyAwugYdHpI="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Fraktur-Regular.woff",
+        "integrity": "sha256-hwZz33LnD4fJGloxfVWMLDtUOSJkrXm7rcbUJK6HZf4="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Bold.woff",
+        "integrity": "sha256-iLmMrTaIkV5Q2lVVP/atGF4NzhNLR/F26RsQD4qbF1w="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff",
+        "integrity": "sha256-NVJU25yhCgmjtfCSnXTrRnD0T76GTAdSagYhPgoMr2w="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff",
+        "integrity": "sha256-HLHDnqZC8mpN/tIwtK6hw8IYaJQh9unAp8GBFpPE+gc="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-BoldItalic.woff",
+        "integrity": "sha256-jqjbsbAub3MPVbTLXUE7eFufXDmAfQoPp9ogaggkpFc="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff",
+        "integrity": "sha256-oAm+pAT3pQDe1I+LmtnPFuElBLMZXdniWXUom4JWsPA="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Math-Regular.woff",
+        "integrity": "sha256-wB0zIeibQDxLgRqhU8TmGO2jQh+S2KByoCyNGQeCoZE="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Bold.woff",
+        "integrity": "sha256-MnkhBLXvae3tkFttFZjtBdgIdoTTjnqU1S48OLoW9H4="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Italic.woff",
+        "integrity": "sha256-/G3fXfQCsmPPsViu2OiZclQsNLcZzYex2zBGGYX3vVs="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_SansSerif-Regular.woff",
+        "integrity": "sha256-tBgTbjs4S6qt7LcL08SKjamCUhATCyiX24CMRO/Ig8s="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Script-Regular.woff",
+        "integrity": "sha256-r5b2fXrM9f0qSmgtC5+LM5+Opv40wxDBaUyLp/bdyW8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff",
+        "integrity": "sha256-xJgQtT7MDYfYAodixRiSQZfdnT+QWwj5nqJBMBCFucs="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size2-Regular.woff",
+        "integrity": "sha256-MOiJtYy8Ua37sDirGpbcQCWqNUKjz/dxL8VezlEGdeI="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size3-Regular.woff",
+        "integrity": "sha256-XNpBVjoJW9cMeOLdoT0PjLkixxyQ//0KAETGUXOmboM="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Size4-Regular.woff",
+        "integrity": "sha256-O8bsqufs9vjX+OoHvdusqGAeLLbonWrvWOeNn22KOY8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Typewriter-Regular.woff",
+        "integrity": "sha256-xW2o1p8aAgi44HA2VsMmS23XSL1FJSTIKwOFtg9qaME="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Vector-Bold.woff",
+        "integrity": "sha256-NuDXLYp6/GlqPnpcc2mAdjRkDemwIle8pEe98SYiGic="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Vector-Regular.woff",
+        "integrity": "sha256-crxXM4bdHUjFu9KGMCyp40AMXrDymOfPv5RbnQj8aI8="
+      },
+      "output/chtml/fonts/woff-v2/MathJax_Zero.woff": {
+        "path": "es5/output/chtml/fonts/woff-v2/MathJax_Zero.woff",
+        "integrity": "sha256-SB45BCUIrjE6YGGK8eNxRquT6TJMmOTHi48X/lXUHgs="
+      },
+      "output/svg.js": {
+        "path": "es5/output/svg.js",
+        "integrity": "sha256-b97lmbJAhR/SezEBfhoYgC2ZdDrE+uggSZiZcXZkdgk="
+      },
+      "output/svg/fonts/tex.js": {
+        "path": "es5/output/svg/fonts/tex.js",
+        "integrity": "sha256-avuOf09/GSVcSxEfSgDAZxa3Dqm5d1FhJ8BU53mdLaQ="
+      },
+      "sre/mathmaps/base.json": {
+        "path": "es5/sre/mathmaps/base.json",
+        "integrity": "sha256-gzEYh7BpR2pqTQxq/n+OVQdchbRLApWIc5wNg1/JErg="
+      },
+      "sre/mathmaps/ca.json": {
+        "path": "es5/sre/mathmaps/ca.json",
+        "integrity": "sha256-3XDZWLC63ROST0zmZ4SSv8y3XE+1ijI/paj7wew/Rnc="
+      },
+      "sre/mathmaps/da.json": {
+        "path": "es5/sre/mathmaps/da.json",
+        "integrity": "sha256-h2J2OJr+eLiHDYYaV8mNDGwHPWgSzEKQJPNpoQ64Q2E="
+      },
+      "sre/mathmaps/de.json": {
+        "path": "es5/sre/mathmaps/de.json",
+        "integrity": "sha256-iectG5Tqjgt4HNNBuy/GbY1amdxft6wEaE0+McYA1g4="
+      },
+      "sre/mathmaps/en.json": {
+        "path": "es5/sre/mathmaps/en.json",
+        "integrity": "sha256-GdmzCdwNJdK94tMTC9N3K218P4MW672FMGvvVayJsqc="
+      },
+      "sre/mathmaps/es.json": {
+        "path": "es5/sre/mathmaps/es.json",
+        "integrity": "sha256-V0IbWItqgJAIvQoMUnxs0bPVdDGUnlKM21qVz2agD6g="
+      },
+      "sre/mathmaps/fr.json": {
+        "path": "es5/sre/mathmaps/fr.json",
+        "integrity": "sha256-665sGOiODGSkIqZOWGKkzQ1Y81cjfxNTjMvZz/JvdI0="
+      },
+      "sre/mathmaps/hi.json": {
+        "path": "es5/sre/mathmaps/hi.json",
+        "integrity": "sha256-bvbzXYNZDMDBDejdM2f5Hy2mVGF3AzAFrvECBxAwrP8="
+      },
+      "sre/mathmaps/it.json": {
+        "path": "es5/sre/mathmaps/it.json",
+        "integrity": "sha256-scNEnZib/RazD6NhN7f1Ly1ISCbeuLL7QEQhURkRoEA="
+      },
+      "sre/mathmaps/nb.json": {
+        "path": "es5/sre/mathmaps/nb.json",
+        "integrity": "sha256-ZxNGPy8feB2M3xPJc3flaHy44ukGDMwD1J4EwVoQWb4="
+      },
+      "sre/mathmaps/nemeth.json": {
+        "path": "es5/sre/mathmaps/nemeth.json",
+        "integrity": "sha256-NfJT5ZkS0uw70IvkJxRi/FiQTV2nTqNo4HPCpZPrlRY="
+      },
+      "sre/mathmaps/nn.json": {
+        "path": "es5/sre/mathmaps/nn.json",
+        "integrity": "sha256-ttFbYggZZfntB65rbBr7G8KhR2z2I5LTAq6Lbez2nWA="
+      },
+      "sre/mathmaps/sv.json": {
+        "path": "es5/sre/mathmaps/sv.json",
+        "integrity": "sha256-MSKJk+fe7CgcLCjyi82uCSCRJbK8SWyJnli+AL754us="
+      },
+      "tex-mml-chtml.js": {
+        "path": "es5/tex-mml-chtml.js",
+        "cdn": "mathjaxJS",
+        "publish": [
+          "a11y/",
+          "input/",
+          "output/",
+          "sre/",
+          "ui/"
+        ],
+        "integrity": "sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="
+      },
+      "ui/lazy.js": {
+        "path": "es5/ui/lazy.js",
+        "integrity": "sha256-ZMtTU/yXZrdgmhSAbbAw/mPuIfdrMfpE0v4xRecSJH4="
+      },
+      "ui/menu.js": {
+        "path": "es5/ui/menu.js",
+        "integrity": "sha256-qPZaEwV0qXmqZ6wi3WGDRqz7d/+pfN4RJJiwl7zxlw0="
+      },
+      "ui/safe.js": {
+        "path": "es5/ui/safe.js",
+        "integrity": "sha256-n+9I2GgneovBhS97p5azPq2BLTiRanExsKKepIlhpqQ="
+      }
     }
   },
   "mermaid": {
-    "version": "8.13.3",
-    "cdn": {
-      "mermaidJS": "dist/mermaid.min.js"
+    "version": "10.9.8",
+    "files": {
+      "mermaid.min.js": {
+        "path": "dist/mermaid.min.js",
+        "cdn": "mermaidJS",
+        "integrity": "sha256-jWB9fvHQd6iqIC4Y5iISv6mSxov+q8XPRdUaEo/mZ10="
+      }
     }
   },
   "meting": {
     "version": "2.0.1",
-    "cdn": {
-      "metingJS": "dist/Meting.min.js"
+    "files": {
+      "Meting.min.js": {
+        "path": "dist/Meting.min.js",
+        "cdn": "metingJS",
+        "integrity": "sha256-lOUP+l9qLbMTaCYKLNdL6sBZF+8JZrFxXmXrVbzSgj0="
+      }
     }
   },
   "plantuml-encoder": {
     "version": "1.4.0",
-    "cdn": {
-      "plantumlEncoderJS": "dist/plantuml-encoder.min.js"
+    "files": {
+      "plantuml-encoder.min.js": {
+        "path": "dist/plantuml-encoder.min.js",
+        "cdn": "plantumlEncoderJS",
+        "integrity": "sha256-eRScmk4VrcNB654K41xHWfTcj/+u+spbMkI7g+cAA+k="
+      }
     }
   },
-  "sharer.js": {
+  "plugin-katex": {
+    "package": "@artalk/plugin-katex",
+    "version": "0.2.5",
+    "files": {
+      "artalk-plugin-katex.js": {
+        "path": "dist/artalk-plugin-katex.js",
+        "cdn": "artalkPluginKaTeXJS",
+        "integrity": "sha256-saDaf3OroftSCIpez9JgZA6obvGnGW88Wipm5C14igM="
+      }
+    }
+  },
+  "plugin-lightbox": {
+    "package": "@artalk/plugin-lightbox",
+    "version": "0.2.5",
+    "files": {
+      "artalk-plugin-lightbox.js": {
+        "path": "dist/artalk-plugin-lightbox.js",
+        "cdn": "artalkPluginLightboxJS",
+        "integrity": "sha256-VZuRJe1hxsZs31nAcYcI3mraFlRWr7VwoxxMxlddIAU="
+      }
+    }
+  },
+  "sharer": {
+    "package": "sharer.js",
     "version": "0.4.2",
-    "cdn": {
-      "sharerJS": "sharer.min.js"
+    "files": {
+      "sharer.min.js": {
+        "path": "sharer.min.js",
+        "cdn": "sharerJS",
+        "integrity": "sha256-AK204Va4Cdkadvsmba+fiQ/KHVbycUjfzgqvefDp6+0="
+      }
     }
   },
   "simple-icons": {
+    "package": "@iconify-json/simple-icons",
+    "version": "1.1.97",
+    "files": {
+      "icons.json": {
+        "path": "icons.json",
+        "integrity": "sha256-+hr1sAbMja/ws9XQ+y++qu7KkQh+MAbhjbrefoi2Y7s="
+      }
+    },
+    "pinned": true
+  },
+  "simple-icons-11": {
+    "package": "simple-icons",
+    "version": "11.10.0",
+    "files": {
+      "handshake_protocol.svg": {
+        "path": "icons/handshake_protocol.svg",
+        "integrity": "sha256-tiwUU60V1vyuV19VDxX1wuBzcJozUsn3mP9ZppNfAl4="
+      },
+      "hive_blockchain.svg": {
+        "path": "icons/hive_blockchain.svg",
+        "integrity": "sha256-E8o019C96PaVRdmAvblFwiNTZsL0dsVuN8TqjO+9AF4="
+      },
+      "spring_creators.svg": {
+        "path": "icons/spring_creators.svg",
+        "integrity": "sha256-+yWBXONBqnABnzAxX/qU+jtV6UtbGKlMFJ004LaiYM0="
+      },
+      "uniqlo_ja.svg": {
+        "path": "icons/uniqlo_ja.svg",
+        "integrity": "sha256-hsbJ8xktHzRIIZnFJYFjIj1lRvO3G89FxT6HX1d1eaY="
+      }
+    },
+    "pinned": true
+  },
+  "simple-icons-4": {
+    "package": "simple-icons",
+    "version": "4.23.0",
+    "files": {
+      "a-frame.svg": {
+        "path": "icons/a-frame.svg",
+        "integrity": "sha256-tB9IC37MPeX9Zbi3hnh7vlVhdn6eby4aCoSDZwL5Yh8="
+      },
+      "about-dot-me.svg": {
+        "path": "icons/about-dot-me.svg",
+        "integrity": "sha256-PP02sW1/Mus1V+qNERFTMCOro5nrJKXZQSNU1vTcy04="
+      },
+      "adobephonegap.svg": {
+        "path": "icons/adobephonegap.svg",
+        "integrity": "sha256-Q+RReUsIIGF6VVoYP2G1J6v7oTLpNBoEHfzFoevls2U="
+      },
+      "alibaba-dot-com.svg": {
+        "path": "icons/alibaba-dot-com.svg",
+        "integrity": "sha256-vq9pU5AfZdJRDRv96I1NXxzXtlxPPjtyq08Ap4N2fCM="
+      },
+      "at-and-t.svg": {
+        "path": "icons/at-and-t.svg",
+        "integrity": "sha256-+Fy7EVBwUBgHY11DCdqVdx+4hwMRNHUKBYFD2StEcao="
+      },
+      "audio-technica.svg": {
+        "path": "icons/audio-technica.svg",
+        "integrity": "sha256-wR0EYZ6wGqTZP76LNAxVXYJoFOIIMYiCn4NBy72Ygqs="
+      },
+      "automatic.svg": {
+        "path": "icons/automatic.svg",
+        "integrity": "sha256-QTVvIhk0UCjF9+STiTg0gztGJ+xVvEwwHTKgIMnQpzk="
+      },
+      "autotask.svg": {
+        "path": "icons/autotask.svg",
+        "integrity": "sha256-AY/z1Ngycr7s3Kk2uOn8QtnM6YJbX0kSWl/mpP4Tt9M="
+      },
+      "aventrix.svg": {
+        "path": "icons/aventrix.svg",
+        "integrity": "sha256-fTP1owRSwHEV/ZCta5CFfl1RGdEkb6Zdkt2aoV7KTjE="
+      },
+      "b-and-rautomation.svg": {
+        "path": "icons/b-and-rautomation.svg",
+        "integrity": "sha256-+pCxRbKmlrZobAWyrMP2GrsBjmGnrtCE2ibYBHJV2yw="
+      },
+      "bancontact.svg": {
+        "path": "icons/bancontact.svg",
+        "integrity": "sha256-pORvxxLmSbqGcQr3s7FL6Yx/bd3b6KWJvYk6K0rOu9Q="
+      },
+      "battle-dot-net.svg": {
+        "path": "icons/battle-dot-net.svg",
+        "integrity": "sha256-TrlwK00L3eXWX6U9+pm8ASK9wnWbfy2cqFwf925eUDg="
+      },
+      "bing.svg": {
+        "path": "icons/bing.svg",
+        "integrity": "sha256-3WPYmIKif8mzRMeWYBd4hncnZO5J1kxot/HzpJoRcAk="
+      },
+      "blockchain-dot-com.svg": {
+        "path": "icons/blockchain-dot-com.svg",
+        "integrity": "sha256-bopl7CWWWhvosLTd5V+9rdbOcEMO3Q2lTbXdp4N94MI="
+      },
+      "brand-dot-ai.svg": {
+        "path": "icons/brand-dot-ai.svg",
+        "integrity": "sha256-GA/JwN+iuBOeA9vEqQulPDfLfzaSOMZQEwu9GiqxEWI="
+      },
+      "cevo.svg": {
+        "path": "icons/cevo.svg",
+        "integrity": "sha256-TYgfO+4D/VOk4TLKi/OIUxUUw9mYhJ4Oe3EOUJ5HxTg="
+      },
+      "chart-dot-js.svg": {
+        "path": "icons/chart-dot-js.svg",
+        "integrity": "sha256-1NwPSTz0Fxix1J1UgkToDFGWhQI7PUkDDvZW6QsspRQ="
+      },
+      "co-op.svg": {
+        "path": "icons/co-op.svg",
+        "integrity": "sha256-yrGu6oWiyCF3Mu0LPb+0w44O/q/bXGYtjQaW5RNd/e0="
+      },
+      "compropago.svg": {
+        "path": "icons/compropago.svg",
+        "integrity": "sha256-sZjwaIeyvbj3zb2RnbkPurVo6M4GVWfQCzPBJW0gwmA="
+      },
+      "conda-forge.svg": {
+        "path": "icons/conda-forge.svg",
+        "integrity": "sha256-mF0rR+boVkm1i/ZfF32NCgBs/ZmDzZVDXhIQUW4yl6Q="
+      },
+      "counter-strike.svg": {
+        "path": "icons/counter-strike.svg",
+        "integrity": "sha256-my2D7PlAYMbVCJHEBakX+lmEoxQMZ6BSwIhhiqNVe48="
+      },
+      "d-wavesystems.svg": {
+        "path": "icons/d-wavesystems.svg",
+        "integrity": "sha256-dWOZ9efoVx7ZIUPfNorMk+eKtNUxfePJez8l0vGWK+M="
+      },
+      "d3-dot-js.svg": {
+        "path": "icons/d3-dot-js.svg",
+        "integrity": "sha256-PR6CKiBLAwq8QKtCfuoIv+gAkq7HhH/6LqskhJL2fw0="
+      },
+      "dev-dot-to.svg": {
+        "path": "icons/dev-dot-to.svg",
+        "integrity": "sha256-IKBGV1yF8kOqawdoBBO6xuNRXmZTi8mrN7f44/gJfLM="
+      },
+      "diagrams-dot-net.svg": {
+        "path": "icons/diagrams-dot-net.svg",
+        "integrity": "sha256-4uBoTksUMCsW+BIAzwnG8VFtEOlNxzAN/kkf7+GdyAE="
+      },
+      "digi-keyelectronics.svg": {
+        "path": "icons/digi-keyelectronics.svg",
+        "integrity": "sha256-z/l7cZCxoKDJgQnm8zMYCHFQ82vTxMEfYvxykr3gk4Q="
+      },
+      "dot-net.svg": {
+        "path": "icons/dot-net.svg",
+        "integrity": "sha256-CmecyICKXOyeXD9mLQVIjtu5qxnIRBX6FnPxoVH0KG8="
+      },
+      "draugiem-dot-lv.svg": {
+        "path": "icons/draugiem-dot-lv.svg",
+        "integrity": "sha256-QknGDP2oWzHnU821rliZH46OHHgtF8M4fU0Kt3EJxQk="
+      },
+      "eclipsevert-dot-x.svg": {
+        "path": "icons/eclipsevert-dot-x.svg",
+        "integrity": "sha256-YYTPn75NZBYdEDuvljl38o/CRWR/klFLf8y1HuQkjJI="
+      },
+      "ember-dot-js.svg": {
+        "path": "icons/ember-dot-js.svg",
+        "integrity": "sha256-xx4Ezh3gT25cWNw3Pfe2A5Uvd7ZqCO4gkEhxo/35B28="
+      },
+      "everplaces.svg": {
+        "path": "icons/everplaces.svg",
+        "integrity": "sha256-hVhW0S7EjpFWi/184hpL84ApEq0SyusGT7JfbOTT+qc="
+      },
+      "evry.svg": {
+        "path": "icons/evry.svg",
+        "integrity": "sha256-i+4XQ/g12DLWKD28bd6TUZgpL7+hzpQmD5EztaWacII="
+      },
+      "f-droid.svg": {
+        "path": "icons/f-droid.svg",
+        "integrity": "sha256-3m4E8cGxHH6ZiP8sq7DPR7Zl2cLb5Mo1xnppaikKT9E="
+      },
+      "f-secure.svg": {
+        "path": "icons/f-secure.svg",
+        "integrity": "sha256-Z7Z/7P+/vGtUF0nSiR+6HReigtvlxhWj6V3GAcYFVTk="
+      },
+      "fedramp.svg": {
+        "path": "icons/fedramp.svg",
+        "integrity": "sha256-jtyJ6QFQiimL8pcAwLOMzCLJCoG/HgYtp7ZmZ54Nwg4="
+      },
+      "ferrarin-dot-v-dot.svg": {
+        "path": "icons/ferrarin-dot-v-dot.svg",
+        "integrity": "sha256-6GO4AF/QQBOkgIUgJ073H4uQuA9cx3Ur39IQfuPjNts="
+      },
+      "fraunhofer-gesellschaft.svg": {
+        "path": "icons/fraunhofer-gesellschaft.svg",
+        "integrity": "sha256-yveZSLXBoXN56jmnJmRwGQOctV7XMkWGfHcQLpccuQE="
+      },
+      "freedesktop-dot-org.svg": {
+        "path": "icons/freedesktop-dot-org.svg",
+        "integrity": "sha256-7+GwRGzDUN/YdRokPPS2s7XAhgRzHeXcxkz0v9PFKAU="
+      },
+      "gauges.svg": {
+        "path": "icons/gauges.svg",
+        "integrity": "sha256-o9eda9ED202xD57Kzpr+UMWjkJoIk1f0HFMZznfVt3c="
+      },
+      "gog-dot-com.svg": {
+        "path": "icons/gog-dot-com.svg",
+        "integrity": "sha256-jQZS8Q7Ne7t3Z8E2mAVrqZUlUvV0tlaLufQ0nqhXDTE="
+      },
+      "gov-dot-uk.svg": {
+        "path": "icons/gov-dot-uk.svg",
+        "integrity": "sha256-ToN8zvMt4y8CeFk0ALppSXuC0sKFqXqUU/Pn0qym4W4="
+      },
+      "graphcool.svg": {
+        "path": "icons/graphcool.svg",
+        "integrity": "sha256-XR5hO3WP5UwjqAxmefIbC/jxfPEXSrFCEpLsuxKEb5o="
+      },
+      "hackhands.svg": {
+        "path": "icons/hackhands.svg",
+        "integrity": "sha256-aw9YIzhnsULaN8MN/uV6i6uncOCyPu7XK1rCoJ3io6w="
+      },
+      "highly.svg": {
+        "path": "icons/highly.svg",
+        "integrity": "sha256-O0v4L+O/e2knWpuGJMISWmPqebLP0d1oCED/7JrslCM="
+      },
+      "hipchat.svg": {
+        "path": "icons/hipchat.svg",
+        "integrity": "sha256-ynjIIjry7lknF4K7QqaQLAlpT9kldVXzqpUVIJgj6y0="
+      },
+      "hockeyapp.svg": {
+        "path": "icons/hockeyapp.svg",
+        "integrity": "sha256-Q0BRJSGfguS6H4c5XFPTajJfQ4tf9Cvoc9FxoPKKfwQ="
+      },
+      "hotels-dot-com.svg": {
+        "path": "icons/hotels-dot-com.svg",
+        "integrity": "sha256-xVtlzfSuH5gbg1SjkiZGuN1J7e+sbskxUqaXBU7qZa8="
+      },
+      "ideal.svg": {
+        "path": "icons/ideal.svg",
+        "integrity": "sha256-NEu0HrDvWn1a0uOLVNtmBM8j/x8Q5bq9lhYkAajozmg="
+      },
+      "itch-dot-io.svg": {
+        "path": "icons/itch-dot-io.svg",
+        "integrity": "sha256-ialUhFY6Edx3hwy5VlQwr3CxSOwzkNloqSv7Yn6PSTY="
+      },
+      "klout.svg": {
+        "path": "icons/klout.svg",
+        "integrity": "sha256-YcEfcNMVc3oNxFGoRAne/oN8LJScnkUXFRp7JvTjKUQ="
+      },
+      "ko-fi.svg": {
+        "path": "icons/ko-fi.svg",
+        "integrity": "sha256-/sMcQHpqvi+QXLPlXbA+/bG6v3UZDXO4JZY/Nq9/otM="
+      },
+      "last-dot-fm.svg": {
+        "path": "icons/last-dot-fm.svg",
+        "integrity": "sha256-gOSS7A5ZGiwMZ+Yc+r3I46f9CtHvFW4y+VbdV8Lz8sU="
+      },
+      "libraries-dot-io.svg": {
+        "path": "icons/libraries-dot-io.svg",
+        "integrity": "sha256-ySELiYE73Dzf+KXowuc1TJTXsvquCGNpdtqUfXMU03A="
+      },
+      "linewebtoon.svg": {
+        "path": "icons/linewebtoon.svg",
+        "integrity": "sha256-b1qNU7qgyHHWgZngky90Wy/3lgeHle/Kgi9lUu7Bc+I="
+      },
+      "livestream.svg": {
+        "path": "icons/livestream.svg",
+        "integrity": "sha256-TBkTK1aQGXB6PPBd+S6B8B7+mIAxhMqLcHF+EvFkbhI="
+      },
+      "mail-dot-ru.svg": {
+        "path": "icons/mail-dot-ru.svg",
+        "integrity": "sha256-hF7dvGZPbNx+c4cWs3nKTPbLsKc5Rqx12B8+U4U5Rjk="
+      },
+      "material-ui.svg": {
+        "path": "icons/material-ui.svg",
+        "integrity": "sha256-dh/haVcuDmAaUnDNLrCHVZ6otqQsZvPv0MnzGodGeQg="
+      },
+      "mathworks.svg": {
+        "path": "icons/mathworks.svg",
+        "integrity": "sha256-ja15wVP36Xap8Xgt3sJcaN3aiQs7UqYCvEnEBgQcE/Y="
+      },
+      "max-planck-gesellschaft.svg": {
+        "path": "icons/max-planck-gesellschaft.svg",
+        "integrity": "sha256-JW0l7dwmC+vppW8l5/jYysIx449u4VGTIdK7HMGZeAs="
+      },
+      "micro-dot-blog.svg": {
+        "path": "icons/micro-dot-blog.svg",
+        "integrity": "sha256-HX9ji+qiQj6crwhMuVkTo6r5p8KvM+ey73VeqyJ0QBA="
+      },
+      "mobx-state-tree.svg": {
+        "path": "icons/mobx-state-tree.svg",
+        "integrity": "sha256-lOaYZE835eVRHvFK+IG0ufnGR05qa5h24WXZFACjPjw="
+      },
+      "monogram.svg": {
+        "path": "icons/monogram.svg",
+        "integrity": "sha256-qr2rD09y8TxQKPe0rZzphRaZuzrfJyMa/EmBhAoCONI="
+      },
+      "newjapanpro-wrestling.svg": {
+        "path": "icons/newjapanpro-wrestling.svg",
+        "integrity": "sha256-xLZfJFS6gBF2ilHY/iPVcBTPCxWBhL+quZAl2+3Q0BY="
+      },
+      "next-dot-js.svg": {
+        "path": "icons/next-dot-js.svg",
+        "integrity": "sha256-ZThq+iRMKpM7ocF/1N0ctH9vqlR2xO7UL/D9tooAoGo="
+      },
+      "node-dot-js.svg": {
+        "path": "icons/node-dot-js.svg",
+        "integrity": "sha256-AH8M9bm83HTHHJfXGnMBppJLCbenqw5+y/k2UTCjKF0="
+      },
+      "node-red.svg": {
+        "path": "icons/node-red.svg",
+        "integrity": "sha256-XHZAkQ2VwGxteZIsILfsmAd1uGcDyf3cmhMc13uCXIg="
+      },
+      "nuxt-dot-js.svg": {
+        "path": "icons/nuxt-dot-js.svg",
+        "integrity": "sha256-tjSGqsSIQvfpeAXLsud0bzrBa18X19hBmqmzdLZrFIY="
+      },
+      "p5-dot-js.svg": {
+        "path": "icons/p5-dot-js.svg",
+        "integrity": "sha256-fXmrtjvsYGJ3lUuyyyNkTs0K/5F6QIwOpPIZzOPiRWg="
+      },
+      "parse-dot-ly.svg": {
+        "path": "icons/parse-dot-ly.svg",
+        "integrity": "sha256-Y0XLjYcFBaWj4jJWm0M0MhQJFE6HLX6o3mwCdTsISKk="
+      },
+      "periscope.svg": {
+        "path": "icons/periscope.svg",
+        "integrity": "sha256-nUhwZsLhrnd9V7poXNXK1RRZwg1qgQ/E3Z3ih+5JSyk="
+      },
+      "pi-hole.svg": {
+        "path": "icons/pi-hole.svg",
+        "integrity": "sha256-G6tAR6q0066iE9SsojZrEzz6sL8WlSsU78y3f2XikXc="
+      },
+      "picarto-dot-tv.svg": {
+        "path": "icons/picarto-dot-tv.svg",
+        "integrity": "sha256-zqekLskeqTnbuAIzYkOUDu/3GHtQh737sVrbxDKoCqo="
+      },
+      "pingup.svg": {
+        "path": "icons/pingup.svg",
+        "integrity": "sha256-rd68BmzTye6g8h3UzYUDsK+6OJqr4+Bvp9unzfA8tFU="
+      },
+      "player-dot-me.svg": {
+        "path": "icons/player-dot-me.svg",
+        "integrity": "sha256-HX3bBUXFTMkPA1pnyHkESL2p7Nl+Pu9IKYH00knqHAM="
+      },
+      "pop_os.svg": {
+        "path": "icons/pop_os.svg",
+        "integrity": "sha256-Qei1QSK1Zl4JhJToEQM6G/eQNJ/VDiwHajxo934zLI4="
+      },
+      "pr-dot-co.svg": {
+        "path": "icons/pr-dot-co.svg",
+        "integrity": "sha256-9QtcLS5zvMNsQ3gcAk1oXX5iEzZF5/Et27rxH8oBwUE="
+      },
+      "pre-commit.svg": {
+        "path": "icons/pre-commit.svg",
+        "integrity": "sha256-FLF/TOMZJHAp6rGHOcwyWvddyKd/QnxZyCCIWAnmkGc="
+      },
+      "proto-dot-io.svg": {
+        "path": "icons/proto-dot-io.svg",
+        "integrity": "sha256-AH3GEP55VqjPlpv5m2Zs3cFb3gkmajYAw/SBMy9mJYY="
+      },
+      "protocols-dot-io.svg": {
+        "path": "icons/protocols-dot-io.svg",
+        "integrity": "sha256-Fsf4jjgDuR9wf+G2gDG4Xxgr2aO6/XzEgQm+9G8zPPM="
+      },
+      "quantopian.svg": {
+        "path": "icons/quantopian.svg",
+        "integrity": "sha256-OxJJNT87ZAScjAPtia5iwFw4OHPMT4+dk5wZe5w86So="
+      },
+      "redux-saga.svg": {
+        "path": "icons/redux-saga.svg",
+        "integrity": "sha256-YKbd+mNpob0JKryPpiOg6zQwBB228+WSs/pj0anydr4="
+      },
+      "repl-dot-it.svg": {
+        "path": "icons/repl-dot-it.svg",
+        "integrity": "sha256-xyyYMCr14acwDjEAk3l9gISSeSz1eX+V/lWKfYImvq4="
+      },
+      "reveal-dot-js.svg": {
+        "path": "icons/reveal-dot-js.svg",
+        "integrity": "sha256-0K88hXeMQL+ltlSAaXxq8DMkw52MvhgVyjde+ivHjmI="
+      },
+      "rocket-dot-chat.svg": {
+        "path": "icons/rocket-dot-chat.svg",
+        "integrity": "sha256-A9L/WTJAhaFphkyVyusxXhzuB3xJAFhpGGfmT5VWXRk="
+      },
+      "rolls-royce.svg": {
+        "path": "icons/rolls-royce.svg",
+        "integrity": "sha256-rw7TPXxqtMu/yVJTDZMaNJUJVJl8S0WgAyKG1mzgyeE="
+      },
+      "rollup-dot-js.svg": {
+        "path": "icons/rollup-dot-js.svg",
+        "integrity": "sha256-sOVncuQWtsg+RCp5Xugr7vS7u26kgxGHP2uWWNv8tjU="
+      },
+      "sat-dot-1.svg": {
+        "path": "icons/sat-dot-1.svg",
+        "integrity": "sha256-LJkv0kTGlPHTZR4txFWOCJRst/roPaULkLsrDQsNuTw="
+      },
+      "scikit-learn.svg": {
+        "path": "icons/scikit-learn.svg",
+        "integrity": "sha256-LxwAjNcfPfor8W+wp4JEYfMUycWvxs2fY596yXVPGhQ="
+      },
+      "semantic-release.svg": {
+        "path": "icons/semantic-release.svg",
+        "integrity": "sha256-VCjoIC3DcXXScR1GYLpdL5W3vKAfmCv4+ArTzFabSGg="
+      },
+      "shields-dot-io.svg": {
+        "path": "icons/shields-dot-io.svg",
+        "integrity": "sha256-0WxblyGn7ROWekOb7lGhjJzwGYOengRkylVy4hDxWrQ="
+      },
+      "socket-dot-io.svg": {
+        "path": "icons/socket-dot-io.svg",
+        "integrity": "sha256-WccqKX5s6MjYIkj0v2ZvaI5vYQ3+0cFKOJjnPlyJazw="
+      },
+      "sprint.svg": {
+        "path": "icons/sprint.svg",
+        "integrity": "sha256-/IPH6MgMe6yoI3mIJCTQqhWxWgH6qeu2V9dl3ZOcezA="
+      },
+      "staticman.svg": {
+        "path": "icons/staticman.svg",
+        "integrity": "sha256-2cDfdqPXbab6tneQwOl2OMf5TeR5pI3nC0msd5ILZ6I="
+      },
+      "storify.svg": {
+        "path": "icons/storify.svg",
+        "integrity": "sha256-GJJLbAYvqJf+Cxafvw8s7GKALW7CxvXYUweTbkxdjvo="
+      },
+      "styled-components.svg": {
+        "path": "icons/styled-components.svg",
+        "integrity": "sha256-1ydR2joktW+JL+kMmZROdj/Ez7W+NOnGLDgc5XJDKTY="
+      },
+      "t-mobile.svg": {
+        "path": "icons/t-mobile.svg",
+        "integrity": "sha256-IUsP3kxxGEmblDfELzv/bIbpuRNVlP/v4geMRnIA3cg="
+      },
+      "tencentweibo.svg": {
+        "path": "icons/tencentweibo.svg",
+        "integrity": "sha256-12CuJX4wErSQxY+RCc3CKT7z2BFk/TRHRMG2Jf+IWFU="
+      },
+      "three-dot-js.svg": {
+        "path": "icons/three-dot-js.svg",
+        "integrity": "sha256-WqN3FxbQBkrCBYnFxYd29Rk0HJ/Z0e/N5TmhuUbV1KY="
+      },
+      "tp-link.svg": {
+        "path": "icons/tp-link.svg",
+        "integrity": "sha256-ST6fFRSGJ6BTUoJcLMYJXVITrw05a5MYfeoYtn4AgJk="
+      },
+      "trip-dot-com.svg": {
+        "path": "icons/trip-dot-com.svg",
+        "integrity": "sha256-fIYWoezFko0yF3cyHc4yQeyoiVe0EyRxIre2qO11aX4="
+      },
+      "ts-node.svg": {
+        "path": "icons/ts-node.svg",
+        "integrity": "sha256-rZ5ZG6a4xid4mL83mCcbz1z/1zay/n5rYNEbn8Mz6Z4="
+      },
+      "vine.svg": {
+        "path": "icons/vine.svg",
+        "integrity": "sha256-lPTBraAD2N4LlAWhgiUE52u/TtAvBtMJ4mLlH+/YKPM="
+      },
+      "virb.svg": {
+        "path": "icons/virb.svg",
+        "integrity": "sha256-opO1JodCfA19IV01CElis+v1ozW9GFq3U/hc4bEHL9k="
+      },
+      "vue-dot-js.svg": {
+        "path": "icons/vue-dot-js.svg",
+        "integrity": "sha256-dN/GAkXZGTNvVk5ArfxOFlgKZ3ugHQ8yDsTWGR2eDiQ="
+      },
+      "warnerbros-dot.svg": {
+        "path": "icons/warnerbros-dot.svg",
+        "integrity": "sha256-MpgFGCCnzZff85qi4T0k3DAmKPjldJ+GEFkWbrGRbF4="
+      },
+      "webcomponents-dot-org.svg": {
+        "path": "icons/webcomponents-dot-org.svg",
+        "integrity": "sha256-D4Y+Li7TkHXEX0yk9Zvt4SIZU7Cg5kCHV12Ss9rDnPk="
+      },
+      "weights-and-biases.svg": {
+        "path": "icons/weights-and-biases.svg",
+        "integrity": "sha256-5PqOoD9mhc+bq7UvqXh2DCBV69l5dhDMQj0nuVAmvPU="
+      },
+      "write-dot-as.svg": {
+        "path": "icons/write-dot-as.svg",
+        "integrity": "sha256-HLhLI95MqbV7onrHjHxXMN5GLJbvseepFtvPVeO1iyk="
+      },
+      "x-dot-org.svg": {
+        "path": "icons/x-dot-org.svg",
+        "integrity": "sha256-KjrXSBxFV/pM4AdLR98noMCbkQ4JqTHACskkVgocvmI="
+      },
+      "x-pack.svg": {
+        "path": "icons/x-pack.svg",
+        "integrity": "sha256-eT01fFDcVD4N8CGEvEgu59q3+G7YA5EL5ubEMjlg0BI="
+      },
+      "yandex.svg": {
+        "path": "icons/yandex.svg",
+        "integrity": "sha256-IJlDHBuVLAQdssqHg7ty8xWAQHQNGJgH37wGP9zAhlE="
+      },
+      "yourtravel-dot-tv.svg": {
+        "path": "icons/yourtravel-dot-tv.svg",
+        "integrity": "sha256-90eZYls1nC7TLSIfAUcFT1n+8yFSlH2vJwEnq2w4VAI="
+      },
+      "z-wave.svg": {
+        "path": "icons/z-wave.svg",
+        "integrity": "sha256-pAUW6jwnot5YykUDKYC9tJGbLRj6JH/bcfaYNIqoAUQ="
+      }
+    },
+    "pinned": true
+  },
+  "simple-icons-5": {
+    "package": "simple-icons",
     "version": "5.21.1",
-    "cdn": {
-      "simpleIconsPrefix": "icons/"
-    }
+    "files": {
+      "alitalia.svg": {
+        "path": "icons/alitalia.svg",
+        "integrity": "sha256-ThrNYJZYZMp5e7knF0iK60lOSUZu4RCOMOu2VUBJjUg="
+      },
+      "appannie.svg": {
+        "path": "icons/appannie.svg",
+        "integrity": "sha256-E+m8NXLbGCWLBwpCZxRacmmGlUkTi8WNVj5sDkAuttE="
+      },
+      "dataversioncontrol.svg": {
+        "path": "icons/dataversioncontrol.svg",
+        "integrity": "sha256-jzWOfVL8cn2zwX+yls5OdEEULVuM8y2Sl2pe28UChmA="
+      },
+      "googlecast.svg": {
+        "path": "icons/googlecast.svg",
+        "integrity": "sha256-1lKZtNe6ASee8B+X6Y7y1ORu8ZBiS+qPHEFQqWweLKM="
+      },
+      "java.svg": {
+        "path": "icons/java.svg",
+        "integrity": "sha256-iyi7EufXcq8BjvPltkjNNMPKpN1Jgh0i7MJZMHAoX/c="
+      },
+      "koding.svg": {
+        "path": "icons/koding.svg",
+        "integrity": "sha256-B2nNjS31GcnbiigEFvxYsuWNgPNobx0V2uHTZb5CbGs="
+      },
+      "linode.svg": {
+        "path": "icons/linode.svg",
+        "integrity": "sha256-FMFLOJf/GoIfqZVDiWeahqWIekI/K1S6RR1B+Sd7Ud8="
+      },
+      "materialui.svg": {
+        "path": "icons/materialui.svg",
+        "integrity": "sha256-RLGeknPpbRdG+fcN3V/4BnJQ2kmY9kOOEFkTEeTytB8="
+      },
+      "pjsip.svg": {
+        "path": "icons/pjsip.svg",
+        "integrity": "sha256-RQMwSWnOutjO99jVycOWp8J3xJzgCEMPdEIiEXCTSVE="
+      },
+      "pytorchlightning.svg": {
+        "path": "icons/pytorchlightning.svg",
+        "integrity": "sha256-7nJEo5dmBRZwLW1Du2NOSFC0T+W73zWv55yOhl6y5eI="
+      },
+      "saltstack.svg": {
+        "path": "icons/saltstack.svg",
+        "integrity": "sha256-ztfpx8b+YgF4mBId8kTwSFCshN/tXF1KWtpgdiEA5So="
+      },
+      "skyliner.svg": {
+        "path": "icons/skyliner.svg",
+        "integrity": "sha256-tQ0Lpz6NhNX+pDrGsYGWIgnNfAkS7tAPj5sIMJOY9Z4="
+      },
+      "transferwise.svg": {
+        "path": "icons/transferwise.svg",
+        "integrity": "sha256-GFZoe8hwwVGV3Q8ctYMZP2eki0rvzqkZTi76W4vhm8E="
+      }
+    },
+    "pinned": true
   },
   "tablesort": {
     "version": "5.3.0",
-    "cdn": {
-      "tablesort": "src/tablesort.min.js"
+    "files": {
+      "tablesort.min.js": {
+        "path": "dist/tablesort.min.js",
+        "cdn": "tablesort",
+        "integrity": "sha256-Rc3RmIeg0nGjZiC1F5lsy8kvRfaDNpbBnzc52/vSRTg="
+      }
+    }
+  },
+  "tabs": {
+    "package": "@github/tab-container-element",
+    "version": "4.5.0",
+    "files": {
+      "tabs.min.js": {
+        "path": "dist/bundle.js",
+        "cdn": "tabsjs",
+        "integrity": "sha256-x24+URxQ5EZFRkEW7si9g4NFiwFN9G6+c0FLX37ZVQ0="
+      }
     }
   },
   "twemoji": {
     "version": "13.1.0",
-    "cdn": {
-      "twemojiJS": "dist/twemoji.min.js"
+    "files": {
+      "twemoji.min.js": {
+        "path": "dist/twemoji.min.js",
+        "cdn": "twemojiJS",
+        "integrity": "sha256-Dg5SWeP/jqgF4MVmDGM29/RrFDMuPK+4KTnh2z2otvg="
+      }
     }
   },
   "twikoo": {
-    "version": "1.6.16",
-    "cdn": {
-      "twikooAllJS": "dist/twikoo.all.min.js",
-      "twikooJS": "dist/twikoo.min.js"
+    "version": "2.0.20",
+    "files": {
+      "twikoo.all.min.js": {
+        "path": "dist/twikoo.all.min.js",
+        "cdn": "twikooAllJS",
+        "integrity": "sha256-sSMxGiXuS8s++INYIrJQcQLVXE0kxk8YaAxAhX/sOi0="
+      },
+      "twikoo.min.js": {
+        "path": "dist/twikoo.min.js",
+        "cdn": "twikooJS",
+        "integrity": "sha256-wCl+ZzNRtTpuQDEbwKpSgPouRcYa2LVK5yc+mmhEYA0="
+      }
     }
   },
   "typeit": {
-    "version": "7.0.4",
-    "cdn": {
-      "typeitJS": "dist/typeit.min.js"
+    "version": "8.8.7",
+    "files": {
+      "typeit.min.js": {
+        "path": "dist/index.umd.js",
+        "cdn": "typeitJS",
+        "integrity": "sha256-kqlC25lZT50AqAcBaqrgkchqNVPpgCXfanJe2fKQxGg="
+      }
     }
   },
   "valine": {
     "version": "1.4.16",
-    "cdn": {
-      "valineJS": "dist/Valine.min.js"
+    "files": {
+      "Valine.min.js": {
+        "path": "dist/Valine.min.js",
+        "cdn": "valineJS",
+        "integrity": "sha256-ZVhCWftf6XOTUcX0ZuZZzN0svMZ8mNRD3znV0Lkl/64="
+      }
     }
   },
   "vssue": {
     "version": "1.4.8",
-    "cdn": {
-      "vssueBitbucketJS": "dist/vssue.bitbucket.min.js",
-      "vssueGiteaJS": "dist/vssue.gitea.min.js",
-      "vssueGiteeJS": "dist/vssue.gitee.min.js",
-      "vssueGithubJS": "dist/vssue.github.min.js",
-      "vssueGitlabJS": "dist/vssue.gitlab.min.js",
-      "vssueCSS": "dist/vssue.min.css"
+    "files": {
+      "vssue.bitbucket.min.js": {
+        "path": "dist/vssue.bitbucket.min.js",
+        "cdn": "vssueBitbucketJS",
+        "integrity": "sha256-FHpjQKyF3vpRDJpgFU3OoWa46jgs/oHSovK3QvMFIy8="
+      },
+      "vssue.gitea.min.js": {
+        "path": "dist/vssue.gitea.min.js",
+        "cdn": "vssueGiteaJS",
+        "integrity": "sha256-vYpFtLe44cV3PBF4rILAnpQujAxnyDNjF70/LVmA2Qk="
+      },
+      "vssue.gitee.min.js": {
+        "path": "dist/vssue.gitee.min.js",
+        "cdn": "vssueGiteeJS",
+        "integrity": "sha256-AfUJvnE5bNb6KoNX/SsA0Qp6ZfgOd8KvT1Cn8YgbPgA="
+      },
+      "vssue.github.min.js": {
+        "path": "dist/vssue.github.min.js",
+        "cdn": "vssueGithubJS",
+        "integrity": "sha256-VLWXtK/Vp2Qu5riVjO2+WsNV83qUIKhZrvxQGiqOmYQ="
+      },
+      "vssue.gitlab.min.js": {
+        "path": "dist/vssue.gitlab.min.js",
+        "cdn": "vssueGitlabJS",
+        "integrity": "sha256-Z6WKZ+aOGRJ0WxBi8IReIDrx30NYyUFcooA7hnBQjGM="
+      },
+      "vssue.min.css": {
+        "path": "dist/vssue.min.css",
+        "cdn": "vssueCSS",
+        "integrity": "sha256-TbwwDeex8tVnphEel4ohEGJhn3Mz6wQXATtj11u75ok="
+      }
     }
   },
   "vue": {
     "version": "2.6.14",
-    "cdn": {
-      "vueRuntimeJS": "dist/vue.runtime.min.js"
+    "files": {
+      "vue.runtime.min.js": {
+        "path": "dist/vue.runtime.min.js",
+        "cdn": "vueRuntimeJS",
+        "integrity": "sha256-3mkCdZP8OLlhwYrsLYP+Y9Il2eBqvqtVSNSm6deq0so="
+      }
+    }
+  },
+  "waline": {
+    "package": "@waline/client",
+    "version": "3.17.0",
+    "files": {
+      "waline.css": {
+        "path": "dist/waline.css",
+        "cdn": "walineCSS",
+        "integrity": "sha256-nkGK99OlB/bErdl5Mu1yjNCKgWk5NPZ3x1FDxyZSOXY="
+      },
+      "waline.js": {
+        "path": "dist/waline.umd.js",
+        "cdn": "walineJS",
+        "integrity": "sha256-nJlxltclSjSAlTvMlFmeL64SB8XHXJ0Za+MIf5wCIZg="
+      }
     }
   },
   "wavedrom": {
-    "version": "3.5.0",
-    "cdn": {
-      "wavedromJS": "wavedrom.min.js",
-      "wavedromDefaultSkinJS": "skins/default.js"
+    "version": "3.11.1",
+    "files": {
+      "skins/default.js": {
+        "path": "skins/default.js",
+        "cdn": "wavedromDefaultSkinJS",
+        "integrity": "sha256-bUKjUpel+qLgflZd3EfdbhIorwRYgSkaZKM2s/Bi0VI="
+      },
+      "wavedrom.min.js": {
+        "path": "wavedrom.min.js",
+        "cdn": "wavedromJS",
+        "integrity": "sha256-f6332vyE0N4xgEi0481qhu1ZOLK1ecU5ngKFsy5PG3k="
+      }
     }
   }
 }
