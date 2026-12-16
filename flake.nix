@@ -23,6 +23,7 @@
     {
       packages = forAllSystems ({ pkgs }: {
         inherit (pkgs) hugo wrangler;
+        browser-assets = import ./nix/assets.nix { inherit pkgs; src = self; };
       });
 
       devShells = forAllSystems ({ pkgs }: {
@@ -80,6 +81,10 @@
             exec concurrently --kill-others "${server.program}" "${tailwind.program} --watch=always"
           '';
 
+          update-assets = app "doit-update-assets" [ pkgs.nodejs_26 ] ''
+            exec node vendor-assets/update.mts
+          '';
+
           format = app "doit-format" [ pkgs.prettier ] ''
             if [[ $# == 0 ]]; then set -- . --write; fi
             exec prettier "$@"
@@ -90,7 +95,7 @@
             exec vnu --skip-non-html --format json --stdout "$(realpath result)"
           '';
 
-          test-ui = app "doit-test-ui" [ pkgs.hugo pkgs.git pkgs.nodejs_24 pkgs.playwright-test ] ''
+          test-ui = app "doit-test-ui" [ pkgs.hugo pkgs.git pkgs.nodejs_26 pkgs.playwright-test ] ''
             ${tailwind.program}
             git diff --exit-code -- assets/css/main.css
             exec playwright test "$@"

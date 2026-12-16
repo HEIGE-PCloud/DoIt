@@ -1,0 +1,52 @@
+{{- /* Local files and remote downloads must match the same lock, before transforms. */ -}}
+{{- $target := . -}}
+{{- $resource := resources.Get $target -}}
+{{- $parts := split $target "/" -}}
+{{- if or (lt (len $parts) 3) (ne (index $parts 0) "lib") -}}
+    {{- return $resource -}}
+{{- end -}}
+
+{{- $name := index $parts 1 -}}
+{{- $file := delimit (after 2 $parts) "/" -}}
+{{- $lock := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
+{{- $package := index $lock $name -}}
+{{- if not $package.files -}}
+    {{- return $resource -}}
+{{- end -}}
+{{- $entry := index $package.files $file -}}
+{{- if not $entry -}}
+    {{- /* A package directory may also contain theme-owned files. */ -}}
+    {{- if not $resource -}}
+        {{- errorf "DoIt: missing dependency lock for %s" $target -}}
+    {{- end -}}
+    {{- return $resource -}}
+{{- end -}}
+
+{{- if not $resource -}}
+    {{- $base := site.Params.dependencies.npmBase | default "https://cdn.jsdelivr.net/npm" -}}
+    {{- $url := printf "%s/%s@%s/%s" (strings.TrimSuffix "/" $base) $name $package.version $entry.path -}}
+    {{- $resource = resources.GetRemote $url -}}
+    {{- if not $resource -}}
+        {{- errorf "DoIt: missing dependency %s (%s)" $target $url -}}
+        {{- return false -}}
+    {{- end -}}
+{{- end -}}
+
+{{- $actual := (resources.Fingerprint "sha256" $resource).Data.Integrity -}}
+{{- if ne $actual $entry.integrity -}}
+    {{- errorf "DoIt: %s integrity mismatch, expected %s, got %s" $target $entry.integrity $actual -}}
+    {{- return false -}}
+{{- end -}}
+{{- /* Publish companion files at the relative paths used by the parent. */ -}}
+{{- with $entry.publish -}}
+    {{- $prefix := . -}}
+    {{- range $local, $_ := $package.files -}}
+        {{- if hasPrefix $local $prefix -}}
+            {{- $path := printf "lib/%s/%s" $name $local -}}
+            {{- with partialCached "dependency.html" $path $path -}}
+                {{- .Publish -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return resources.Copy $target $resource -}}

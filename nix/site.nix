@@ -1,6 +1,7 @@
 { pkgs, src, history, preview }:
 
 let
+  assets = import (src + "/nix/assets.nix") { inherit pkgs src; };
   bundle = builtins.path { path = history; name = "history.bundle"; };
 in
 pkgs.runCommand (if preview then "doit-preview" else "doit-site") {
@@ -10,6 +11,8 @@ pkgs.runCommand (if preview then "doit-preview" else "doit-site") {
   cp -R ${src} DoIt
   chmod -R u+w DoIt
   cd DoIt
+
+  cp -RL ${assets}/lib/. assets/lib/
 
   # Hugo needs the commit and tree objects for GitInfo, but no historical blobs.
   git init -q

@@ -824,12 +824,7 @@ optimizeImages = true
 
   # {{< version 0.2.7 changed >}} 第三方库文件的 CDN 设置
   [params.cdn]
-    # CDN 数据文件名称, 默认不启用
-    # ("jsdelivr.yml")
-    # 位于 "themes/DoIt/assets/data/cdn/" 目录
-    # 可以在你的项目下相同路径存放你自己的数据文件:
-    # "assets/data/cdn/"
-    data = ""
+    baseURL = ""
 
   # {{< version 0.2.8 >}} 兼容性设置
   [params.compatibility]
@@ -950,13 +945,12 @@ series = "series"
 
 ```toml
 [params.cdn]
-  # CDN 数据文件名称, 默认不启用
-  # ("jsdelivr.yml")
-  data = ""
-````
+  baseURL = "https://cdn.jsdelivr.net/npm"
+```
 
-默认的 CDN 数据文件位于 `themes/DoIt/assets/data/cdn/` 目录.
-可以在你的项目下相同路径存放你自己的数据文件: `assets/data/cdn/`.
+将 `baseURL` 留空即可自托管。设置后，生产环境中的浏览器会从支持 `<baseURL>/<包名>@<版本>/<路径>` 格式的 npm CDN 加载资源。DoIt 从 `assets/data/dependencies.json` 读取版本和路径。可用 `params.cdn.echartsJS` 等配置单独指定文件地址。
+
+若只需更换构建时的下载镜像并保留自托管，请设置 `params.dependencies.npmBase`。原有的 `data = "jsdelivr.yml"` 和站点 `assets/data/cdn/` 下的自定义配置文件仍然有效。
 {{< /admonition >}}
 
 {{< admonition tip "关于社交链接配置的技巧" >}}

@@ -5,7 +5,7 @@
     {{- $integrity := .Integrity -}}
     {{- $resource := .Resource -}}
     {{- if and (not $resource) $href (not (urls.Parse $href).Host) -}}
-        {{- $resource = resources.Get $href -}}
+        {{- $resource = partialCached "dependency.html" $href $href -}}
     {{- end -}}
     {{- with .Content -}}
         {{- $resource = resources.FromString $.Path . -}}

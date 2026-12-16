@@ -30,46 +30,6 @@
             ]
         },
         {
-            "name": "katex",
-            "version": "0.19.1",
-            "files": [
-                {
-                    "remote": "dist/katex.min.js",
-                    "local": "katex/katex.min.js"
-                },
-                {
-                    "remote": "dist/katex.min.css",
-                    "local": "katex/katex.min.css"
-                },
-                {
-                    "remote": "dist/contrib/auto-render.min.js",
-                    "local": "katex/auto-render.min.js"
-                },
-                {
-                    "remote": "dist/contrib/copy-tex.min.js",
-                    "local": "katex/copy-tex.min.js"
-                },
-                {
-                    "remote": "dist/contrib/mhchem.min.js",
-                    "local": "katex/mhchem.min.js"
-                }
-            ]
-        },
-        {
-            "name": "echarts",
-            "version": "6.1.0",
-            "files": [
-                {
-                    "remote": "dist/echarts.min.js",
-                    "local": "echarts/echarts.min.js"
-                },
-                {
-                    "remote": "theme/macarons.min.js",
-                    "local": "echarts/macarons.min.js"
-                }
-            ]
-        },
-        {
             "name": "artalk",
             "version": "2.10.1",
             "files": [
