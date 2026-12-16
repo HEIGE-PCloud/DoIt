@@ -438,9 +438,9 @@ bundle = false
     # Utterances comment config (https://utteranc.es/)
     # Utterances comment 评论系统设置 (https://utteranc.es/)
     [page.comment.utterances]
-      enable = true
+      enable = false
       # owner/repo
-      repo = "Hugo-DoIt/utterances-comments"
+      repo = ""
       issueTerm = "pathname"
       label = ""
       lightTheme = "github-light"
@@ -476,14 +476,14 @@ bundle = false
     # giscus comment config (https://giscus.app/)
     # giscus comment 评论系统设置 (https://giscus.app/)
     [page.comment.giscus]
-      enable = false
+      enable = true
       # owner/repo
-      dataRepo = ""
-      dataRepoId = ""
-      dataCategory = ""
-      dataCategoryId = ""
+      dataRepo = "HEIGE-PCloud/DoIt"
+      dataRepoId = "MDEwOlJlcG9zaXRvcnkzNTgyMzMxNDk="
+      dataCategory = "General"
+      dataCategoryId = "MDE4OkRpc2N1c3Npb25DYXRlZ29yeTMyODc4MDk5"
       dataMapping = "pathname"
-      dataStrict = "0"
+      dataStrict = "1"
       dataReactionsEnabled = "1"
       dataEmitMetadata = "0"
       dataInputPosition = "bottom"
