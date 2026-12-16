@@ -13,24 +13,21 @@ URLs bypass the build-time resolver.
 ## Offline builds
 
 Run `nix build .#browser-assets` in the theme repository while online.
-Copy the contents of `result/lib/` into the site's `assets/lib/` before
+Copy the contents of `result/lib/` with `cp -RL` into the site's `assets/lib/` before
 building offline. Refresh those files whenever the lock changes. The Nix
 example site build supplies them automatically and disables Hugo HTTP access.
 
-## Updating the lock
+## Updating assets
 
-Dependabot maintains exact versions and archive integrity in this private npm
-project. On an upgrade branch, run from the repository root:
+Run `python3 vendor-assets/update.py` from the repository root. The scheduled
+workflow runs the same command and opens one PR for changes. For each new
+release the script downloads the selected files from jsDelivr and records
+their SHA-256 hashes in `assets/data/dependencies.json`. It discovers KaTeX
+fonts from the new stylesheet. Hugo and Nix read this file directly.
 
-```sh
-nix build .#browser-assets && cp result/dependencies.json assets/data/
-```
-
-Review and commit the generated file on the same branch. The site build
-rejects a stale manifest. Nix verifies the npm tarballs, then `extract.py`
-reads the browser files and all font URLs in KaTeX CSS without installing
-packages or running lifecycle scripts. Check upstream license and notice
-changes when upgrading.
+Review version and file changes before merging. Updates trust jsDelivr for
+the initial bytes. The committed hashes detect later changes and mismatched
+mirrors. The updater leaves unchanged versions pinned.
 
 Macarons uses upstream `theme/macarons.js` because the CDN generates the
 minified variant dynamically. Hugo minifies it after verification.

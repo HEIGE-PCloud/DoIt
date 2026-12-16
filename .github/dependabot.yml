@@ -9,8 +9,3 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-  - package-ecosystem: "npm"
-    directory: "/vendor-assets"
-    versioning-strategy: increase
-    schedule:
-      interval: "monthly"

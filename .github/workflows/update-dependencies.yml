@@ -18,3 +18,19 @@ jobs:
         with:
           reviewers: |
             HEIGE-PCloud
+
+  browser-assets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 vendor-assets/update.py
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        with:
+          branch: update-dependencies/browser-assets
+          add-paths: assets/data/dependencies.json
+          commit-message: Update browser assets and SHA-256 hashes
+          title: Update browser assets and SHA-256 hashes
+          body: Refresh the pinned files from jsDelivr for Hugo and Nix.

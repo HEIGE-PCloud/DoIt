@@ -12,11 +12,7 @@ pkgs.runCommand (if preview then "doit-preview" else "doit-site") {
   chmod -R u+w DoIt
   cd DoIt
 
-  if ! diff -u assets/data/dependencies.json ${assets}/dependencies.json; then
-    echo "Refresh with nix build .#browser-assets && cp result/dependencies.json assets/data/" >&2
-    exit 1
-  fi
-  cp -R ${assets}/lib/. assets/lib/
+  cp -RL ${assets}/lib/. assets/lib/
 
   # Hugo needs the commit and tree objects for GitInfo, but no historical blobs.
   git init -q
