@@ -19,7 +19,8 @@ example site build supplies them automatically and disables Hugo HTTP access.
 
 ## Updating assets
 
-Run `python3 vendor-assets/update.py` from the repository root. The scheduled
+Run `node vendor-assets/update.mts` from the repository root with Node 24.
+No package installation is required. The scheduled
 workflow runs the same command and opens one PR for changes. For each new
 release the script downloads the selected files from jsDelivr and records
 their SHA-256 hashes in `assets/data/dependencies.json`. It discovers KaTeX
@@ -33,3 +34,5 @@ Macarons uses upstream `theme/macarons.js` because the CDN generates the
 minified variant dynamically. Hugo minifies it after verification.
 The local copy-tex selection stylesheet is retained separately.
 The root `dependencies.json` and scheduled updater still manage other libraries.
+
+Run `node --test tests/dependencies.test.mts` with Hugo on PATH to test the resolver.
