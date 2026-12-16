@@ -15,27 +15,7 @@
 {{- $params := .Params | merge .Site.Params.page -}}
 
 {{- if eq hugo.Environment "production" -}}
-    {{- $cdn := .Site.Params.cdn -}}
-    {{- with $cdn.data -}}
-        {{- $cdnData := printf "data/cdn/%v" . | resources.Get | transform.Unmarshal -}}
-        {{- $cdn = dict "simpleIconsPrefix" $cdnData.prefix.simpleIcons -}}
-        {{- $prefix := $cdnData.prefix.libFiles | default "" -}}
-        {{- range $key, $value := $cdnData.libFiles -}}
-            {{- if hasPrefix $value "locked/" -}}
-                {{- $parts := split $value "/" -}}
-                {{- $name := index $parts 1 -}}
-                {{- $package := index (resources.Get "data/dependencies.json" | transform.Unmarshal) $name -}}
-                {{- $file := index $package.files (index $parts 2) -}}
-                {{- $value = printf "%s@%s/%s" $name $package.version $file.path -}}
-            {{- end -}}
-            {{- if hasPrefix $value "https://" -}}
-                {{- $cdn = $value | dict $key | merge $cdn -}}
-            {{- else -}}
-                {{- $cdn = printf "%v%v" $prefix $value | dict $key | merge $cdn -}}
-            {{- end -}}
-        {{- end -}}
-    {{- end -}}
-    {{- .Scratch.Set "cdn" $cdn -}}
+    {{- .Scratch.Set "cdn" (partialCached "cdn.html" .Site.Params.cdn .Site.Language.Lang) -}}
     {{- .Scratch.Set "fingerprint" .Site.Params.fingerprint -}}
     {{- .Scratch.Set "analytics" .Site.Params.analytics -}}
     {{- .Scratch.Set "comment" $params.comment -}}

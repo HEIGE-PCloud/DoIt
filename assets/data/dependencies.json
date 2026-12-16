@@ -1,26 +1,79 @@
 {
+  "@artalk/plugin-katex": {
+    "version": "0.1.5",
+    "cdn": {
+      "artalkPluginKaTeXJS": "dist/artalk-plugin-katex.js"
+    }
+  },
+  "@artalk/plugin-lightbox": {
+    "version": "0.1.1",
+    "cdn": {
+      "artalkPluginLightboxJS": "dist/artalk-plugin-lightbox.js"
+    }
+  },
+  "@waline/client": {
+    "version": "2.3.2",
+    "cdn": {
+      "walineJS": "dist/waline.js",
+      "walineCSS": "dist/waline.css"
+    }
+  },
+  "aplayer": {
+    "version": "1.10.1",
+    "cdn": {
+      "aplayerCSS": "dist/APlayer.min.css",
+      "aplayerJS": "dist/APlayer.min.js"
+    }
+  },
+  "artalk": {
+    "version": "2.5.5",
+    "cdn": {
+      "artalkJS": "dist/Artalk.js",
+      "artalkCSS": "dist/Artalk.css",
+      "artalkLiteJS": "dist/ArtalkLite.js",
+      "artalkLiteCSS": "dist/ArtalkLite.css"
+    }
+  },
+  "cookieconsent": {
+    "version": "3.1.1",
+    "cdn": {
+      "cookieconsentCSS": "build/cookieconsent.min.css",
+      "cookieconsentJS": "build/cookieconsent.min.js"
+    }
+  },
   "echarts": {
     "files": {
       "echarts.min.js": {
         "integrity": "sha256-tmslrrTfhOMxmdwhaUAU0zbSIsvZ3rDlp8FL1qoND9A=",
-        "path": "dist/echarts.min.js"
+        "path": "dist/echarts.min.js",
+        "cdn": "echartsJS"
       },
       "macarons.min.js": {
         "integrity": "sha256-Gqc/kz8P2SsC4+HeGCmbFaLVNuspxLl1W4qyXVT1ZA0=",
-        "path": "theme/macarons.js"
+        "path": "theme/macarons.js",
+        "cdn": "echartsMacaronsJS"
       }
     },
     "version": "6.1.0"
+  },
+  "gitalk": {
+    "version": "1.7.2",
+    "cdn": {
+      "gitalkCSS": "dist/gitalk.min.css",
+      "gitalkJS": "dist/gitalk.min.js"
+    }
   },
   "katex": {
     "files": {
       "auto-render.min.js": {
         "integrity": "sha256-5TctGZvNrotN5x0PfOunKkuhJ3SifGCm8fd9A7MijuQ=",
-        "path": "dist/contrib/auto-render.min.js"
+        "path": "dist/contrib/auto-render.min.js",
+        "cdn": "katexAutoRenderJS"
       },
       "copy-tex.min.js": {
         "integrity": "sha256-xXHEm1IMuOkEAoczgoayF4Pjm0dmYLi1bZ4cA37q6v8=",
-        "path": "dist/contrib/copy-tex.min.js"
+        "path": "dist/contrib/copy-tex.min.js",
+        "cdn": "katexCopyTexJS"
       },
       "fonts/KaTeX_AMS-Regular.ttf": {
         "integrity": "sha256-aFNIQLz90r/7bw6N60hoTdAefwTqKBMmdXevuQbeHRM=",
@@ -264,17 +317,132 @@
       },
       "katex.min.css": {
         "integrity": "sha256-AOCwlBcbB/WEIgdfRptP6sKy97zhruyUPAjaTWl/Tc8=",
-        "path": "dist/katex.min.css"
+        "path": "dist/katex.min.css",
+        "cdn": "katexCSS",
+        "publish": "fonts/"
       },
       "katex.min.js": {
         "integrity": "sha256-+hQEmLjPyDAsvl58sb28H5Urw4s/oljt4J5z7b+adLw=",
-        "path": "dist/katex.min.js"
+        "path": "dist/katex.min.js",
+        "cdn": "katexJS"
       },
       "mhchem.min.js": {
         "integrity": "sha256-qvIBRcC47NRQzPbrDOvs4vd9jmoCww0pHyjBFntXst8=",
-        "path": "dist/contrib/mhchem.min.js"
+        "path": "dist/contrib/mhchem.min.js",
+        "cdn": "katexMhchemJS"
       }
     },
     "version": "0.19.1"
+  },
+  "lg-thumbnail.js": {
+    "version": "1.2.0",
+    "cdn": {
+      "lightgalleryThumbnailJS": "dist/lg-thumbnail.min.js"
+    }
+  },
+  "lg-zoom.js": {
+    "version": "1.3.0",
+    "cdn": {
+      "lightgalleryZoomJS": "dist/lg-zoom.min.js"
+    }
+  },
+  "lightgallery.js": {
+    "version": "1.4.0",
+    "cdn": {
+      "lightgalleryCSS": "dist/css/lightgallery.min.css",
+      "lightgalleryJS": "dist/js/lightgallery.min.js"
+    }
+  },
+  "mapbox-gl": {
+    "version": "2.3.1",
+    "cdn": {
+      "mapboxGLCSS": "dist/mapbox-gl.min.css",
+      "mapboxGLJS": "dist/mapbox-gl.min.js"
+    }
+  },
+  "mermaid": {
+    "version": "8.13.3",
+    "cdn": {
+      "mermaidJS": "dist/mermaid.min.js"
+    }
+  },
+  "meting": {
+    "version": "2.0.1",
+    "cdn": {
+      "metingJS": "dist/Meting.min.js"
+    }
+  },
+  "plantuml-encoder": {
+    "version": "1.4.0",
+    "cdn": {
+      "plantumlEncoderJS": "dist/plantuml-encoder.min.js"
+    }
+  },
+  "sharer.js": {
+    "version": "0.4.2",
+    "cdn": {
+      "sharerJS": "sharer.min.js"
+    }
+  },
+  "simple-icons": {
+    "version": "5.21.1",
+    "cdn": {
+      "simpleIconsPrefix": "icons/"
+    }
+  },
+  "tablesort": {
+    "version": "5.3.0",
+    "cdn": {
+      "tablesort": "src/tablesort.min.js"
+    }
+  },
+  "twemoji": {
+    "version": "13.1.0",
+    "cdn": {
+      "twemojiJS": "dist/twemoji.min.js"
+    }
+  },
+  "twikoo": {
+    "version": "1.6.16",
+    "cdn": {
+      "twikooAllJS": "dist/twikoo.all.min.js",
+      "twikooJS": "dist/twikoo.min.js"
+    }
+  },
+  "typeit": {
+    "version": "7.0.4",
+    "cdn": {
+      "typeitJS": "dist/typeit.min.js"
+    }
+  },
+  "valine": {
+    "version": "1.4.16",
+    "cdn": {
+      "valineJS": "dist/Valine.min.js"
+    }
+  },
+  "vssue": {
+    "version": "1.4.8",
+    "cdn": {
+      "vssueBitbucketJS": "dist/vssue.bitbucket.min.js",
+      "vssueGiteaJS": "dist/vssue.gitea.min.js",
+      "vssueGiteeJS": "dist/vssue.gitee.min.js",
+      "vssueGithubJS": "dist/vssue.github.min.js",
+      "vssueGitlabJS": "dist/vssue.gitlab.min.js",
+      "vssueCSS": "dist/vssue.min.css"
+    }
+  },
+  "vue": {
+    "version": "2.6.14",
+    "cdn": {
+      "vueRuntimeJS": "dist/vue.runtime.min.js"
+    }
+  },
+  "wavedrom": {
+    "version": "3.5.0",
+    "cdn": {
+      "wavedromJS": "wavedrom.min.js",
+      "wavedromDefaultSkinJS": "skins/default.js"
+    }
   }
 }

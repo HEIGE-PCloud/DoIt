@@ -1,0 +1,36 @@
+{{- $config := . | default dict -}}
+{{- $base := $config.baseURL -}}
+{{- $urls := dict -}}
+{{- /* Keep site-provided CDN presets and the old built-in preset name working. */ -}}
+{{- with $config.data -}}
+    {{- $preset := resources.Get (printf "data/cdn/%s" .) -}}
+    {{- if $preset -}}
+        {{- $data := $preset | transform.Unmarshal -}}
+        {{- $urls = dict "simpleIconsPrefix" $data.prefix.simpleIcons -}}
+        {{- range $key, $value := $data.libFiles -}}
+            {{- if not (urls.Parse $value).Host -}}
+                {{- $value = printf "%s%s" ($data.prefix.libFiles | default "") $value -}}
+            {{- end -}}
+            {{- $urls = merge $urls (dict $key $value) -}}
+        {{- end -}}
+    {{- else if eq . "jsdelivr.yml" -}}
+        {{- $base = $base | default "https://cdn.jsdelivr.net/npm" -}}
+    {{- else -}}
+        {{- errorf "DoIt: unknown CDN preset %q" . -}}
+    {{- end -}}
+{{- end -}}
+{{- with $base -}}
+    {{- $manifest := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
+    {{- range $name, $package := $manifest -}}
+        {{- $prefix := printf "%s/%s@%s/" (strings.TrimSuffix "/" $base) $name $package.version -}}
+        {{- range $key, $path := $package.cdn -}}
+            {{- $urls = merge $urls (dict $key (print $prefix $path)) -}}
+        {{- end -}}
+        {{- range $package.files -}}
+            {{- if .cdn -}}
+                {{- $urls = merge $urls (dict .cdn (print $prefix .path)) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return merge $urls $config -}}

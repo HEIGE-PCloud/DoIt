@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
+import { posix } from "node:path";
 
-type Files = Record<string, { integrity: string; path: string }>;
-type Dependency = { files: Files; version: string };
+type Files = Record<string, { integrity: string; path: string; cdn?: string; publish?: string }>;
+type Dependency = { files?: Files; version: string };
 
 async function download(url: string) {
   const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
@@ -11,6 +12,7 @@ async function download(url: string) {
 }
 
 async function update(name: string, dependency: Dependency) {
+  if (!dependency.files) return; // CDN-only mappings for vendored libraries
   const metadata = await download(`https://data.jsdelivr.com/v1/package/npm/${name}`);
   const { tags } = await metadata.json();
   const version = tags.latest;
@@ -22,21 +24,23 @@ async function update(name: string, dependency: Dependency) {
     const response = await download(`https://cdn.jsdelivr.net/npm/${name}@${version}/${path}`);
     const data = Buffer.from(await response.arrayBuffer());
     const digest = createHash("sha256").update(data).digest("base64");
-    files[local] = { integrity: `sha256-${digest}`, path };
+    files[local] = { ...dependency.files?.[local], integrity: `sha256-${digest}`, path };
     return data;
   }
 
-  for (const [local, { path }] of Object.entries(dependency.files)) {
-    // Rebuild the font list from the new KaTeX stylesheet.
-    if (name === "katex" && local.startsWith("fonts/")) continue;
+  // Rebuild companion directories from the new stylesheets.
+  const prefixes = Object.values(dependency.files).flatMap(file => file.publish ?? []);
+  for (const [local, { path, publish }] of Object.entries(dependency.files)) {
+    if (prefixes.some(prefix => local.startsWith(prefix))) continue;
     const data = await pin(local, path);
-    if (name === "katex" && local === "katex.min.css") {
+    if (publish) {
       const css = data.toString();
-      const fonts = [...css.matchAll(/url\(["']?(fonts\/[\w.-]+)["']?\)/g)];
-      if (!fonts.length || fonts.length !== css.match(/url\(/g)?.length) {
-        throw new Error("Review changed KaTeX font references");
+      const refs = [...css.matchAll(/url\(["']?([\w.-]+\/[\w.-]+)["']?\)/g)];
+      if (!refs.length || refs.length !== css.match(/url\(/g)?.length ||
+          refs.some(([, ref]) => !ref.startsWith(publish))) {
+        throw new Error(`Review changed asset references in ${path}`);
       }
-      for (const [, font] of fonts) await pin(font, `dist/${font}`);
+      for (const [, ref] of refs) await pin(ref, posix.join(posix.dirname(path), ref));
     }
   }
 

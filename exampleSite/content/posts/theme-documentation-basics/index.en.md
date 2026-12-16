@@ -820,12 +820,7 @@ Please open the code block below to view the complete sample configuration {{< f
 
   # {{< version 0.2.7 changed >}} CDN config for third-party library files
   [params.cdn]
-    # CDN data file name, disabled by default
-    # ("jsdelivr.yml")
-    # located in "themes/DoIt/assets/data/cdn/" directory
-    # you can store your own data files in the same path under your project:
-    # "assets/data/cdn/"
-    data = ""
+    baseURL = ""
 
   # {{< version 0.2.8 >}} Compatibility config
   [params.compatibility]
@@ -947,13 +942,12 @@ Or you can place image files in the `/assets` or `/static` directory, and config
 
 ```toml
 [params.cdn]
-  # CDN data file name, disabled by default
-  # ("jsdelivr.yml")
-  data = ""
-````
+  baseURL = "https://cdn.jsdelivr.net/npm"
+```
 
-The default CDN data file is located in `themes/DoIt/assets/data/cdn/` directory.
-You can store your own data file in the same path under your project: `assets/data/cdn/`.
+Leave `baseURL` empty to self-host. In production, setting it directs browsers to an npm CDN serving `<baseURL>/<package>@<version>/<path>`. DoIt reads versions and paths from `assets/data/dependencies.json`. Set an individual URL such as `params.cdn.echartsJS` to override a file.
+
+For a build-time mirror while keeping files on your own site, set `params.dependencies.npmBase` instead. Existing `data = "jsdelivr.yml"` and site-provided presets under `assets/data/cdn/` still work.
 {{< /admonition >}}
 
 {{< admonition tip "Tips about social Configuration" >}}

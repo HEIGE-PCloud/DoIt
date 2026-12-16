@@ -11,9 +11,6 @@
         {{- $resource = resources.FromString $.Path . -}}
     {{- end -}}
     {{- if $resource -}}
-        {{- if eq $href "lib/katex/katex.min.css" -}}
-            {{- partialCached "katex-fonts.html" . "katex" -}}
-        {{- end -}}
         {{- with .Template -}}
             {{- $resource = $resource | resources.ExecuteAsTemplate . $.Context -}}
         {{- end -}}

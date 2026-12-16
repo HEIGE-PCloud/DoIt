@@ -8,7 +8,13 @@ access to jsDelivr unless matching local assets are available. Set
 The default path verifies SHA-256 before transforming or publishing files.
 A missing download or a mismatch fails the build. If a cached download is
 corrupt, rebuild with a fresh Hugo cache directory. Explicit runtime CDN
-URLs bypass the build-time resolver.
+URLs bypass the build-time resolver. Set `params.cdn.baseURL` to an npm CDN
+to deliver mapped files directly to browsers in production.
+
+In `assets/data/dependencies.json`, a locked file's `cdn` key names its URL
+override. A stylesheet's `publish` prefix selects companion files to verify
+and publish beside it. Packages with only a top-level `cdn` map retain their
+previous CDN versions and paths. Their local files still ship with the theme.
 
 ## Offline builds
 

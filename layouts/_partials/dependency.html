@@ -10,12 +10,12 @@
 {{- $file := delimit (after 2 $parts) "/" -}}
 {{- $lock := resources.Get "data/dependencies.json" | transform.Unmarshal -}}
 {{- $package := index $lock $name -}}
-{{- if not $package -}}
+{{- if not $package.files -}}
     {{- return $resource -}}
 {{- end -}}
 {{- $entry := index $package.files $file -}}
 {{- if not $entry -}}
-    {{- /* KaTeX copy-tex CSS is a local compatibility stylesheet. */ -}}
+    {{- /* A package directory may also contain theme-owned files. */ -}}
     {{- if not $resource -}}
         {{- errorf "DoIt: missing dependency lock for %s" $target -}}
     {{- end -}}
@@ -36,5 +36,17 @@
 {{- if ne $actual $entry.integrity -}}
     {{- errorf "DoIt: %s integrity mismatch, expected %s, got %s" $target $entry.integrity $actual -}}
     {{- return false -}}
+{{- end -}}
+{{- /* Publish companion files at the relative paths used by the parent. */ -}}
+{{- with $entry.publish -}}
+    {{- $prefix := . -}}
+    {{- range $local, $_ := $package.files -}}
+        {{- if hasPrefix $local $prefix -}}
+            {{- $path := printf "lib/%s/%s" $name $local -}}
+            {{- with partialCached "dependency.html" $path $path -}}
+                {{- .Publish -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
 {{- end -}}
 {{- return resources.Copy $target $resource -}}
