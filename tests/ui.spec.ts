@@ -14,6 +14,13 @@ test("Hugo publishes the article and its stylesheets", async ({ request }) => {
   }
 });
 
+test("image shortcode respects the optimisation setting", async ({ page }) => {
+  await page.goto("/images/");
+  await expect(page.getByAltText("Inherited")).toHaveAttribute("srcset", /.+/);
+  expect(await page.getByAltText("Disabled").getAttribute("srcset")).toBeNull();
+  await expect(page.getByAltText("Enabled")).toHaveAttribute("srcset", /.+/);
+});
+
 test("mobile navigation opens, closes, and reaches the article", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

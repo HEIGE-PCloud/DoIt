@@ -15,6 +15,9 @@ path = "/excluded"
 defaultTheme = "light"
 mainSections = ["posts"]
 
+[params.image]
+optimise = true
+
 [params.home.posts]
 paginate = 1
 
