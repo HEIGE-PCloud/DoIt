@@ -28,8 +28,11 @@ Hugo HTTP access. A checksum mismatch or missing download fails the build.
 ## Updating assets
 
 Run `nix run .#update-assets` from the repository root. The flake supplies
-Node 26. The scheduled workflow runs the same app and opens one PR for
-changes. Hugo and Nix read `assets/data/dependencies.json` directly.
+Node 26. Hugo and Nix read `assets/data/dependencies.json` directly.
+Each scheduled or manual workflow run checks for updates once, then opens
+or refreshes one PR per changed entry on `update-dependencies/<key>`.
+Each PR links to the new npm version and uses the entry's `description`
+to explain what the dependency does in DoIt.
 
 Each key names a directory under `assets/lib/`. Set `package` when the npm
 name differs from that directory. File keys are local paths, `path` is the
