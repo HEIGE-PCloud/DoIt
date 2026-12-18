@@ -105,7 +105,7 @@
     "pinned": true
   },
   "gitalk": {
-    "version": "1.7.2",
+    "version": "1.8.0",
     "files": {
       "gitalk.css": {
         "path": "dist/gitalk.css",
@@ -115,7 +115,7 @@
       "gitalk.min.js": {
         "path": "dist/gitalk.min.js",
         "cdn": "gitalkJS",
-        "integrity": "sha256-Pmj85ojLaPOWwRtlMJwmezB/Qg8BzvJp5eTzvXaYAfA="
+        "integrity": "sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="
       }
     }
   },
@@ -483,17 +483,17 @@
     }
   },
   "mapbox-gl": {
-    "version": "2.3.1",
+    "version": "2.15.0",
     "files": {
       "mapbox-gl.min.css": {
         "path": "dist/mapbox-gl.css",
         "cdn": "mapboxGLCSS",
-        "integrity": "sha256-WtwSG924h7TXV6qapZ8x5GNlV/n5RXEp0KzBOC4nMzw="
+        "integrity": "sha256-zy0HsKcYGtHYBDlDLGruL8UAMxlizCfK+kpn6NAOf+8="
       },
       "mapbox-gl.min.js": {
         "path": "dist/mapbox-gl.js",
         "cdn": "mapboxGLJS",
-        "integrity": "sha256-X1RZQK3SuMDYJB/XKghfejt+EMPolreMUdl3F9yY/pE="
+        "integrity": "sha256-MC7pFTG8EjaTyqUut09xovuf9hMR9U1Z7DwEMl3Fsvc="
       }
     }
   },
@@ -510,12 +510,12 @@
   },
   "mapbox-gl-rtl-text": {
     "package": "@mapbox/mapbox-gl-rtl-text",
-    "version": "0.2.0",
+    "version": "0.2.3",
     "files": {
       "mapbox-gl-rtl-text.js": {
         "path": "mapbox-gl-rtl-text.js",
         "cdn": "mapboxRTLJS",
-        "integrity": "sha256-Hk+YfkCSUl3CvQg92gX1+GR7t6Bl7kIZvUt2rtd4/1o="
+        "integrity": "sha256-lDKfB+RVxfqifTM873dj95yw/G6p+NjP2AoGgTwS+Mo="
       }
     }
   },
@@ -911,12 +911,12 @@
     }
   },
   "meting": {
-    "version": "2.0.1",
+    "version": "2.0.2",
     "files": {
       "Meting.min.js": {
         "path": "dist/Meting.min.js",
         "cdn": "metingJS",
-        "integrity": "sha256-lOUP+l9qLbMTaCYKLNdL6sBZF+8JZrFxXmXrVbzSgj0="
+        "integrity": "sha256-656Pn0lfzbjFgzE6OdsEkFsaxl0ye4HZOzV8fH8/nXA="
       }
     }
   },
@@ -975,33 +975,33 @@
     "pinned": true
   },
   "tablesort": {
-    "version": "5.3.0",
+    "version": "5.8.0",
     "files": {
       "tablesort.min.js": {
         "path": "dist/tablesort.min.js",
         "cdn": "tablesort",
-        "integrity": "sha256-Rc3RmIeg0nGjZiC1F5lsy8kvRfaDNpbBnzc52/vSRTg="
+        "integrity": "sha256-dv80Aq4OwAINLhRzJEu8mQ8GtzE2DpOD2jduZOCNIp8="
       }
     }
   },
   "tabs": {
     "package": "@github/tab-container-element",
-    "version": "4.5.0",
+    "version": "4.9.0",
     "files": {
       "tabs.min.js": {
         "path": "dist/bundle.js",
         "cdn": "tabsjs",
-        "integrity": "sha256-x24+URxQ5EZFRkEW7si9g4NFiwFN9G6+c0FLX37ZVQ0="
+        "integrity": "sha256-DO7Ci48ljYZvl4TG/Tp3JolcEO9gkjTWogVXixFRZHY="
       }
     }
   },
   "twemoji": {
-    "version": "13.1.0",
+    "version": "13.1.1",
     "files": {
       "twemoji.min.js": {
         "path": "dist/twemoji.min.js",
         "cdn": "twemojiJS",
-        "integrity": "sha256-Dg5SWeP/jqgF4MVmDGM29/RrFDMuPK+4KTnh2z2otvg="
+        "integrity": "sha256-vley0l5KB/7VMUOLVW8bG29HLkIGFw2VhvOQ+icuICQ="
       }
     }
   },
@@ -1031,12 +1031,12 @@
     }
   },
   "valine": {
-    "version": "1.4.16",
+    "version": "1.5.3",
     "files": {
       "Valine.min.js": {
         "path": "dist/Valine.min.js",
         "cdn": "valineJS",
-        "integrity": "sha256-ZVhCWftf6XOTUcX0ZuZZzN0svMZ8mNRD3znV0Lkl/64="
+        "integrity": "sha256-Lb/Sq1zF0ecN4bqy/bue64K+slKjVFtOh5PlcBS5VxY="
       }
     }
   },
@@ -1076,12 +1076,12 @@
     }
   },
   "vue": {
-    "version": "2.6.14",
+    "version": "2.7.16",
     "files": {
       "vue.runtime.min.js": {
         "path": "dist/vue.runtime.min.js",
         "cdn": "vueRuntimeJS",
-        "integrity": "sha256-3mkCdZP8OLlhwYrsLYP+Y9Il2eBqvqtVSNSm6deq0so="
+        "integrity": "sha256-xAMCDwIRHvbd5giMcuS69YSttbQIpWK+8UE+H1PguJk="
       }
     }
   },
