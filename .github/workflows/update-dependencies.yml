@@ -5,20 +5,60 @@ on:
     - cron: 0 0 * * *
   workflow_dispatch:
 
+env:
+  MANIFEST: assets/data/dependencies.json
+
 jobs:
   browser-assets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      updates: ${{ steps.changes.outputs.updates }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix run --no-update-lock-file .#update-assets
+      - name: Collect changed dependencies
+        id: changes
+        shell: bash
+        run: |
+          updates=$(git show "HEAD:$MANIFEST" | jq -c --slurpfile updated "$MANIFEST" '
+            [to_entries[] | .key as $key | $updated[0][$key] as $new
+             | select(.value.version != $new.version)
+             | {key, package: ($new.package // $key), from: .value.version, to: $new.version,
+                description: $new.description, entry: ($new | tojson)}]
+          ')
+          echo "updates=$updates" >> "$GITHUB_OUTPUT"
+
+  pull-request:
+    needs: browser-assets
+    if: needs.browser-assets.outputs.updates != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.browser-assets.outputs.updates) }}
+    name: Update ${{ matrix.package }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
-      - run: nix run --no-update-lock-file .#update-assets
+      - name: Apply only this dependency's update
+        env:
+          KEY: ${{ matrix.key }}
+          ENTRY: ${{ matrix.entry }}
+        run: |
+          jq --arg key "$KEY" --argjson entry "$ENTRY" '.[$key] = $entry' "$MANIFEST" > updated.json
+          mv updated.json "$MANIFEST"
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
-          branch: update-dependencies/browser-assets
-          add-paths: assets/data/dependencies.json
-          commit-message: Update browser assets and SHA-256 hashes
-          title: Update browser assets and SHA-256 hashes
-          body: Refresh the pinned files from jsDelivr for Hugo and Nix.
+          branch: update-dependencies/${{ matrix.key }}
+          add-paths: ${{ env.MANIFEST }}
+          commit-message: Bump ${{ matrix.package }} from ${{ matrix.from }} to ${{ matrix.to }}
+          title: Bump ${{ matrix.package }} from ${{ matrix.from }} to ${{ matrix.to }}
+          body: |
+            Updates [`${{ matrix.package }}`](https://www.npmjs.com/package/${{ matrix.package }}/v/${{ matrix.to }}) from `${{ matrix.from }}` to `${{ matrix.to }}`.
+
+            ${{ matrix.description }}

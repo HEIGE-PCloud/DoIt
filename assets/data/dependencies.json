@@ -1,5 +1,6 @@
 {
   "aplayer": {
+    "description": "APlayer plays audio and playlists in the `aplayer` and `music` shortcodes.",
     "version": "1.10.1",
     "files": {
       "APlayer.min.css": {
@@ -15,6 +16,7 @@
     }
   },
   "artalk": {
+    "description": "Artalk displays comments, comment counts and page views on posts.",
     "version": "2.10.1",
     "files": {
       "Artalk.css": {
@@ -40,6 +42,7 @@
     }
   },
   "cookieconsent": {
+    "description": "Cookie Consent displays the cookie notice and remembers when a visitor dismisses it.",
     "version": "3.1.1",
     "files": {
       "cookieconsent.min.css": {
@@ -55,6 +58,7 @@
     }
   },
   "echarts": {
+    "description": "Apache ECharts renders interactive charts in posts.",
     "files": {
       "echarts.min.js": {
         "integrity": "sha256-tmslrrTfhOMxmdwhaUAU0zbSIsvZ3rDlp8FL1qoND9A=",
@@ -70,22 +74,27 @@
     "version": "6.1.0"
   },
   "emoji-datasource-apple": {
+    "description": "Valine uses these images for its Apple emoji set.",
     "version": "5.0.1",
     "cdnPrefix": "img/apple/64/"
   },
   "emoji-datasource-facebook": {
+    "description": "Valine uses these images for its Facebook emoji set.",
     "version": "5.0.1",
     "cdnPrefix": "img/facebook/64/"
   },
   "emoji-datasource-google": {
+    "description": "Valine uses these images for its Google emoji set.",
     "version": "5.0.1",
     "cdnPrefix": "img/google/64/"
   },
   "emoji-datasource-twitter": {
+    "description": "Valine uses these images for its Twitter emoji set.",
     "version": "5.0.1",
     "cdnPrefix": "img/twitter/64/"
   },
   "fontawesome-free": {
+    "description": "DoIt uses Font Awesome SVG sprites for interface and brand icons.",
     "package": "@fortawesome/fontawesome-free",
     "version": "5.15.4",
     "files": {
@@ -105,6 +114,7 @@
     "pinned": true
   },
   "gitalk": {
+    "description": "Gitalk uses GitHub issues to display and collect comments on posts.",
     "version": "1.7.2",
     "files": {
       "gitalk.css": {
@@ -120,6 +130,7 @@
     }
   },
   "instant.page": {
+    "description": "instant.page preloads linked pages when a visitor hovers over or touches a link.",
     "version": "5.2.0",
     "files": {
       "instantpage.min.js": {
@@ -130,6 +141,7 @@
     }
   },
   "katex": {
+    "description": "KaTeX renders mathematical expressions in posts.",
     "files": {
       "auto-render.min.js": {
         "integrity": "sha256-5TctGZvNrotN5x0PfOunKkuhJ3SifGCm8fd9A7MijuQ=",
@@ -403,6 +415,7 @@
     "version": "0.19.1"
   },
   "katex-copy-tex": {
+    "description": "The KaTeX copy-tex stylesheet helps readers copy rendered equations as TeX.",
     "package": "katex",
     "version": "0.15.1",
     "pinned": true,
@@ -415,6 +428,7 @@
     }
   },
   "lg-thumbnail.js": {
+    "description": "The lightGallery thumbnail plugin lets readers browse images in the gallery.",
     "version": "1.2.0",
     "files": {
       "lg-thumbnail.min.js": {
@@ -425,6 +439,7 @@
     }
   },
   "lg-zoom.js": {
+    "description": "The lightGallery zoom plugin lets readers magnify gallery images.",
     "version": "1.3.0",
     "files": {
       "lg-zoom.min.js": {
@@ -435,6 +450,7 @@
     }
   },
   "lightgallery": {
+    "description": "lightGallery opens post images in a full-screen gallery.",
     "package": "lightgallery.js",
     "version": "1.4.0",
     "files": {
@@ -483,6 +499,7 @@
     }
   },
   "mapbox-gl": {
+    "description": "Mapbox GL JS renders interactive maps embedded with the `mapbox` shortcode.",
     "version": "2.3.1",
     "files": {
       "mapbox-gl.min.css": {
@@ -498,6 +515,7 @@
     }
   },
   "mapbox-gl-language": {
+    "description": "The Mapbox language plugin localizes map labels.",
     "package": "@mapbox/mapbox-gl-language",
     "version": "0.10.1",
     "files": {
@@ -509,6 +527,7 @@
     }
   },
   "mapbox-gl-rtl-text": {
+    "description": "This Mapbox plugin renders right-to-left text in map labels.",
     "package": "@mapbox/mapbox-gl-rtl-text",
     "version": "0.2.0",
     "files": {
@@ -520,6 +539,7 @@
     }
   },
   "mathjax": {
+    "description": "MathJax renders mathematical expressions in posts when selected as the math engine.",
     "version": "3.2.2",
     "files": {
       "a11y/assistive-mml.js": {
@@ -901,6 +921,7 @@
     }
   },
   "mermaid": {
+    "description": "Mermaid renders diagrams from `mermaid` code blocks.",
     "version": "10.9.8",
     "files": {
       "mermaid.min.js": {
@@ -911,6 +932,7 @@
     }
   },
   "meting": {
+    "description": "Meting loads tracks and playlists from music services for the `music` shortcode.",
     "version": "2.0.1",
     "files": {
       "Meting.min.js": {
@@ -921,6 +943,7 @@
     }
   },
   "plantuml-encoder": {
+    "description": "The PlantUML encoder converts diagram source into URLs for the configured PlantUML server.",
     "version": "1.4.0",
     "files": {
       "plantuml-encoder.min.js": {
@@ -931,6 +954,7 @@
     }
   },
   "plugin-katex": {
+    "description": "The Artalk KaTeX plugin renders mathematical expressions in comments.",
     "package": "@artalk/plugin-katex",
     "version": "0.2.5",
     "files": {
@@ -942,6 +966,7 @@
     }
   },
   "plugin-lightbox": {
+    "description": "The Artalk lightbox plugin lets readers enlarge images in comments.",
     "package": "@artalk/plugin-lightbox",
     "version": "0.2.5",
     "files": {
@@ -953,6 +978,7 @@
     }
   },
   "sharer": {
+    "description": "Sharer.js opens sharing dialogs for the social buttons on posts.",
     "package": "sharer.js",
     "version": "0.4.2",
     "files": {
@@ -964,6 +990,7 @@
     }
   },
   "simple-icons": {
+    "description": "Simple Icons supplies SVG brand icons for social links.",
     "package": "@iconify-json/simple-icons",
     "version": "1.1.97",
     "files": {
@@ -975,6 +1002,7 @@
     "pinned": true
   },
   "tablesort": {
+    "description": "Tablesort lets readers sort tables by clicking column headers.",
     "version": "5.3.0",
     "files": {
       "tablesort.min.js": {
@@ -985,6 +1013,7 @@
     }
   },
   "tabs": {
+    "description": "The `tabs` shortcode uses this web component to switch between tab panels.",
     "package": "@github/tab-container-element",
     "version": "4.5.0",
     "files": {
@@ -996,6 +1025,7 @@
     }
   },
   "twemoji": {
+    "description": "Twemoji replaces Unicode emoji on the page with images.",
     "version": "13.1.0",
     "files": {
       "twemoji.min.js": {
@@ -1006,6 +1036,7 @@
     }
   },
   "twikoo": {
+    "description": "Twikoo displays comments on posts and lets readers reply.",
     "version": "2.0.20",
     "files": {
       "twikoo.all.min.js": {
@@ -1021,6 +1052,7 @@
     }
   },
   "typeit": {
+    "description": "TypeIt animates text in the site header and the `typeit` shortcode.",
     "version": "8.8.7",
     "files": {
       "typeit.min.js": {
@@ -1031,6 +1063,7 @@
     }
   },
   "valine": {
+    "description": "Valine displays comments on posts and lets readers reply with text and emoji.",
     "version": "1.4.16",
     "files": {
       "Valine.min.js": {
@@ -1041,6 +1074,7 @@
     }
   },
   "vssue": {
+    "description": "Vssue uses issues from the configured code hosting platform for post comments.",
     "version": "1.4.8",
     "files": {
       "vssue.bitbucket.min.js": {
@@ -1076,6 +1110,7 @@
     }
   },
   "vue": {
+    "description": "The Vue runtime powers the Vssue comment interface on posts.",
     "version": "2.6.14",
     "files": {
       "vue.runtime.min.js": {
@@ -1086,6 +1121,7 @@
     }
   },
   "waline": {
+    "description": "The Waline client displays comments on posts and lets readers reply.",
     "package": "@waline/client",
     "version": "3.17.0",
     "files": {
@@ -1102,6 +1138,7 @@
     }
   },
   "wavedrom": {
+    "description": "WaveDrom renders digital timing diagrams from `wavedrom` code blocks.",
     "version": "3.11.1",
     "files": {
       "skins/default.js": {
