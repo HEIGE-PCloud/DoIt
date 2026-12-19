@@ -115,7 +115,7 @@
   },
   "gitalk": {
     "description": "Gitalk uses GitHub issues to display and collect comments on posts.",
-    "version": "1.7.2",
+    "version": "1.8.0",
     "files": {
       "gitalk.css": {
         "path": "dist/gitalk.css",
@@ -125,7 +125,7 @@
       "gitalk.min.js": {
         "path": "dist/gitalk.min.js",
         "cdn": "gitalkJS",
-        "integrity": "sha256-Pmj85ojLaPOWwRtlMJwmezB/Qg8BzvJp5eTzvXaYAfA="
+        "integrity": "sha256-MVK9MGD/XJaGyIghSVrONSnoXoGh3IFxLw0zfvzpxR4="
       }
     }
   },
