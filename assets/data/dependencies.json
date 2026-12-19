@@ -1026,12 +1026,12 @@
   },
   "twemoji": {
     "description": "Twemoji replaces Unicode emoji on the page with images.",
-    "version": "13.1.0",
+    "version": "13.1.1",
     "files": {
       "twemoji.min.js": {
         "path": "dist/twemoji.min.js",
         "cdn": "twemojiJS",
-        "integrity": "sha256-Dg5SWeP/jqgF4MVmDGM29/RrFDMuPK+4KTnh2z2otvg="
+        "integrity": "sha256-vley0l5KB/7VMUOLVW8bG29HLkIGFw2VhvOQ+icuICQ="
       }
     }
   },
