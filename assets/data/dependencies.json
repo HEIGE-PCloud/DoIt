@@ -1064,12 +1064,12 @@
   },
   "valine": {
     "description": "Valine displays comments on posts and lets readers reply with text and emoji.",
-    "version": "1.4.16",
+    "version": "1.5.3",
     "files": {
       "Valine.min.js": {
         "path": "dist/Valine.min.js",
         "cdn": "valineJS",
-        "integrity": "sha256-ZVhCWftf6XOTUcX0ZuZZzN0svMZ8mNRD3znV0Lkl/64="
+        "integrity": "sha256-Lb/Sq1zF0ecN4bqy/bue64K+slKjVFtOh5PlcBS5VxY="
       }
     }
   },
