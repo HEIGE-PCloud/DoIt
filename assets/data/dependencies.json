@@ -1015,12 +1015,12 @@
   "tabs": {
     "description": "The `tabs` shortcode uses this web component to switch between tab panels.",
     "package": "@github/tab-container-element",
-    "version": "4.5.0",
+    "version": "4.9.0",
     "files": {
       "tabs.min.js": {
         "path": "dist/bundle.js",
         "cdn": "tabsjs",
-        "integrity": "sha256-x24+URxQ5EZFRkEW7si9g4NFiwFN9G6+c0FLX37ZVQ0="
+        "integrity": "sha256-DO7Ci48ljYZvl4TG/Tp3JolcEO9gkjTWogVXixFRZHY="
       }
     }
   },
