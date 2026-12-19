@@ -529,12 +529,12 @@
   "mapbox-gl-rtl-text": {
     "description": "This Mapbox plugin renders right-to-left text in map labels.",
     "package": "@mapbox/mapbox-gl-rtl-text",
-    "version": "0.2.0",
+    "version": "0.2.3",
     "files": {
       "mapbox-gl-rtl-text.js": {
         "path": "mapbox-gl-rtl-text.js",
         "cdn": "mapboxRTLJS",
-        "integrity": "sha256-Hk+YfkCSUl3CvQg92gX1+GR7t6Bl7kIZvUt2rtd4/1o="
+        "integrity": "sha256-lDKfB+RVxfqifTM873dj95yw/G6p+NjP2AoGgTwS+Mo="
       }
     }
   },
