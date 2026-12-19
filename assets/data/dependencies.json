@@ -933,12 +933,12 @@
   },
   "meting": {
     "description": "Meting loads tracks and playlists from music services for the `music` shortcode.",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "files": {
       "Meting.min.js": {
         "path": "dist/Meting.min.js",
         "cdn": "metingJS",
-        "integrity": "sha256-lOUP+l9qLbMTaCYKLNdL6sBZF+8JZrFxXmXrVbzSgj0="
+        "integrity": "sha256-656Pn0lfzbjFgzE6OdsEkFsaxl0ye4HZOzV8fH8/nXA="
       }
     }
   },
