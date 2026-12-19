@@ -500,17 +500,17 @@
   },
   "mapbox-gl": {
     "description": "Mapbox GL JS renders interactive maps embedded with the `mapbox` shortcode.",
-    "version": "2.3.1",
+    "version": "2.15.0",
     "files": {
       "mapbox-gl.min.css": {
         "path": "dist/mapbox-gl.css",
         "cdn": "mapboxGLCSS",
-        "integrity": "sha256-WtwSG924h7TXV6qapZ8x5GNlV/n5RXEp0KzBOC4nMzw="
+        "integrity": "sha256-zy0HsKcYGtHYBDlDLGruL8UAMxlizCfK+kpn6NAOf+8="
       },
       "mapbox-gl.min.js": {
         "path": "dist/mapbox-gl.js",
         "cdn": "mapboxGLJS",
-        "integrity": "sha256-X1RZQK3SuMDYJB/XKghfejt+EMPolreMUdl3F9yY/pE="
+        "integrity": "sha256-MC7pFTG8EjaTyqUut09xovuf9hMR9U1Z7DwEMl3Fsvc="
       }
     }
   },
