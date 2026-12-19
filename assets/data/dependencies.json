@@ -1003,12 +1003,12 @@
   },
   "tablesort": {
     "description": "Tablesort lets readers sort tables by clicking column headers.",
-    "version": "5.3.0",
+    "version": "5.8.0",
     "files": {
       "tablesort.min.js": {
         "path": "dist/tablesort.min.js",
         "cdn": "tablesort",
-        "integrity": "sha256-Rc3RmIeg0nGjZiC1F5lsy8kvRfaDNpbBnzc52/vSRTg="
+        "integrity": "sha256-dv80Aq4OwAINLhRzJEu8mQ8GtzE2DpOD2jduZOCNIp8="
       }
     }
   },
