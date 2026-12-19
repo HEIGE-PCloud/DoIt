@@ -1111,12 +1111,12 @@
   },
   "vue": {
     "description": "The Vue runtime powers the Vssue comment interface on posts.",
-    "version": "2.6.14",
+    "version": "2.7.16",
     "files": {
       "vue.runtime.min.js": {
         "path": "dist/vue.runtime.min.js",
         "cdn": "vueRuntimeJS",
-        "integrity": "sha256-3mkCdZP8OLlhwYrsLYP+Y9Il2eBqvqtVSNSm6deq0so="
+        "integrity": "sha256-xAMCDwIRHvbd5giMcuS69YSttbQIpWK+8UE+H1PguJk="
       }
     }
   },
