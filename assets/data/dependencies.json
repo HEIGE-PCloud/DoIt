@@ -1123,17 +1123,17 @@
   "waline": {
     "description": "The Waline client displays comments on posts and lets readers reply.",
     "package": "@waline/client",
-    "version": "3.17.0",
+    "version": "3.18.0",
     "files": {
       "waline.css": {
         "path": "dist/waline.css",
         "cdn": "walineCSS",
-        "integrity": "sha256-nkGK99OlB/bErdl5Mu1yjNCKgWk5NPZ3x1FDxyZSOXY="
+        "integrity": "sha256-3tfNXQOfr5SMb6/Hm9sErlJ6U5RawTRQ9/d80xWtrJs="
       },
       "waline.js": {
         "path": "dist/waline.umd.js",
         "cdn": "walineJS",
-        "integrity": "sha256-nJlxltclSjSAlTvMlFmeL64SB8XHXJ0Za+MIf5wCIZg="
+        "integrity": "sha256-Glt0GWMwAQLrgPHyAUq7Q0D0lZUukZiOLvkvMF14U+U="
       }
     }
   },
