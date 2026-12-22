@@ -30,7 +30,17 @@ other = "تصنيف"
 
 [categories]
 other = "التصانيف"
+
+[series]
+other = "السلاسل"
 # === Taxonomy ===
+
+# === Section ===
+
+[recentlyUpdated]
+other = "حُدّثت مؤخرًا"
+
+# === Section ===
 
 # === Pagination ===
 [more]
@@ -43,11 +53,29 @@ other = "إختيار اللغة"
 
 [switchTheme]
 other = "تغيير القالب"
+
+[Light]
+other = "فاتح"
+
+[Dark]
+other = "داكن"
+
+[Black]
+other = "أسود"
+
+[Auto]
+other = "تلقائي"
 # === partials/header.html ===
 
 # === partials/footer.html ===
-[poweredBySome]
-other = "يعمل الموقع بنظام {{ .Hugo }} | التصميم مقدم من  {{ .Theme }}"
+[poweredBy]
+other = "يعمل بنظام {{ .Hugo }}"
+
+[hostedOn]
+other = "مستضاف على {{ .Host }}"
+
+[theme]
+other = "القالب - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
@@ -74,6 +102,9 @@ other = "مسح"
 
 [cancel]
 other = "إلغاء"
+
+[searchUnavailable]
+other = "البحث غير متاح"
 
 [noResultsFound]
 other = "لا يوجد نتائج"
@@ -103,8 +134,18 @@ other = "المحتويات"
 [publishedOnDate]
 other = "نُشرت في {{ .Date }}"
 
+[includedIn]
+other = "ضمن "
+
+[includedInAnd]
+other = "و"
+
 [includedInCategories]
-other = "في تصنيف {{ .Categories }}"
+one = "تصنيف {{ .Categories }}"
+other = "تصانيف {{ .Categories }}"
+
+[includedInSeries]
+other = "سلسلة {{ .Series }}"
 
 [wordCount]
 one = "كلمة واحدة"
@@ -117,6 +158,9 @@ other = "{{ .Count }} دقيقة"
 [views]
 other = "مشاهدات"
 
+[comments]
+other = "تعليقات"
+
 [author]
 other = "الكاتب"
 
@@ -126,6 +170,15 @@ other = "تم التحديث في {{ .Date }}"
 [readMarkdown]
 other = "قراءة نص المارك داون"
 
+[viewSource]
+other = "عرض المصدر"
+
+[editThisPage]
+other = "تعديل هذه الصفحة"
+
+[reportThisPage]
+other = "الإبلاغ عن مشكلة"
+
 [back]
 other = "الرجوع"
 
@@ -134,6 +187,18 @@ other = "الرئيسية"
 
 [readMore]
 other = "قراءة المزيد"
+
+[outdatedInfoWarningBefore]
+other = "آخر تحديث لهذه التدوينة كان في "
+
+[outdatedInfoWarningAfter]
+other = "، وقد يكون محتواها قديمًا."
+
+[sponsor]
+other = "ادعم"
+
+[relatedContent]
+other = "محتوى ذو صلة"
 # === posts/single.html ===
 
 # === 404.html ===
