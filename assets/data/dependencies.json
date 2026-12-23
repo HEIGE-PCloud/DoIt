@@ -956,12 +956,12 @@
   "plugin-katex": {
     "description": "The Artalk KaTeX plugin renders mathematical expressions in comments.",
     "package": "@artalk/plugin-katex",
-    "version": "0.2.5",
+    "version": "0.2.6",
     "files": {
       "artalk-plugin-katex.js": {
         "path": "dist/artalk-plugin-katex.js",
         "cdn": "artalkPluginKaTeXJS",
-        "integrity": "sha256-saDaf3OroftSCIpez9JgZA6obvGnGW88Wipm5C14igM="
+        "integrity": "sha256-jDfyJKRT50hz7m3FAMSc3BV2aH9A5TKSU7Yd1lgViNs="
       }
     }
   },
