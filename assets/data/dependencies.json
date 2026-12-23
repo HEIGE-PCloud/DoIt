@@ -17,27 +17,27 @@
   },
   "artalk": {
     "description": "Artalk displays comments, comment counts and page views on posts.",
-    "version": "2.10.1",
+    "version": "2.11.0",
     "files": {
       "Artalk.css": {
         "path": "dist/Artalk.css",
         "cdn": "artalkCSS",
-        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+        "integrity": "sha256-oPHPO1MLWuRYgjXc2Z3aA4y5yZhcetqAOVPpYqD1MjI="
       },
       "Artalk.js": {
         "path": "dist/Artalk.js",
         "cdn": "artalkJS",
-        "integrity": "sha256-o70NoawKI/LVbetyvIS+G4lAOB3xdlrrUIM0949gNNA="
+        "integrity": "sha256-2s1zQO3MNH71y0apkIXcMB9CIL5M1NhB0sKnGj6c5RE="
       },
       "ArtalkLite.css": {
         "path": "dist/ArtalkLite.css",
         "cdn": "artalkLiteCSS",
-        "integrity": "sha256-aDjUeN5/3AkLPESklaHsB9SOQVu/Ugzfse1Es1ICa3Y="
+        "integrity": "sha256-gJiEML8fEJaH90M1oAcR/zw5y76PUvETYGuy9K4QLB0="
       },
       "ArtalkLite.js": {
         "path": "dist/ArtalkLite.js",
         "cdn": "artalkLiteJS",
-        "integrity": "sha256-H1pgrNHFP0kkmok0nj5effaYBNyaBufmOD6ejCR80Us="
+        "integrity": "sha256-bAQqpczSjTOP5LpWfSGXdoO9xH9OvfRN1Zlsaf2JJHs="
       }
     }
   },
