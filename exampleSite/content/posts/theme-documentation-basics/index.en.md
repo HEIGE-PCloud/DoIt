@@ -1051,6 +1051,7 @@ When upgrading a site with `_override.scss` or `_custom.scss`, move the rules to
 | Thai                 | `th`      | `th`                  | {{< fa-icon regular square >}}       |
 | Turkish              | `tr`      | `tr`                  | {{< fa-icon regular square >}}       |
 | Ukrainian            | `uk`      | `uk`                  | {{< fa-icon regular square >}}       |
+| Bangla               | `bn`      | `bn`                  | {{< fa-icon regular square >}}       |
 | Traditional Chinese  | `zh-tw`   | `zh-tw`               | {{< fa-icon regular square >}}       |
 
 ### Basic Configuration

@@ -193,6 +193,7 @@ DoIt supports the following languages:
 * Thai
 * Turkish
 * Ukrainian
+* Bangla
 * Traditional Chinese
 * [Contribute with a new language](https://github.com/HEIGE-PCloud/DoIt/pulls)
 
