@@ -14,10 +14,7 @@
       ];
 
       forAllSystems = f: nixpkgs.lib.genAttrs allSystems (system: f {
-        pkgs = import nixpkgs {
-          inherit system;
-          overlays = [ (import ./nix/hugo.nix) ];
-        };
+        pkgs = nixpkgs.legacyPackages.${system};
       });
     in
     {
@@ -58,7 +55,7 @@
             trap 'rm -rf "$tmp"' EXIT
             git bundle create "$tmp/history.bundle" --filter=blob:none HEAD
             nix build --file ${./nix/site.nix} \
-              --arg pkgs 'import ${nixpkgs} { config = {}; overlays = [ (import ${./nix/hugo.nix}) ]; }' \
+              --arg pkgs 'import ${nixpkgs} { config = {}; }' \
               --arg src ${self} \
               --argstr history "$tmp/history.bundle" --arg preview "$preview"
           '';
