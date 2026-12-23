@@ -1,0 +1,264 @@
+# Translations for Bangla
+# বাংলা অনুবাদ
+# https://gohugo.io/content-management/multilingual/#translation-of-strings
+
+# === baseof ==
+[backToTop]
+other = "উপরে ফিরে যান"
+
+[viewComments]
+other = "মন্তব্য দেখুন"
+# === baseof ==
+
+# === Post ===
+[posts]
+other = "লেখা"
+# === Post ===
+
+# === Taxonomy ===
+[allSome]
+other = "সব {{ .Some }}"
+
+[tag]
+other = "ট্যাগ"
+
+[tags]
+other = "ট্যাগ"
+
+[category]
+other = "বিভাগ"
+
+[categories]
+other = "বিভাগ"
+
+[series]
+other = "সিরিজ"
+# === Taxonomy ===
+
+# === Section ===
+
+[recentlyUpdated]
+other = "সম্প্রতি হালনাগাদ"
+
+# === Section ===
+
+# === Pagination ===
+[more]
+other = "আরও"
+# === Pagination ===
+
+# === partials/header.html ===
+[selectLanguage]
+other = "ভাষা বেছে নিন"
+
+[switchTheme]
+other = "থিম বদলান"
+
+[Light]
+other = "লাইট"
+
+[Dark]
+other = "ডার্ক"
+
+[Black]
+other = "ব্ল্যাক"
+
+[Auto]
+other = "অটো"
+# === partials/header.html ===
+
+# === partials/footer.html ===
+[poweredBy]
+other = "{{ .Hugo }} দিয়ে তৈরি"
+
+[hostedOn]
+other = "{{ .Host }}-এ হোস্ট করা"
+
+[theme]
+other = "থিম - {{ .Theme }}"
+# === partials/footer.html ===
+
+# === partials/comment.html ===
+[valineLang]
+other = "en"
+
+[valinePlaceholder]
+other = "আপনার মন্তব্য ..."
+
+[facebookLanguageCode]
+other = "bn_IN"
+# === partials/comment.html ===
+
+# === partials/assets.html ===
+[search]
+other = "খুঁজুন"
+
+[searchPlaceholder]
+other = "শিরোনাম বা লেখার ভেতরে খুঁজুন..."
+
+[clear]
+other = "মুছুন"
+
+[cancel]
+other = "বাতিল"
+
+[searchUnavailable]
+other = "এখন খোঁজা যাচ্ছে না"
+
+[noResultsFound]
+other = "কিছু পাওয়া যায়নি"
+
+[copyToClipboard]
+other = "ক্লিপবোর্ডে কপি করুন"
+
+[cookieconsentMessage]
+other = "আপনার অভিজ্ঞতা আরও ভালো করতে এই ওয়েবসাইট কুকি ব্যবহার করে।"
+
+[cookieconsentDismiss]
+other = "বুঝেছি!"
+
+[cookieconsentLink]
+other = "আরও জানুন"
+# === partials/assets.html ===
+
+# === partials/plugin/share.html ===
+[shareOn]
+other = "শেয়ার করুন:"
+# === partials/plugin/share.html ===
+
+# === posts/single.html ===
+[contents]
+other = "সূচিপত্র"
+
+[publishedOnDate]
+other = "{{ .Date }} তারিখে প্রকাশিত"
+
+[includedIn]
+other = "অন্তর্ভুক্ত: "
+
+[includedInAnd]
+other = "ও"
+
+[includedInCategories]
+one = "বিভাগ {{ .Categories }}"
+other = "বিভাগ {{ .Categories }}"
+
+[includedInSeries]
+other = "সিরিজ {{ .Series }}"
+
+[wordCount]
+one = "{{ .Count }}টি শব্দ"
+other = "{{ .Count }}টি শব্দ"
+
+[readingTime]
+one = "{{ .Count }} মিনিট"
+other = "{{ .Count }} মিনিট"
+
+[views]
+other = "বার দেখা হয়েছে"
+
+[comments]
+other = "মন্তব্য"
+
+[author]
+other = "লেখক"
+
+[updatedOnDate]
+other = "{{ .Date }} তারিখে হালনাগাদ"
+
+[readMarkdown]
+other = "Markdown পড়ুন"
+
+[viewSource]
+other = "সোর্স দেখুন"
+
+[editThisPage]
+other = "এই পাতা সম্পাদনা করুন"
+
+[reportThisPage]
+other = "সমস্যা জানান"
+
+[back]
+other = "ফিরে যান"
+
+[home]
+other = "হোম"
+
+[readMore]
+other = "আরও পড়ুন..."
+
+[outdatedInfoWarningBefore]
+other = "এই লেখাটি শেষবার হালনাগাদ হয়েছে: "
+
+[outdatedInfoWarningAfter]
+other = "। এর তথ্য পুরোনো হয়ে থাকতে পারে।"
+
+[sponsor]
+other = "স্পনসর"
+
+[relatedContent]
+other = "সম্পর্কিত লেখা"
+# === posts/single.html ===
+
+# === 404.html ===
+[pageNotFound]
+other = "পাতাটি পাওয়া যায়নি"
+
+[pageNotFoundText]
+other = "দুঃখিত, আপনি যে পাতাটি খুঁজছেন সেটি নেই।"
+# === 404.html ===
+
+# === shortcodes/admonition.html ===
+[note]
+other = "নোট"
+
+[abstract]
+other = "সারসংক্ষেপ"
+
+[info]
+other = "তথ্য"
+
+[tip]
+other = "পরামর্শ"
+
+[success]
+other = "সফল"
+
+[question]
+other = "প্রশ্ন"
+
+[warning]
+other = "সতর্কতা"
+
+[failure]
+other = "ব্যর্থ"
+
+[danger]
+other = "বিপদ"
+
+[bug]
+other = "বাগ"
+
+[example]
+other = "উদাহরণ"
+
+[quote]
+other = "উদ্ধৃতি"
+# === shortcodes/admonition.html ===
+
+# === shortcodes/version.html ===
+[new]
+other = "নতুন"
+
+[changed]
+other = "বদলেছে"
+
+[deleted]
+other = "মুছে ফেলা হয়েছে"
+# === shortcodes/version.html ===
+
+[prefixPageNumber]
+other = "পৃষ্ঠা"
+
+[suffixPageNumber]
+other = " "
