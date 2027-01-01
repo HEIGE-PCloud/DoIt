@@ -1037,17 +1037,17 @@
   },
   "twikoo": {
     "description": "Twikoo displays comments on posts and lets readers reply.",
-    "version": "2.0.20",
+    "version": "2.0.24",
     "files": {
       "twikoo.all.min.js": {
         "path": "dist/twikoo.all.min.js",
         "cdn": "twikooAllJS",
-        "integrity": "sha256-sSMxGiXuS8s++INYIrJQcQLVXE0kxk8YaAxAhX/sOi0="
+        "integrity": "sha256-oH2d/0cOy0UT3BjPj1TCIsu9ZXEP41E6cFfCfb4vk40="
       },
       "twikoo.min.js": {
         "path": "dist/twikoo.min.js",
         "cdn": "twikooJS",
-        "integrity": "sha256-wCl+ZzNRtTpuQDEbwKpSgPouRcYa2LVK5yc+mmhEYA0="
+        "integrity": "sha256-ZKLZrSdfM3zYar+zoC9DP+cSoFkpClbUv/cjOpWQXzE="
       }
     }
   },
