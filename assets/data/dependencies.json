@@ -144,7 +144,7 @@
     "description": "KaTeX renders mathematical expressions in posts.",
     "files": {
       "auto-render.min.js": {
-        "integrity": "sha256-5TctGZvNrotN5x0PfOunKkuhJ3SifGCm8fd9A7MijuQ=",
+        "integrity": "sha256-4uYrFkkqbxS9sLwl8QV1vhZBdoNsbmt+7v7/0G4zwnY=",
         "path": "dist/contrib/auto-render.min.js",
         "cdn": "katexAutoRenderJS"
       },
@@ -394,7 +394,7 @@
         "path": "dist/fonts/KaTeX_Typewriter-Regular.woff2"
       },
       "katex.min.css": {
-        "integrity": "sha256-AOCwlBcbB/WEIgdfRptP6sKy97zhruyUPAjaTWl/Tc8=",
+        "integrity": "sha256-2TGJsO1wgehPddlHdDYwYLxZMVG+ybX0R4o1evlhPQo=",
         "path": "dist/katex.min.css",
         "cdn": "katexCSS",
         "publish": [
@@ -402,7 +402,7 @@
         ]
       },
       "katex.min.js": {
-        "integrity": "sha256-+hQEmLjPyDAsvl58sb28H5Urw4s/oljt4J5z7b+adLw=",
+        "integrity": "sha256-Luv7JGwRL0TpVIIrhOmZBdRK9C9eNOlnNJYkemi7SY8=",
         "path": "dist/katex.min.js",
         "cdn": "katexJS"
       },
@@ -412,7 +412,7 @@
         "cdn": "katexMhchemJS"
       }
     },
-    "version": "0.19.1"
+    "version": "0.19.7"
   },
   "katex-copy-tex": {
     "description": "The KaTeX copy-tex stylesheet helps readers copy rendered equations as TeX.",
