@@ -6,7 +6,7 @@
 
   {{/*  toc dialog button  */}}
   {{- if .Page.Scratch.Get "enableTocDialog" -}}
-  <button id="toc-drawer-button" class="tw:block tw:bg-bgColor-secondary tw:rounded-full tw:p-[0.6rem] tw:text-[1rem] tw:leading-[1.3rem] tw:md:hidden">
+  <button id="toc-drawer-button" class="tw:block tw:bg-bgColor-secondary tw:rounded-full tw:p-[0.6rem] tw:text-[1rem] tw:leading-[1.3rem] tw:md:hidden" title="{{ T `contents` }}">
       {{ partial "plugin/fontawesome.html" (dict "Style" "solid" "Icon" "bars") }}
   </button>
   {{- end -}}
